@@ -1,0 +1,334 @@
+﻿@{
+    ViewBag.Title = "Loom Monitoring System Entry";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+    <p class="diamond-heading"><span>Loom Monitoring System</span></p>
+    <div class="mf-container">
+        <!-- Button Group -->
+        <div class="mf-btn-group">
+            <button class="mf-btn active" onclick="showForm('form1', this)">
+                <i class="fa fa-tasks"></i> Allocation
+            </button>
+            <button class="mf-btn" onclick="showForm('form2', this)">
+                <i class="fa fa-industry"></i> 2 Hrs Production
+            </button>
+            <button class="mf-btn" onclick="showForm('form3', this)">
+                <i class="fa fa-file-alt"></i> PPM Entry
+            </button>
+            <button class="mf-btn" onclick="showForm('form4', this)">
+                <i class="fa fa-recycle"></i> Wastage Entry
+            </button>
+            <button class="mf-btn" onclick="showForm('form5', this)">
+                <i class="fa fa-bar-chart"></i> Report Details
+            </button>
+        </div>
+        <!-- Form 1 -->
+        <div id="form1" class="mf-form-box active">
+            <h3>Machine Allocation Data</h3>
+            <div class="row">
+                <div class="col-md-3">
+                    <div class="form-group">
+                        <label for="DtDateMA">Date</label>
+                        <input type="date" class="form-control" id="DtDateMA" />
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="form-group">
+                        <label for="ddlShiftMA">Shift</label>
+                        <select class="form-control" id="ddlShiftMA">
+                            <option value="">Select Shift</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="form-group">
+                        <label for="TxtBlockMA">Block No</label>
+                        <input type="text" class="form-control" id="TxtBlockMA" placeholder="Enter Block No" />
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="btn-mt">
+                        <button type="button" class="btn btn-success" id="btn_fillMA"><i class="fa fa-pencil-square"></i>Fill</button>
+                    </div>
+                </div>
+            </div>
+            <div class="card">
+                <div class="table-responsive">
+                    <table id="tblAllocation" class="table-width">
+                        <thead class="table-head">
+                            <tr>
+                                <th style="display:none;">Code</th>
+                                <th>Loom No.</th>
+                                <th>EmpCode</th>
+                                <th>Item Name</th>
+                                <th>Denier</th>
+                                <th>Mesh</th>
+                                <th>Name</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody></tbody>
+                    </table>
+                </div>
+                <!-- Pagination container -->
+                @* <div class="row">
+                    <div class="col-md-12">
+                        <div class="pagination-end">
+                            <div class="custom-pagination" id="tablePagination"></div>
+                        </div>
+                    </div>
+                </div> *@
+            </div>
+            <div class="row">
+                <div class="offset-md-9 col-md-3">
+                    <div class="btn-mt button-right">
+                        <button type="button" class="btn btn-primary" id="btn_saveMA"><i class="fa fa-save"></i>Save</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- Form 2 -->
+        <div id="form2" class="mf-form-box">
+            <h3>2 Hours Production</h3>
+            <div class="row">
+                <div class="col-md-3">
+                    <div class="form-group">
+                        <label for="DtDateHP">Date</label>
+                        <input type="date" class="form-control" id="DtDateHP" />
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="form-group">
+                        <label for="ddlShiftHP">Shift</label>
+                        <select class="form-control" id="ddlShiftHP">
+                            <option value="">Select Shift</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="col-md-2">
+                    <div class="form-group">
+                        <label for="TxtBlockNoHP">Block No</label>
+                        <input type="text" class="form-control" id="TxtBlockNoHP" placeholder="Enter Block No" />
+                    </div>
+                </div>
+                <div class="col-md-2">
+                    <div class="form-group">
+                        <label for="ddlTimeHP">Time</label>
+                        <select class="form-control" id="ddlTimeHP">
+                            <option value="">00</option>
+                            <option value="">02</option>
+                            <option value="">04</option>
+                            <option value="">06</option>
+                            <option value="">08</option>
+                            <option value="">10</option>
+                            <option value="">12</option>
+                            <option value="">14</option>
+                            <option value="">16</option>
+                            <option value="">18</option>
+                            <option value="">20</option>
+                            <option value="">22</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="col-md-2">
+                    <div class="btn-mt">
+                        <button type="button" class="btn btn-success" id="btn_fillHP"><i class="fa fa-pencil-square"></i>Fill</button>
+                    </div>
+                </div>
+            </div>
+            <div class="card">
+                <div class="table-responsive">
+                    <table id="tblHourProduction" class="table-width">
+                        <thead class="table-head">
+                            <tr>
+                                <th style="display:none;">Code</th>
+                                <th>Loom No.</th>
+                                <th>Open Reading</th>
+                                <th>Close Reading</th>
+                                <th>Difference</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody></tbody>
+                    </table>
+                </div>
+                <!-- Pagination container -->
+                @* <div class="row">
+                    <div class="col-md-12">
+                        <div class="pagination-end">
+                            <div class="custom-pagination" id="tablePagination"></div>
+                        </div>
+                    </div>
+                </div> *@
+            </div>
+            <div class="row">
+                <div class="offset-md-9 col-md-3">
+                    <div class="btn-mt button-right">
+                        <button type="button" class="btn btn-primary" id="btn_saveHP"><i class="fa fa-save"></i>Save</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- Form 3 -->
+        <div id="form3" class="mf-form-box">
+            <h3>PPM Entry</h3>
+            <div class="row">
+                <div class="col-md-3">
+                    <div class="form-group">
+                        <label for="DtDatePPM">Date</label>
+                        <input type="date" class="form-control" id="DtDatePPM" />
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="form-group">
+                        <label for="ddlShiftPPM">Shift</label>
+                        <select class="form-control" id="ddlShiftPPM">
+                            <option value="">Select Shift</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="form-group">
+                        <label for="TxtBlockNoPPM">Block No</label>
+                        <input type="text" class="form-control" id="TxtBlockNoPPM" placeholder="Enter Block No" />
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="btn-mt">
+                        <button type="button" class="btn btn-success" id="btn_fillPPM"><i class="fa fa-pencil-square"></i>Fill</button>
+                    </div>
+                </div>
+            </div>
+            <div class="card">
+                <div class="table-responsive">
+                    <table id="tblPPM" class="table-width">
+                        <thead class="table-head">
+                            <tr>
+                                <th style="display:none;">Code</th>
+                                <th>Loom No.</th>
+                                <th>PPM</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody></tbody>
+                    </table>
+                </div>
+                <!-- Pagination container -->
+                @* <div class="row">
+                    <div class="col-md-12">
+                        <div class="pagination-end">
+                            <div class="custom-pagination" id="tablePagination"></div>
+                        </div>
+                    </div>
+                </div> *@
+            </div>
+            <div class="row">
+                <div class="offset-md-9 col-md-3">
+                    <div class="btn-mt button-right">
+                        <button type="button" class="btn btn-primary" id="btn_savePPM"><i class="fa fa-save"></i>Save</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- Form 4 -->
+        <div id="form4" class="mf-form-box">
+            <h3>Wastage Entry</h3>
+            <div class="row">
+                <div class="col-md-3">
+                    <div class="form-group">
+                        <label for="DtDateWE">Date</label>
+                        <input type="date" class="form-control" id="DtDateWE" />
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="form-group">
+                        <label for="ddlShiftWE">Shift</label>
+                        <select class="form-control" id="ddlShiftWE">
+                            <option value="">Select Shift</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="form-group">
+                        <label for="TxtBlockNoWE">Block No</label>
+                        <input type="text" class="form-control" id="TxtBlockNoWE" placeholder="Enter Block No" />
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="btn-mt">
+                        <button type="button" class="btn btn-success" id="btn_fillWE"><i class="fa fa-pencil-square"></i>Fill</button>
+                    </div>
+                </div>
+            </div>
+            <div class="card">
+                <div class="table-responsive">
+                    <table id="tblWE" class="table-width">
+                        <thead class="table-head">
+                            <tr>
+                                <th style="display:none;">Code</th>
+                                <th>Loom No.</th>
+                                <th>Wastage</th>
+                                <th>Emp Code</th>
+                                <th>Name</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody></tbody>
+                    </table>
+                </div>
+                <!-- Pagination container -->
+                @* <div class="row">
+                    <div class="col-md-12">
+                        <div class="pagination-end">
+                            <div class="custom-pagination" id="tablePagination"></div>
+                        </div>
+                    </div>
+                </div> *@
+            </div>
+            <div class="row">
+                <div class="offset-md-9 col-md-3">
+                    <div class="btn-mt button-right">
+                        <button type="button" class="btn btn-primary" id="btn_saveWE"><i class="fa fa-save"></i>Save</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!--form 5-->
+        <div id="form5" class="mf-form-box">
+            <h3>Report Details</h3>
+            <div class="row">
+                <div class="col-md-3">
+                    <div class="form-group">
+                        <label for="reportFrom">From Date</label>
+                        <input type="date" class="form-control" id="reportFrom" />
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="form-group">
+                        <label for="reportTo">To Date</label>
+                        <input type="date" class="form-control" id="reportTo" />
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="btn-mt">
+                        <button type="button" class="btn btn-primary">
+                            <i class="fa fa-search"></i> Generate Report
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script>
+        function showForm(id, btn) {
+          // hide all forms
+          document.querySelectorAll(".mf-form-box").forEach(f => f.classList.remove("active"));
+          document.getElementById(id).classList.add("active");
+
+          // reset all buttons
+          document.querySelectorAll(".mf-btn").forEach(b => b.classList.remove("active"));
+          btn.classList.add("active");
+        }
+    </script>
+

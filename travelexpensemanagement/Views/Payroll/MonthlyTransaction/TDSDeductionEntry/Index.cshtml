@@ -1,0 +1,1558 @@
+﻿@{
+    ViewBag.Title = "TDS Deduction Entry";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    var currentMenu = ViewBag.CurrentMenu as string;
+    bool canPrint = false;
+    bool canExport = false;
+    bool canMail = false;
+    bool canApproval = false;
+
+
+    foreach (var permission in Model.UserMenuPermissions)
+    {
+        if (permission.MENU_NAME == ViewBag.CurrentMenu)
+        {
+            canPrint = Model.UserLevel == 1 || permission._PRINT == 1;
+            canExport = Model.UserLevel == 1 || permission._EXPORT == 1;
+            canMail = Model.UserLevel == 1 || permission._MAIL == 1;
+            canApproval = Model.UserLevel == 1 || permission._APPROVAL == 1;
+            break;
+        }
+    }
+}
+<fieldset>
+    <legend class="legend-field">TDS Deduction Entry</legend>
+    <form id="TDSDeductionEntryForm">
+        <input type="hidden" class="form-control" id="TxtDocId" name="CODE">
+        <div class="row">
+            <div class="offset-md-6 col-md-6">
+                <div class="button-right mb-2">
+                    @if (canApproval)
+                    {
+                        <button class="btn btn-send">
+                            <i class="fa fa-paper-plane"></i> Approval Send
+                        </button>
+                    }
+                    <button class="btn btn-approved">
+                        <i class="fa fa-check"></i> Approved
+                    </button>
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-md-6">
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <label for="ddlCode">Code</label>
+                            <select class="form-control" id="ddlCode">
+                                <option value="">Select Code</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <label for="TxtName">Name</label>
+                            <input type="text" class="form-control" id="TxtName" placeholder="Enter Name">
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <label for="TxtPanNo">Pan No.</label>
+                            <input type="text" class="form-control" id="TxtPanNo" maxlength="10" placeholder="Enter Pan No">
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <label for="NumNoChildren">No of Children</label>
+                            <input type="text" oninput="allowOnlyNumbers(this)" maxlength="2" class="form-control" id="NumNoChildren" placeholder="Enter No of Children">
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <label for="NumMobileNo">Mobile No</label>
+                            <input type="text" oninput="allowOnlyNumbers(this)" maxlength="10" class="form-control" id="NumMobileNo" placeholder="Enter Mobile No">
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="row">
+                    <div class="col-md-12">
+                        <div class="form-group btn-mt">
+                            <label class="radio-label" id="RDOldTaxRegime">
+                                <input type="radio" value="TaxRegime" name="TaxRegime" checked>
+                                Old Tax Regime
+                            </label>
+                            <label class="radio-label" id="RDNewTaxRegime">
+                                <input type="radio" value="TaxRegime" name="TaxRegime">
+                                New Tax Regime
+                            </label>
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <label for="TxtPanHouseOwner">Pan of House Owner</label>
+                            <input type="text" class="form-control" oninput="allowOnlyNumbers(this)" maxlength="10" id="TxtPanHouseOwner" />
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <label for="TxtRentPaid">Rent Paid</label>
+                            <input type="text" class="form-control" oninput="allowOnlyNumbers(this)" maxlength="9" id="TxtRentPaid" />
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <label for="TxtDOB">DOB</label>
+                            <input type="date" class="form-control" id="TxtDOB" />
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <label for="NumAge">Age</label>
+                            <input type="text" oninput="allowOnlyNumbers(this)" maxlength="2" class="form-control" id="NumAge" />
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <label for="DtDeductionMonth">Deduction Month</label>
+                            <input type="date" class="form-control" id="DtDeductionMonth" />
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="button-right btn-mt">
+                            <button type="button" class="btn btn-primary" id="btn_calculate"><i class="fa fa-calculator"></i>Calculate</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <fieldset>
+            <div class="row">
+                <div class="col-md-2">
+                    <div class="row">
+                        <div class="col-md-12">
+                            <div class="form-group">
+                                <label for="TxtUS80C" style="font-weight: 600;margin-left: 95px;">U/S 80C</label>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-12">
+                            <div class="form-group">
+                                <label for="NumEPFVPF">EPF & VPF</label>
+                                <input type="text" oninput="allowOnlyNumbers(this)" maxlength="9" class="form-control" id="NumEPFVPF" />
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-12">
+                            <div class="form-group">
+                                <label for="NumPPF">PPF</label>
+                                <input type="text" oninput="allowOnlyNumbers(this)" maxlength="9" class="form-control" id="NumPPF" />
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-12">
+                            <div class="form-group">
+                                <label for="NumSCSS">SCSS</label>
+                                <input type="text" oninput="allowOnlyNumbers(this)" maxlength="9" class="form-control" id="NumSCSS" />
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-12">
+                            <div class="form-group">
+                                <label for="NumNCS">NCS</label>
+                                <input type="text" oninput="allowOnlyNumbers(this)" maxlength="9" class="form-control" id="NumNCS" />
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-12">
+                            <div class="form-group">
+                                <label for="NumFD5YR">FD>=5YR</label>
+                                <input type="text" oninput="allowOnlyNumbers(this)" maxlength="9" class="form-control" id="NumFD5YR" />
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-12">
+                            <div class="form-group">
+                                <label for="NumTaxsaving">Tax saving Bond/MF</label>
+                                <input type="text" oninput="allowOnlyNumbers(this)" maxlength="9" class="form-control" id="NumTaxsaving" />
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-12">
+                            <div class="form-group">
+                                <label for="NumLIP">LIP</label>
+                                <input type="text" oninput="allowOnlyNumbers(this)" maxlength="9" class="form-control" id="NumLIP" />
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-12">
+                            <div class="form-group">
+                                <label for="NumNPS">NPS 80 CCC</label>
+                                <input type="text" oninput="allowOnlyNumbers(this)" maxlength="9" class="form-control" id="NumNPS" />
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="row">
+                        <div class="col-md-12">
+                            <div class="form-group">
+                                <label for="TxtApplicable">Applicable</label>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-12">
+                            <div class="form-group">
+                                <label for="NumHomeLoanInterest">u/s 24 Home Loan Interest</label>
+                                <div class="input-divide">
+                                    <input type="text" oninput="allowOnlyNumbers(this)" maxlength="9" class="form-control" id="NumHomeLoanInterest1" />
+                                    <input type="text" oninput="allowOnlyNumbers(this)" maxlength="9" class="form-control" id="NumHomeLoanInterest2" />
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-12">
+                            <div class="form-group">
+                                <label for="NumMedicalSelf">u/s 80D Medical Self</label>
+                                <div class="input-divide">
+                                    <input type="text" oninput="allowOnlyNumbers(this)" maxlength="9" class="form-control" id="NumMedicalSelf1" />
+                                    <input type="text" oninput="allowOnlyNumbers(this)" maxlength="9" class="form-control" id="NumMedicalSelf2" />
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-12">
+                            <div class="form-group">
+                                <label for="NumMedicalParents">u/s 80D Medical Parents</label>
+                                <div class="input-divide">
+                                    <input type="text" oninput="allowOnlyNumbers(this)" maxlength="9" class="form-control" id="NumMedicalParents1" />
+                                    <input type="text" oninput="allowOnlyNumbers(this)" maxlength="9" class="form-control" id="NumMedicalParents2" />
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-12">
+                            <div class="form-group">
+                                <label for="TxtMedicalSrParents">u/s 80D Medical Sr. Parents</label>
+                                <div class="input-divide">
+                                    <input type="text" oninput="allowOnlyNumbers(this)" maxlength="9" class="form-control" id="NumMedicalSrParents1" />
+                                    <input type="text" oninput="allowOnlyNumbers(this)" maxlength="9" class="form-control" id="NumMedicalSrParents2" />
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-12">
+                            <div class="form-group">
+                                <label for="NumDonation">u/s 80G Donation(50%)</label>
+                                <div class="input-divide">
+                                    <input type="text" oninput="allowOnlyNumbers(this)" maxlength="9" class="form-control" id="NumDonation1" />
+                                    <input type="text" oninput="allowOnlyNumbers(this)" maxlength="9" class="form-control" id="NumDonation2" />
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-12">
+                            <div class="form-group">
+                                <label for="NumDonation100">u/s 80G Donation(100%)</label>
+                                <div class="input-divide">
+                                    <input type="text" oninput="allowOnlyNumbers(this)" maxlength="9" class="form-control" id="NumDonation1001" />
+                                    <input type="text" oninput="allowOnlyNumbers(this)" maxlength="9" class="form-control" id="NumDonation1002" />
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-12">
+                            <div class="form-group">
+                                <label for="NumCCDNPS">u/s 80CCD NPS</label>
+                                <input type="text" oninput="allowOnlyNumbers(this)" maxlength="9" class="form-control" id="NumCCDNPS" />
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-12">
+                            <div class="form-group">
+                                <label for="NumInterestEduLoan">u/s 80E Interest on Education Loan</label>
+                                <input type="text" oninput="allowOnlyNumbers(this)" maxlength="9" class="form-control" id="NumInterestEduLoan" />
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="row">
+                        <div class="col-md-12">
+                            <div class="form-group">
+                                <label></label>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-12">
+                            <div class="form-group">
+                                <label for="NumTotalSalary">Total Salary</label>
+                                <input type="text" oninput="allowOnlyNumbers(this)" maxlength="9" class="form-control" id="NumTotalSalary" />
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-12">
+                            <div class="form-group">
+                                <input type="checkbox" id="ChkLess" />
+                                <label for="NumLessus10">Less u/s 10</label>
+                                <input type="text" oninput="allowOnlyNumbers(this)" maxlength="9" class="form-control" id="NumLessus10" />
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-12">
+                            <div class="form-group">
+                                <label for="NumLessHRA">Less HRA Exempted</label>
+                                <input type="text" oninput="allowOnlyNumbers(this)" maxlength="9" class="form-control" id="NumLessHRA" />
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-12">
+                            <div class="form-group">
+                                <label for="NumChildrenEduallowance">Children Edu. Allowance</label>
+                                <input type="text" oninput="allowOnlyNumbers(this)" maxlength="9" class="form-control" id="NumChildrenEduallowance" />
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-12">
+                            <div class="form-group">
+                                <label for="NumChildrenHostelallowance">Children Hostel allowance</label>
+                                <input type="text" oninput="allowOnlyNumbers(this)" maxlength="9" class="form-control" id="NumChildrenHostelallowance" />
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-12">
+                            <div class="form-group">
+                                <label for="NumSalaryIncome">Salary Income</label>
+                                <input type="text" oninput="allowOnlyNumbers(this)" maxlength="9" class="form-control" id="NumSalaryIncome" />
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-12">
+                            <div class="form-group">
+                                <label for="NumPrevEmployerIncome">Prev Employer Income</label>
+                                <input type="text" oninput="allowOnlyNumbers(this)" maxlength="9" class="form-control" id="NumPrevEmployerIncome" />
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-12">
+                            <div class="form-group">
+                                <label for="NumIncomeOthers">Income From Others/Int</label>
+                                <input type="text" oninput="allowOnlyNumbers(this)" maxlength="9" class="form-control" id="NumIncomeOthers" />
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="row">
+                        <div class="col-md-12">
+                            <div class="form-group">
+                                <label for="NumTotalTaxablePayable">Total Taxable Income</label>
+                                <input type="text" oninput="allowOnlyNumbers(this)" maxlength="9" class="form-control" id="NumTotalTaxablePayable" />
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-12">
+                            <div class="form-group">
+                                <label for="NumTaxAmount">Tax Amount</label>
+                                <input type="text" oninput="allowOnlyNumbers(this)" maxlength="9" class="form-control" id="NumTaxAmount" />
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-12">
+                            <div class="form-group">
+                                <label for="NumEducationCess">Education Cess</label>
+                                <input type="text" oninput="allowOnlyNumbers(this)" maxlength="9" class="form-control" id="NumEducationCess" />
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-12">
+                            <div class="form-group">
+                                <label for="NumTaxPayable">Tax Payable</label>
+                                <input type="text" oninput="allowOnlyNumbers(this)" maxlength="9" class="form-control" id="NumTaxPayable" />
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-12">
+                            <div class="form-group">
+                                <label for="NumPrevEmployerTDS">Prev Employer TDS</label>
+                                <input type="text" oninput="allowOnlyNumbers(this)" maxlength="9" class="form-control" id="NumPrevEmployerTDS" />
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-12">
+                            <div class="form-group">
+                                <label for="NumTDSDeducted">TDS Deducted</label>
+                                <input type="text" oninput="allowOnlyNumbers(this)" maxlength="9" class="form-control" id="NumTDSDeducted" />
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-12">
+                            <div class="form-group">
+                                <label for="NumProfessionalTaxDeducted">Professional Tax Deducted</label>
+                                <input type="text" oninput="allowOnlyNumbers(this)" maxlength="9" class="form-control" id="NumProfessionalTaxDeducted" />
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-12">
+                            <div class="form-group">
+                                <label for="NumBalanceTDS">Balance TDS</label>
+                                <input type="text" oninput="allowOnlyNumbers(this)" maxlength="9" class="form-control" id="NumBalanceTDS" />
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-12">
+                            <div class="form-group">
+                                <label for="NumTDSPerMonth">TDS Per Month</label>
+                                <input type="text" oninput="allowOnlyNumbers(this)" maxlength="9"  class="form-control" id="NumTDSPerMonth" />
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </fieldset>
+        <div class="row">
+            <div class="col-md-4">
+                <fieldset>
+                    <div class="row">
+                        <div class="col-md-12">
+                            <div class="form-group">
+                                <label for="NumHomeLoanPayment">Home Loan Payment</label>
+                                <input type="text" oninput="allowOnlyNumbers(this)" maxlength="9" class="form-control" id="NumHomeLoanPayment" />
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-12">
+                            <div class="form-group">
+                                <label for="txtSukanyaSam">Sukanya Samridhi A/C</label>
+                                <input type="text" oninput="allowOnlyNumbers(this)" maxlength="9" class="form-control" id="txtSukanyaSam" />
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-12">
+                            <div class="form-group">
+                                <label for="txtStampDuty">Stamp Duty & Registry</label>
+                                <input type="text" oninput="allowOnlyNumbers(this)" maxlength="9" class="form-control" id="txtStampDuty" />
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-12">
+                            <div class="form-group">
+                                <label for="txtTutionfee">Tution Fee</label>
+                                <input type="text" oninput="allowOnlyNumbers(this)" maxlength="9" class="form-control" id="txtTutionfee" />
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-12">
+                            <div class="form-group">
+                                <label for="NumTotalus80C">Total u/s 80 C </label>
+                                <input type="text" oninput="allowOnlyNumbers(this)" maxlength="9" class="form-control" id="NumTotalus80C" />
+                            </div>
+                        </div>
+                    </div>
+                </fieldset>
+            </div>
+            <div class="col-md-8">
+                <div class="card">
+                    <div class="table-responsive">
+                        <table id="tblTDSDeduction" class="table-width">
+                            <thead class="table-head">
+                                <tr>
+                                    <th style="display:none;">Code</th>
+                                    <th>Date</th>
+                                    <th>Basic</th>
+                                    <th>HRA</th>
+                                    <th>Conv</th>
+                                    <th>Allow</th>
+                                    <th>Other</th>
+                                    <th>Total</th>
+                                    <th>HRA Paid</th>
+                                    <th>Basic 40%</th>
+                                    <th>Exempt</th>
+                                    <th style="display:none;">Action</th>
+                                </tr>
+                            </thead>
+                            <tbody></tbody>
+                        </table>
+                    </div>
+                    <!-- Pagination container -->
+                    <div class="row">
+                        <div class="col-md-12">
+                            <div class="pagination-end">
+                                <div class="custom-pagination" id="tablePagination"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="row">
+            <div class="col-md-3">
+                <div class="btn-mt">
+                    <button onclick="window.location.href='@Url.Action("Index", "TDSDeductionList")'" type="button" class="btn btn-draft">
+                        <i class="fa fa-list"></i>Back to list
+                    </button>
+                </div>
+            </div>
+            <div class="offset-md-5 col-md-4">
+                <div class="btn-mt button-right">
+                    <button id="btn-save" type="submit" class="btn btn-primary"><i class="fa fa-save"></i>Save</button>
+                    <button id="btn_cancel" type="button" class="btn btn-danger"><i class="fa fa-close"></i>Cancel</button>
+                </div>
+            </div>
+        </div>
+    </form>
+</fieldset>
+ 
+<script src="~/js/GlobalFunction.js" asp-append-version="true"></script>
+<script>
+
+    const allFieldIds = [
+        "TxtDocId",
+        "ddlCode",
+        "TxtName",
+        "TxtPanNo",
+        "NumNoChildren",
+        "NumMobileNo",
+        "RDOldTaxRegime",
+        "RDNewTaxRegime",
+        "TxtPanHouseOwner",
+        "TxtRentPaid",
+        "TxtDOB",
+        "NumAge",
+        "DtDeductionMonth",
+        "btn_calculate",
+        "NumEPFVPF",
+        "NumPPF",
+        "NumSCSS",
+        "NumNCS",
+        "NumFD5YR",
+        "NumTaxsaving",
+        "NumLIP",
+        "NumNPS",
+        "NumHomeLoanInterest1",
+        "NumHomeLoanInterest2",
+        "NumMedicalSelf1",
+        "NumMedicalSelf2",
+        "NumMedicalParents1",
+        "NumMedicalParents2",
+        "NumMedicalSrParents1",
+        "NumMedicalSrParents2",
+        "NumDonation1",
+        "NumDonation2",
+        "NumDonation1001",
+        "NumDonation1002",
+        "NumCCDNPS",
+        "NumInterestEduLoan",
+        "NumTotalSalary",
+        "ChkLess",
+        "NumLessus10",
+        "NumLessHRA",
+        "NumChildrenEduallowance",
+        "NumChildrenHostelallowance",
+        "NumSalaryIncome",
+        "NumPrevEmployerIncome",
+        "NumIncomeOthers",
+        "NumTotalTaxablePayable",
+        "NumTaxAmount",
+        "NumEducationCess",
+        "NumTaxPayable",
+        "NumPrevEmployerTDS",
+        "NumTDSDeducted",
+        "NumProfessionalTaxDeducted",
+        "NumBalanceTDS",
+        "NumTDSPerMonth",
+        "NumHomeLoanPayment",
+        "txtSukanyaSam",
+        "txtStampDuty",
+        "txtTutionfee",
+        "NumTotalus80C"
+    ];
+
+    const itemRecords = [
+        'TxtEmpId',
+        'ddlEmpname',
+        'ddlDepartment',
+        'ddlOutType',
+        'dtDate',
+        'ddlShift',
+        'TxtRemark'
+    ];
+
+    let docId = "", readOnly;
+    function getQueryParam(param) {
+      return new URLSearchParams(window.location.search).get(param);
+    }
+    $(document).ready(function () {
+      initPage();
+    });
+
+    async function initPage() {
+      try {
+        await handleDocLoad();
+        setEnterKeyFocus(allFieldIds);
+        wireEvents();
+    } catch (err) {
+        toastr.error('Initialization failed: ' + err);
+    }
+    }
+
+    function wireEvents() {
+
+      $('#btn-save').on('click', async (e) => {
+        e.preventDefault();
+
+        try {
+          const data = await collectFormData();
+          console.log(data);
+          if(data.tdsDetailTables.length === 0){
+            toastr.error("Please add at least one record in the table.");
+            return;
+          }
+          docId ? UpdateData(data) : SaveData(data);
+        } catch (err) {
+          toastr.error("Error saving data: " + err);
+        }
+
+      });
+
+    $('#btn_calculate').on('click', async function() {
+        var empcode=$('#ddlCode').val() || 0;
+       try {         
+          let empPaymentList = await $.ajax({
+             url: "/TDSDeductionEntry/GetempPayList",
+             type: 'GET',
+             data:{empCode:empcode}
+          });
+          console.log(empPaymentList.data ?? []);
+          calculateEmployeeSalary(empPaymentList.data);
+       } catch (error) {       
+          console.error("Error fetching employee payment list:", error);
+       }
+    });
+
+    $('#ddlCode').on('change', function() {
+     var selectedOption = $(this).find('option:selected');
+     var employeeName = selectedOption.data('name');
+     var employeeCode = selectedOption.val();
+     var employeePAN = selectedOption.data('pan');
+     var employeeMobileNo = selectedOption.data('mobileno');
+     var employeeDOB = selectedOption.data('dob');
+     var age = selectedOption.data('age');
+     $('#TxtPanNo').val(employeePAN);
+     $('#NumMobileNo').val(employeeMobileNo);
+     $('#TxtDOB').val(employeeDOB);
+     $('#NumAge').val(age);
+     $('#TxtName').val(employeeName);
+    });
+
+    $('#NumHomeLoanInterest1').on('input', function(){
+          CalAmtCond();
+    });
+
+    $('#NumMedicalSelf1').on('input', function(){
+          CalAmtCond();
+    });
+    $('#NumMedicalParents1').on('input', function(){
+          CalAmtCond();
+    });
+    $('#NumMedicalSrParents1').on('input', function(){
+          CalAmtCond();
+    });
+    $('#NumDonation1').on('input', function(){
+          CalAmtCond();
+    });
+    $('#NumDonation1001').on('input', function(){
+          CalAmtCond();
+    });
+
+    }
+
+</script>
+
+<script>
+
+    function calculateOldTaxRegime() {
+    // Declare and get values from the form fields
+    let NumTotalSalary = parseFloat(document.getElementById("NumTotalSalaryNumTotalSalary").value) || 0;
+    let NumLessus10 = parseFloat(document.getElementById("NumLessus10").value) || 0;
+    let NumLessHRA = parseFloat(document.getElementById("NumLessHRA").value) || 0;
+    let NumChildrenEduallowance = parseFloat(document.getElementById("NumChildrenEduallowance").value) || 0;
+    let NumChildrenHostelallowance = parseFloat(document.getElementById("NumChildrenHostelallowance").value) || 0;
+
+    let txtSalIncome = NumTotalSalary - NumLessus10 - NumLessHRA - NumChildrenEduallowance - NumChildrenHostelallowance;
+    
+    // Deductions
+    let NumTotalus80C = parseFloat(document.getElementById("NumTotalus80C").value) || 0;
+    let NumHomeLoanInterest2 = parseFloat(document.getElementById("NumHomeLoanInterest2").value) || 0;
+    let NumCCDNPS = parseFloat(document.getElementById("NumCCDNPS").value) || 0;
+    let NumMedicalSelf2 = parseFloat(document.getElementById("NumMedicalSelf2").value) || 0;
+    let NumMedicalParents2 = parseFloat(document.getElementById("NumMedicalParents2").value) || 0;
+    let NumMedicalSrParents2 = parseFloat(document.getElementById("NumMedicalSrParents2").value) || 0;
+    let NumInterestEduLoan = parseFloat(document.getElementById("NumInterestEduLoan").value) || 0;
+    let NumDonation2 = parseFloat(document.getElementById("NumDonation2").value) || 0;
+    let NumDonation1002 = parseFloat(document.getElementById("NumDonation1002").value) || 0;
+    let NumPrevEmployerIncome = parseFloat(document.getElementById("NumPrevEmployerIncome").value) || 0;
+    let NumIncomeOthers = parseFloat(document.getElementById("NumIncomeOthers").value) || 0;
+
+    // Calculate taxable income
+    let txtTaxaIncm = txtSalIncome - NumTotalus80C - NumHomeLoanInterest2 - NumCCDNPS - NumMedicalSelf2
+                      - NumMedicalParents2 - NumMedicalSrParents2 - NumInterestEduLoan
+                      - NumDonation2 - NumDonation1002 + NumPrevEmployerIncome + NumIncomeOthers;
+
+    // Age and slab calculations
+    let age = parseInt(document.getElementById("NumAge").value, 10) || 0;
+    let minSlab = (age < 60) ? 250000 : 300000;
+    let NumTaxAmount = 0;
+
+    // Tax calculation logic
+    if (txtTaxaIncm <= minSlab) {
+        NumTaxAmount = 0;
+    } else {
+        let taxableIncome = txtTaxaIncm - minSlab;
+        if (taxableIncome > 1000000) {
+            let HRAEx = taxableIncome - 1000000;
+            NumTaxAmount = (500000 - minSlab) * 0.05;
+            NumTaxAmount += 500000 * 0.20;
+            NumTaxAmount += HRAEx * 0.30;
+        } else if (taxableIncome > 500000) {
+            let HRAEx = taxableIncome - 500000;
+            NumTaxAmount = (500000 - minSlab) * 0.05;
+            NumTaxAmount += HRAEx * 0.20;
+        } else {
+            NumTaxAmount = taxableIncome * 0.05;
+            if (txtTaxaIncm <= 500000) {
+                NumTaxAmount = Math.max(0, NumTaxAmount - 12500);
+            }
+        }
+    }
+
+    NumTaxAmount = Math.round(NumTaxAmount);
+    let NumEducationCess = Math.round(NumTaxAmount * 0.04);
+    let NumTaxPayable = NumTaxAmount + NumEducationCess;
+
+    // TDS and balance calculations
+    let NumTDSDeducted = parseFloat(document.getElementById("NumTDSDeducted").value) || 0;
+    let NumPrevEmployerTDS = parseFloat(document.getElementById("NumPrevEmployerTDS").value) || 0;
+    let NumProfessionalTaxDeducted = parseFloat(document.getElementById("NumProfessionalTaxDeducted").value) || 0;
+    
+    let NumBalanceTDS = Math.max(0, NumTaxPayable - NumTDSDeducted - NumPrevEmployerTDS - NumProfessionalTaxDeducted);
+
+    // Update the form with the results
+    document.getElementById("NumTaxAmount").value = NumTaxAmount;
+    document.getElementById("NumEducationCess").value = NumEducationCess;
+    document.getElementById("NumTaxPayable").value = NumTaxPayable;
+    document.getElementById("NumBalanceTDS").value = NumBalanceTDS;
+}
+
+    function calculateNewTaxRegime() {
+        let txtTaxaIncm = parseFloat(document.getElementById("NumTotalTaxablePayable").value) || 0;
+        let maxTaxRebate = 60000;  // Tax rebate applied when taxable income <= 1,275,000 before standard deduction
+        let eligibleIncomeForTaxRebate = 1200000;
+
+        let NumTaxAmount = 0;
+        let HRAEx = 0;
+        // Tax slabs logic
+        if (txtTaxaIncm > 2400000) {
+            HRAEx = txtTaxaIncm - 2400000;
+            NumTaxAmount = 400000 * 0.05; // 400,000 - 800,000 => 5%
+            NumTaxAmount += 400000 * 0.10; // 800,000 - 1,200,000 => 10%
+            NumTaxAmount += 400000 * 0.15; // 1,200,000 - 1,600,000 => 15%
+            NumTaxAmount += 400000 * 0.20; // 1,600,000 - 2,000,000 => 20%
+            NumTaxAmount += 400000 * 0.25; // 2,000,000 - 2,400,000 => 25%
+            NumTaxAmount += HRAEx * 0.30;  // Above 2,400,000 => 30%
+        } else if (txtTaxaIncm > 2000000) {
+            HRAEx = txtTaxaIncm - 2000000;
+            NumTaxAmount = 400000 * 0.05; // 400,000 - 800,000 => 5%
+            NumTaxAmount += 400000 * 0.10; // 800,000 - 1,200,000 => 10%
+            NumTaxAmount += 400000 * 0.15; // 1,200,000 - 1,600,000 => 15%
+            NumTaxAmount += 400000 * 0.20; // 1,600,000 - 2,000,000 => 20%
+            NumTaxAmount += HRAEx * 0.25;  // Rest => 25%
+        } else if (txtTaxaIncm > 1600000) {
+            HRAEx = txtTaxaIncm - 1600000;
+            NumTaxAmount = 400000 * 0.05; // 400,000 - 800,000 => 5%
+            NumTaxAmount += 400000 * 0.10; // 800,000 - 1,200,000 => 10%
+            NumTaxAmount += 400000 * 0.15; // 1,200,000 - 1,600,000 => 15%
+            NumTaxAmount += HRAEx * 0.20;  // Rest => 20%
+        } else if (txtTaxaIncm > 1200000) {
+            HRAEx = txtTaxaIncm - 1200000;
+            NumTaxAmount = 400000 * 0.05; // 400,000 - 800,000 => 5%
+            NumTaxAmount += 400000 * 0.10; // 800,000 - 1,200,000 => 10%
+            NumTaxAmount += HRAEx * 0.15;  // Rest => 15%
+        } else if (txtTaxaIncm > 800000) {
+            HRAEx = txtTaxaIncm - 800000;
+            NumTaxAmount = 400000 * 0.05; // 400,000 - 800,000 => 5%
+            NumTaxAmount += HRAEx * 0.10;  // Rest => 10%
+        } else {
+            NumTaxAmount = txtTaxaIncm * 0.05; // Default case for income <= 400000
+        }
+
+        // Tax rebate logic
+        if (txtTaxaIncm <= eligibleIncomeForTaxRebate) {
+            NumTaxAmount = 0; // No tax if income is less than or equal to the rebate limit
+        } else if (txtTaxaIncm > eligibleIncomeForTaxRebate) {
+            // Rebate applied for income greater than 1,200,000
+            let rebate = Math.min(maxTaxRebate, txtTaxaIncm - eligibleIncomeForTaxRebate);
+            NumTaxAmount -= rebate;
+        }
+
+        // Round to nearest integer for tax amount
+        NumTaxAmount = Math.round(NumTaxAmount);
+
+        // Education cess calculation
+        let NumEducationCess = Math.round(NumTaxAmount * 0.04);
+
+        // Total tax payable
+        let NumTaxPayable = NumTaxAmount + NumEducationCess;
+
+        // Deductibles like TDS, Professional Tax, etc.
+        let NumTDSDeducted = parseFloat(document.getElementById("NumTDSDeducted").value) || 0;
+        let NumPrevEmployerTDS = parseFloat(document.getElementById("NumPrevEmployerTDS").value) || 0;
+        let NumProfessionalTaxDeducted = parseFloat(document.getElementById("NumProfessionalTaxDeducted").value) || 0;
+
+        // Balance TDS to be paid
+        let NumBalanceTDS = Math.max(0, NumTaxPayable - NumTDSDeducted - NumPrevEmployerTDS - NumProfessionalTaxDeducted);
+
+        // Update fields with calculated values
+        document.getElementById("NumTaxAmount").value = NumTaxAmount;
+        document.getElementById("NumEducationCess").value = NumEducationCess;
+        document.getElementById("NumTaxPayable").value = NumTaxPayable;
+        document.getElementById("NumBalanceTDS").value = NumBalanceTDS;
+    }
+
+
+    function CalAmtCond() {
+        // Parsing input values to numeric
+        let NumTotalus80C = parseFloat(document.getElementById("NumTotalus80C")?.value);
+        let txtepfvpf = parseFloat(document.getElementById("NumEPFVPF").value);
+        let txtPPF = parseFloat(document.getElementById("NumPPF").value);
+        let txtSCSS = parseFloat(document.getElementById("NumSCSS").value);
+        let txtNSC = parseFloat(document.getElementById("NumNCS").value);
+        let txtFDgrfvyear = parseFloat(document.getElementById("NumFD5YR").value);
+        let txttaxSavBondMF = parseFloat(document.getElementById("NumTaxsaving").value);
+        let txtLIP = parseFloat(document.getElementById("NumLIP").value);
+        let txtNPS80cc = parseFloat(document.getElementById("NumNPS").value);
+        let txthomeLoanpayment = parseFloat(document.getElementById("NumHomeLoanPayment").value);
+        let txtSukanyaSam = parseFloat(document.getElementById("txtSukanyaSam").value);
+        let txtStampDuty = parseFloat(document.getElementById("txtStampDuty").value);
+        let txtTutionfee = parseFloat(document.getElementById("txtTutionfee").value);
+
+        // Calculate total under section 80C
+        NumTotalus80C = txtepfvpf + txtPPF + txtSCSS + txtNSC + txtFDgrfvyear + txttaxSavBondMF + txtLIP + txtNPS80cc + txthomeLoanpayment + txtSukanyaSam + txtStampDuty + txtTutionfee;
+
+        if (NumTotalus80C > 150000) {
+            NumTotalus80C = 150000;
+        }
+
+        document.getElementById("NumTotalus80C").value = NumTotalus80C ?? 0;
+
+        // Homeloan calculation
+        let txthomeloan = parseFloat(document.getElementById("NumHomeLoanInterest1").value);
+        let NumHomeLoanInterest2 = txthomeloan > 200000 ? 200000 : txthomeloan;
+        document.getElementById("NumHomeLoanInterest2").value = NumHomeLoanInterest2;
+
+        // 80D medical expenses for self
+        let txtAge = parseFloat(document.getElementById("NumAge").value);
+        let txt80dmedical = parseFloat(document.getElementById("NumMedicalSelf1").value);
+        let NumMedicalSelf2 = 0;
+
+        if (txtAge >= 60 && txt80dmedical > 50000) {
+            NumMedicalSelf2 = 50000;
+        } else if (txtAge < 60 && txt80dmedical > 25000) {
+            NumMedicalSelf2 = 25000;
+        } else {
+            NumMedicalSelf2 = txt80dmedical;
+        }
+
+        document.getElementById("NumMedicalSelf2").value = NumMedicalSelf2;
+
+        // 80D medical expenses for parents
+        let NumMedicalParents1 = parseFloat(document.getElementById("NumMedicalParents1").value);
+        let NumMedicalSrParents1 = parseFloat(document.getElementById("NumMedicalSrParents1").value);
+        let NumMedicalParents2 = 0;
+        let NumMedicalSrParents2 = 0;
+
+        if (NumMedicalParents1 > 0) {
+            NumMedicalParents2 = NumMedicalParents1 > 25000 ? 25000 : NumMedicalParents1;
+            document.getElementById("NumMedicalParents2").value = NumMedicalParents2;
+        }
+
+        if (NumMedicalSrParents1 > 0) {
+            NumMedicalSrParents2 = NumMedicalSrParents1 > 50000 ? 50000 : NumMedicalSrParents1;
+            document.getElementById("NumMedicalSrParents2").value = NumMedicalSrParents2;
+        }
+
+        // Salary Calculation
+        let txtSalIncome = parseFloat(document.getElementById("NumSalaryIncome").value);
+        let NumPrevEmployerIncome = parseFloat(document.getElementById("NumPrevEmployerIncome").value);
+        let NumIncomeOthers = parseFloat(document.getElementById("NumIncomeOthers").value);
+        let NumCCDNPS = parseFloat(document.getElementById("NumCCDNPS").value);
+        let NumInterestEduLoan = parseFloat(document.getElementById("NumInterestEduLoan").value);
+
+        let SalAmt = txtSalIncome + NumPrevEmployerIncome + NumIncomeOthers - NumTotalus80C - NumHomeLoanInterest2 - NumMedicalSelf2 - NumMedicalParents2 - NumMedicalSrParents2 - NumCCDNPS - NumInterestEduLoan;
+
+        // 80G Donations
+        let NumDonation1 = parseFloat(document.getElementById("NumDonation1").value);
+        let NumDonation2 = 0;
+
+        if (NumDonation1 > 0) {
+            let DonaTenper = Math.floor(SalAmt * 0.1 * 0.5);
+            let Amount1 = Math.floor(NumDonation1 * 0.5);
+            NumDonation2 = Amount1 > DonaTenper ? DonaTenper : Amount1;
+            document.getElementById("NumDonation2").value = NumDonation2;
+        }
+
+        // 80G Donations (100% Deduction)
+        let txt80gDonation100 = parseFloat(document.getElementById("NumDonation1001").value);
+        let NumDonation1002 = 0;
+
+        if (txt80gDonation100 > 0) {
+            let DonaTenper = Math.floor(SalAmt * 0.1);
+            let Amount1 = Math.floor(txt80gDonation100);
+            NumDonation1002 = Amount1 > DonaTenper ? DonaTenper : Amount1;
+            document.getElementById("NumDonation1002").value = NumDonation1002;
+        }
+    }
+        
+    function calculateEmployeeSalary(data) {
+        let TotSalary = 0;
+        let TotHraEx = 0;
+        let TotalBasic40 = 0;
+        let TDSDeduct = 0;
+        let NumLessus10 = 0;
+        let HRAEx = 0;
+        let Basic40 = 0;
+
+        let isUs10Checked = $('#ChkLess').is(':checked');
+        let IsRdNewChecked=$('#RDNewTaxRegime').is(':checked');
+
+        if (isUs10Checked) {
+            NumLessus10 = 75000;
+            if (NumLessus10 >= 75000) {
+                $('#NumLessus10').val(NumLessus10);
+            }
+        } else {
+            NumLessus10 = 50000;
+            if (NumLessus10 >= 50000) {
+                $('#NumLessus10').val(NumLessus10);
+            }
+        }
+
+    NumLessus10 = Math.round(NumLessus10);
+    $('#tblTDSDeduction tbody').empty();
+    data.forEach(function (item, index) {
+        const row = $('<tr></tr>');
+        row.append('<td id="date' + index + '">' + (item.SDATE ? item.SDATE.substring(0, 10) : '') + '</td>');
+        row.append('<td id="basic' + index + '">' + (item.BASIC ?? '') + '</td>');
+        row.append('<td id="hra' + index + '">' + (item.HRA ?? '') + '</td>');
+        row.append('<td id="conv' + index + '">' + (item.CONV ?? '') + '</td>');
+        row.append('<td id="allow' + index + '">' + (item.ALLOWANCE ?? '') + '</td>');
+        row.append('<td id="other' + index + '">' + (item.OTHERS ?? '') + '</td>');
+        row.append('<td id="total' + index + '">' + (item.M_GW_SALARY ?? '') + '</td>');
+        row.append('<td id="HRApaid' + index + '">' + (item.M_HRA ?? '') + '</td>');
+        row.append('<td id="basic40' + index + '">' + (item.M_BASIC ?? '') + ' </td>');
+        row.append('<td id="exempt' + index + '">0</td>');
+        $('#tblTDSDeduction tbody').append(row);
+
+        let SalaryAmt = 0;
+        SalaryAmt = item.BASIC + item.HRA + item.CONV + item.ALLOWANCE + item.spl_allow2 + item.FEST_AMT1 + item.FEST_AMT2 + item.OT_AMT + item.PROD_INC;
+
+        let epfVpf = parseFloat(document.getElementById("NumEPFVPF").value) || 0;
+        document.getElementById("NumEPFVPF").value = epfVpf + (parseFloat(item.PF) || 0);
+
+        let TDSDeduct = 0;
+        let BalMnth = 0;
+        let dtpDeduMonth = document.getElementById("DtDeductionMonth").value;
+        let Rentpaid = document.getElementById("TxtRentPaid").value;
+        let sdate=(item.SDATE).substring(0, 10);
+
+        let dtpDeduMonthDate = new Date(dtpDeduMonth); // Creates Date object from string
+        let sdateDate = new Date(sdate); // Creates Date object from string
+
+            console.log(dtpDeduMonthDate, sdateDate, dtpDeduMonth, sdate);
+
+        if ((dtpDeduMonthDate.getMonth()) === (sdateDate.getMonth())) {
+            TDSDeduct = TDSDeduct;
+            BalMnth++;
+        } else {
+            TDSDeduct += parseFloat(item.INCOM_TAX) || 0;
+        }
+
+        let Basic40 = (parseFloat(item.BASIC) || 0) * 0.4;
+        TotalBasic40 += Basic40;
+
+        let HRAEx = 0;
+
+        if (parseFloat(Rentpaid) === 0) {
+            HRAEx = 0;
+        } else {
+                HRAEx = parseFloat(Rentpaid) - (parseFloat(item.BASIC) || 0) * 0.1;
+            if (HRAEx > 0) {
+                if (HRAEx <= Basic40) {
+                    HRAEx = HRAEx;
+                } else if (Basic40 <= HRAEx) {
+                    HRAEx = Basic40;
+                    } else if (parseFloat(Rentpaid) <= HRAEx) {
+                        HRAEx = (parseFloat(Rentpaid).value);
+                    } else if (parseFloat(Rentpaid) <= Basic40) {
+                    HRAEx = Basic40;
+                }
+            } else {
+                HRAEx = 0;
+            }
+        }
+
+        TotSalary += SalaryAmt;
+        TotHraEx += HRAEx;
+    });
+     
+    if(IsRdNewChecked){
+        NumLessus10 = 75000;
+        if (NumLessus10 >= 75000) {
+         document.getElementById("NumLessus10").value = NumLessus10;
+        }
+    } else {
+         NumLessus10 = 50000;
+        if (NumLessus10 >= 50000) {
+          document.getElementById("NumLessus10").value = NumLessus10;
+        }
+    }
+
+    NumLessus10 = parseInt(NumLessus10);
+        document.getElementById("NumTotalSalary").value = TotSalary;
+        document.getElementById("NumTDSDeducted").value = TDSDeduct;
+
+    if (parseFloat(document.getElementById("TxtRentPaid").value) <= 0) {
+            document.getElementById("NumLessHRA").value = 0;
+    } else {
+            document.getElementById("NumLessHRA").value = TotHraEx;
+    }
+    document.getElementById("NumTaxAmount").value = 0;
+    document.getElementById("NumChildrenEduallowance").value = parseFloat(document.getElementById("NumNoChildren").value) * 100 * 12;
+    document.getElementById("NumChildrenHostelallowance").value = parseFloat(document.getElementById("NumNoChildren").value) * 300 * 12;
+
+
+    if(IsRdNewChecked){
+    console.log('n');
+    calculateOldTaxRegime();
+    }else{
+    console.log('o');
+    calculateNewTaxRegime();
+    }
+
+
+    }
+
+
+    async function handleDocLoad() {
+            docId = getQueryParam('id');
+            readOnly = getQueryParam('readOnly');
+            if (docId) {
+                $('#ddlDocType').prop('disabled', true);
+                await GetDocData(docId, readOnly);
+
+            } else {
+                const today = new Date();
+                const todayDate = today.getFullYear() + '-' +
+                    (today.getMonth() + 1).toString().padStart(2, '0') + '-' +
+                    today.getDate().toString().padStart(2, '0');
+                    $('#DtDeductionMonth').val(todayDate);
+                    GetEmployeeList();
+
+            }
+    }
+
+    function SaveData(saveDt) {
+                $.ajax({
+                            url: '@Url.Action("SaveOrUpdateTDSDeductionEntry", "TDSDeductionEntry")',
+                    type: 'POST',
+                    contentType: 'application/json',
+                    data: JSON.stringify(saveDt),
+                    success: function (response) {
+                        if (response?.status) {
+                            toastr.success("Data Insert successfully");
+                            setTimeout(() => {
+                                    window.location.href = '/TDSDeductionList/Index';
+                            }, 1500);
+                        } else {
+                            toastr.error(response?.message || "Save failed. Please try again.");
+                        }
+                    },
+                    error: function () {
+                        toastr.error("Error occurred while saving. Please contact admin.");
+                    }
+                });
+    }
+
+    function UpdateData(UpdateDt) {
+        $.ajax({
+                    url: '@Url.Action("SaveOrUpdateTDSDeductionEntry", "TDSDeductionEntry")',
+            type: 'POST',
+            contentType: 'application/json',
+            data: JSON.stringify(UpdateDt),
+            dataType: 'json',
+            success: function (response) {
+                if (response?.status) {
+                   toastr.success("Data Update successfully");
+                    // showFlashMessageByKey('update', 'success');
+                    setTimeout(() => {
+                            window.location.href = '/TDSDeductionList/Index';
+                    }, 1500);
+                } else {
+                    toastr.error("Update failed: " + (response?.message || "Unknown error."));
+                }
+            },
+            error: function (xhr, status, error) {
+                toastr.error("Data not updated: " + error);
+            }
+        });
+    }
+
+    async function fillHeaderData(headdata) {        
+        const data = headdata[0];
+        console.log(data);
+        GetEmployeeList();
+        $("#TxtDocId").val(data.EMP_CODE ?? "");
+            $("#ddlCode").val(data.EMP_CODE ?? "").trigger('change');
+            $("#TxtName").val(data.EMP_CODE ?? "");
+        $("#TxtPanNo").val(data.PAN ?? "");
+        $("#NumNoChildren").val(data.CHILD ?? 0);
+        $("#NumMobileNo").val(data.MOBILE ?? "");
+
+        $("#RDOldTaxRegime").prop("checked", data.TAX_REGIME === "Old");   
+        $("#RDNewTaxRegime").prop("checked", data.TAX_REGIME === "New");   
+
+        $("#TxtPanHouseOwner").val(data.RENT ?? 0);
+        $("#TxtRentPaid").val(data.RENT ?? 0);
+        // $("#TxtDOB").val(data.EDATE ? data.EDATE.substring(0, 10) : '');
+        $("#NumAge").val(data.AGE ?? 0);
+        $("#DtDeductionMonth").val(data.EFF_DATE ? data.EFF_DATE.substring(0, 10) : '');       
+        $("#NumEPFVPF").val(data.US80C_EPF ?? 0);
+        $("#NumPPF").val(data.US80C_PPF ?? 0);
+        $("#NumSCSS").val(data.US80C_SCSS ?? 0);
+        $("#NumNCS").val(data.US80C_NSC ?? 0);
+        $("#NumFD5YR").val(data.US80C_FD ?? 0);
+        $("#NumTaxsaving").val(data.US80C_TOT ?? 0);
+        $("#NumLIP").val(data.US80C_LIP ?? 0);
+        $("#NumNPS").val(data.US80C_NPS ?? 0);
+        $("#NumHomeLoanInterest1").val(data.HOME_LOAN ?? 0);
+        $("#NumHomeLoanInterest2").val(data.US80C_HL ?? 0); 
+        $("#NumMedicalSelf1").val(data.MEDICAL_S ?? 0);
+        $("#NumMedicalSelf2").val(data.MEDICAL_P ?? 0);
+        $("#NumMedicalParents1").val(data.MEDICAL_SP ?? 0);
+        $("#NumMedicalParents2").val(data.MEDICAL_P ?? 0);
+        $("#NumMedicalSrParents1").val(data.MEDICAL_P ?? 0);  
+        $("#NumMedicalSrParents2").val(data.MEDICAL_P ?? 0);   
+         
+        $("#NumDonation1").val(data.DONATION ?? 0);
+        $("#NumDonation2").val(data.DONATION100 ?? 0);
+        $("#NumDonation1001").val(data.DONATION100 ?? 0);
+        $("#NumDonation1002").val(data.DONATION100 ?? 0);
+ 
+        $("#NumCCDNPS").val(data.US80CCD ?? 0);         
+        $("#NumInterestEduLoan").val(data.INCOME_INT ?? 0);
+        $("#NumTotalSalary").val(data.TOT_SALARY ?? 0);
+        $("#ChkLess").prop("checked", data.HRA_EX > 0);  
+        $("#NumLessus10").val(data.US10 ?? 0);
+        $("#NumLessHRA").val(data.HRA_EX ?? 0);
+        $("#NumChildrenEduallowance").val(data.CHILD_EDU ?? 0);
+        $("#NumChildrenHostelallowance").val(data.CHILD_HOST ?? 0);
+
+        $("#NumSalaryIncome").val(data.SALARY_INCOME ?? 0);
+        $("#NumPrevEmployerIncome").val(data.PREV_INCOME ?? 0);
+        $("#NumIncomeOthers").val(data.PREV_INCOME ?? 0);   
+        $("#NumTotalTaxablePayable").val(data.TAX_PAY ?? 0);
+        $("#NumTaxAmount").val(data.TAX_AMT ?? 0);
+        $("#NumEducationCess").val(data.CESS_AMT ?? 0);
+        $("#NumTaxPayable").val(data.TAX_PAY ?? 0);
+        $("#NumPrevEmployerTDS").val(data.PREV_TDS ?? 0);
+        $("#NumTDSDeducted").val(data.TDS_AMT ?? 0);
+        $("#NumProfessionalTaxDeducted").val(data.PROFTAX_AMT ?? 0);
+        $("#NumBalanceTDS").val(data.TDS_AMT ?? 0);
+
+        $("#NumTDSPerMonth").val(data.TDS_MNTH ?? 0);
+        $("#NumHomeLoanPayment").val(data.HOME_LOAN ?? 0);
+
+        $("#txtSukanyaSam").val(data.US80C_SSA ?? 0);
+        $("#txtStampDuty").val(data.US80C_SD ?? 0);
+        $("#txtTutionfee").val(data.US80C_TU ?? 0);
+        $("#NumTotalus80C").val(data.US80C_TSB ?? 0);
+    }
+
+    async function fillItemDetailTable(itemsData) {
+        const data = itemsData; 
+        $('#tblTDSDeduction tbody').empty();  
+        data.forEach(function (item, index) {
+            const row = $('<tr></tr>'); 
+            row.append('<td id="date' + index + '">' + (item.SDATE ? item.SDATE.substring(0, 10) : '') + '</td>');
+            row.append('<td id="basic' + index + '">' + (item.BASIC ?? '') + '</td>');
+            row.append('<td id="hra' + index + '">' + (item.HRA ?? '') + '</td>');
+            row.append('<td id="conv' + index + '">' + (item.CONV ?? '') + '</td>');
+            row.append('<td id="allow' + index + '">' + (item.ALLOW ?? '') + '</td>');
+            row.append('<td id="other' + index + '">' + (item.OTHER ?? '') + '</td>');
+            row.append('<td id="total' + index + '">' + (item.TOTAL ?? '') + '</td>');
+            row.append('<td id="HRApaid' + index + '">' + (item.HRA_PAID ?? '') + '</td>');
+            row.append('<td id="basic40' + index + '">' + (item.HRA_40 ?? '') + ' </td>');
+            row.append('<td id="exempt' + index + '">0</td>');
+            $('#tblTDSDeduction tbody').append(row);
+        });
+    }
+
+    async function collectFormData() {
+        const tableDt=await collectDetailTableData();
+        const payAdvanceList = {
+                SaveOrUpdate: docId ? 'Update' : 'Save',
+                EmpCode: toNullableInt($("#ddlCode").val()),
+                EmpName: toNullableString($("#TxtName").val()),
+                Pan: toNullableString($("#TxtPanNo").val()),
+                Mobile: toNullableString($("#NumMobileNo").val()),
+                Child: toNullableInt($("#NumNoChildren").val()),
+                RentPan: toNullableString($("#TxtPanHouseOwner").val()),
+                Rent: parseFloat($("#TxtRentPaid").val()),
+                EffDate: toNullableDate($("#TxtDOB").val()),
+                IncomeInt: toNullableDate($("#NumIncomeOthers").val()),
+                TotSalary: toNullableDate($("#NumTotalSalary").val()),
+                PrevIncome: toNullableDate($("#NumPrevEmployerIncome").val()),
+                TaxRegime: null,  // old / new
+            // 80C Group
+                Us80C_EPF: parseFloat($("#NumEPFVPF").val()),
+                Us80C_PPF: parseFloat($("#NumPPF").val()),
+                Us80C_SCSS: parseFloat($("#NumSCSS").val()),
+                Us80C_NSC: parseFloat($("#NumNCS").val()),
+                Us80C_FD: parseFloat($("#NumFD5YR").val()),
+                Us80C_TSB: parseFloat($("#NumTaxsaving").val()),
+                Us80C_LIP: parseFloat($("#NumLIP").val()),
+                Us80C_NPS: parseFloat($("#NumNPS").val()),
+                Us80C_HL: parseFloat($("#NumHomeLoanInterest1").val()),
+                Us80C_SSA: parseFloat($("#NumHomeLoanInterest2").val()), // if different, rename
+                Us80C_SD: parseFloat($("#NumHomeLoanPayment").val()),
+            // 80D (Medical Insurance)
+                MedicalS: parseFloat($("#NumMedicalSelf1").val()),
+                MedicalP: parseFloat($("#NumMedicalParents1").val()),
+                MedicalSp: parseFloat($("#NumMedicalSelf2").val()),
+                Us80DSp: parseFloat($("#NumMedicalParents2").val()),
+            // Senior parents
+                Us80D: parseFloat($("#NumMedicalSrParents1").val()),
+                Us80D_P: parseFloat($("#NumMedicalSrParents2").val()),
+            // Donations
+                Donation: parseFloat($("#NumDonation1").val()),
+                Donation100: toNullableInt($("#NumDonation1001").val()),
+                Us80G: parseFloat($("#NumDonation2").val()),
+                Us80G100: toNullableInt($("#NumDonation1002").val()),
+            // CCD, NPS Additional
+                Us80CCD: parseFloat($("#NumCCDNPS").val()),
+            // Others
+                Us80E: parseFloat($("#NumInterestEduLoan").val()),
+                SalaryIncome: parseFloat($("#NumSalaryIncome").val()),
+                TbSalary: parseFloat($("#NumTotalTaxablePayable").val()),
+                TaxAmt: parseFloat($("#NumTaxAmount").val()),
+                CessAmt: parseFloat($("#NumEducationCess").val()),
+                TaxPay: parseFloat($("#NumTaxPayable").val()),
+                PrevTds: parseFloat($("#NumPrevEmployerTDS").val()),
+                TdsAmt: parseFloat($("#NumTDSDeducted").val()),
+                ProfTaxAmt: parseFloat($("#NumProfessionalTaxDeducted").val()),
+                BalAmt: parseFloat($("#NumBalanceTDS").val()),
+                TdsMnth: parseFloat($("#NumTDSPerMonth").val()),
+                HraEx: parseFloat($("#NumLessHRA").val()),
+                ChildEdu: parseFloat($("#NumChildrenEduallowance").val()),
+                ChildHost: parseFloat($("#NumChildrenHostelallowance").val()),
+                Us10: parseFloat($("#NumLessus10").val()),
+                HomeLoan: parseFloat($("#NumHomeLoanPayment").val()),
+            SaveOrUpdate:docId ? 'Update' : 'Save',
+            tdsDetailTables: tableDt
+        };
+        return payAdvanceList;
+    }
+
+    async  function collectDetailTableData() {
+        const tdsDetailTables = [];
+        $('#tblTDSDeduction tbody tr').each(function (index) {
+            const row = $(this);
+            const dtRow = {
+                SDATE: row.find("#date" + index).text() || null,
+                BASIC: parseFloat(row.find("#basic" + index).text()) || 0,
+                HRA: parseFloat(row.find("#hra" + index).text()) || 0,
+                CONV: parseFloat(row.find("#conv" + index).text()) || 0,
+                ALLOW: parseFloat(row.find("#allow" + index).text()) || 0,
+                OTHER: parseFloat(row.find("#other" + index).text()) || 0,
+                TOTAL: parseFloat(row.find("#total" + index).text()) || 0,
+                HRA_PAID: parseFloat(row.find("#HRApaid" + index).text()) || 0,
+                HRA_RECD: 0,              
+                HRA_40: parseFloat(row.find("#basic40" + index).text()) || 0,
+                HRA_EX: parseFloat(row.find("#exempt" + index).text()) || 0
+            };
+            tdsDetailTables.push(dtRow);
+        });
+        return tdsDetailTables;
+    }
+
+
+   
+    function GetDocTypeAsync(selectedValue) {
+          return new Promise((resolve, reject) => {
+              $.ajax({
+                  url: '@Url.Action("GetDocType", "AdvanceListCreation")',
+                  type: 'GET',
+                  dataType: 'json',
+                  success: function (response) {
+                      if (response.status) {
+                          const $dropdown = $('#ddlDocType');
+                          $dropdown.empty();
+                          $.each(response.data, function (index, item) {
+                              $dropdown.append(`<option value="${item.CODE}">${item.NAME}</option>`);
+                          });
+
+                          if (selectedValue && $dropdown.find(`option[value="${selectedValue}"]`).length > 0) {
+                              $dropdown.val(selectedValue).trigger('change');
+                          } else {
+                              $dropdown.prop('selectedIndex', 0);
+                          }
+
+                          resolve();
+                      } else {
+                          reject("Invalid response status.");
+                      }
+                  },
+                  error: function (xhr, status, error) {
+                      toastr.error("Document Type Load failed: " + error);
+                      reject(error);
+                  }
+              });
+          });
+    }
+
+    function GetEmployeeList(selectedValue=null) {
+        $.ajax({
+            url: '@Url.Action("GetEmployeeList", "TDSDeductionEntry")',
+            type: 'GET',
+            dataType: 'json',
+            success: function (response) {
+                if (response.status) {
+                    console.log(response.data);
+                    const $DropdownId = $('#ddlCode');
+                    $DropdownId.empty();
+                    $DropdownId.append('<option value="">- Select Employee Name -</option>');
+                    $.each(response.data, function (index, item) {
+                        $DropdownId.append(`<option
+                        value="${item.CODE}"
+                        data-name="${item.NAME}"
+                        data-pan="${item.PAN}"
+                        data-mobileNo="${item.MOBILE}"
+                        data-dob="${item.DOB}"
+                        data-age="${item.AGE}"
+                        >${item.CODE} || ${item.NAME}
+                        </option>`);
+                    });
+
+                    $DropdownId.select2({
+                        placeholder: "- Select -",
+                        allowClear: true
+                    });
+
+                    if (selectedValue && $DropdownId.find(`option[value="${selectedValue}"]`).length > 0) {
+                        $DropdownId.val(selectedValue).trigger('change');
+                    }
+                    else {
+                        $DropdownId.val('').trigger('change');
+                    }
+
+                } else {
+                    toastr.error("data Load failed");
+                }
+            },
+            error: function (xhr, status, error) {
+                toastr.error("data Load failed", error);
+            }
+        });
+    }
+
+    function GetDocid(Doctypeval) {
+        $.ajax({
+            url: '@Url.Action("GetMaxVNo", "AdvanceListCreation")',
+            type: 'GET',
+            data:{vtype:Doctypeval},
+            success: function (response) {
+                if (response.status === true && response.data) {
+                    $('#NumDocNo').val(response.data.vNo || '');
+                    $('#TxtDocId').val(response.data.docId || '');
+                } else {
+                    $('#NumDocNo').val('');
+                    $('#TxtDocId').val('');
+                }
+            },
+            error: function (xhr, status, error) {
+                toastr.error('Error fetching Doc ID:', error);
+            }
+        });
+    }
+
+    async function GetDocData(MasterTblId, readOnly) {
+        try {
+            const response = await $.ajax({
+                url: '/TDSDeductionEntry/GetTDSDeductionEntryList',
+                type: 'GET',
+                    data: { EMP_CODE: MasterTblId }
+            });
+            if (response.status) {                       
+                        await fillHeaderData(response.tdsheader);
+                        await fillItemDetailTable(response.tdsdetail);
+                if (readOnly === 'true') {
+                    $('#btn-save, #cancelBtn').hide();
+                    disableAllFields();
+                } else {
+                    $('#btn-save, #cancelBtn').show();
+                    enableAllFields();
+                }
+            } else {
+                toastr.error('No data returned.');
+            }
+        } catch (error) {
+            toastr.error('Failed to load data.');
+            console.error(error);
+        }
+    }
+
+    function formatDate(dateStr) {
+      if (!dateStr) return '';
+      const d = new Date(dateStr);
+      return d.toISOString().split('T')[0];
+    }
+
+    function parseIntSafe(value) {
+        const parsed = parseInt(value, 10);
+        return isNaN(parsed) ? null : parsed;
+    }
+
+    function parseFloatSafe(value) {
+        const parsed = parseFloat(value);
+        return isNaN(parsed) ? null : parsed;
+    }
+
+     function parseDate(dateStr) {
+        if (!dateStr) return null;
+        const parts = dateStr.split(/[-\/]/);
+        if (parts.length === 3) {
+            let [day, month, year] = parts.map(p => parseInt(p, 10));
+            if (year < 1000) year += 2000;
+            return new Date(year, month - 1, day);
+        }
+        return null;
+     }
+
+    function toNullableInt(val) {
+        const parsed = parseInt(val);
+        return isNaN(parsed) ? null : parsed;
+    }
+
+    function toNullableDate(val) {
+        const date = new Date(val);
+        return isNaN(date.getTime()) ? null : val;
+    }
+
+    function toNullableString(val) {
+      return val?.trim() || null;
+    }
+
+    function allowOnlyDecimal(input) {
+      input.value = input.value
+        .replace(/[^0-9.]/g, '')
+        .replace(/(\..*)\./g, '$1');
+    }
+
+    function allowOnlyNumbers(input) {
+      input.value = input.value.replace(/[^0-9]/g, '');
+    }
+
+    function setFieldsEnabled(enabled) {
+      allFieldIds.forEach(id => {
+        const el = document.getElementById(id);
+        if (el) {
+          el.disabled = !enabled;
+        }
+      });
+    }
+
+
+    function parseDecimalSafe(val) {
+        const num = parseFloat(val);
+        return isNaN(num) ? null : num;
+    }
+
+    function setEnterKeyFocus(sequence) {
+               sequence.forEach((id, index) => {
+                   $(`#${id}`).on('keypress', function (e) {
+                       if (e.key === 'Enter') {
+                           e.preventDefault();
+                           if (index + 1 < sequence.length) {
+                               $(`#${sequence[index + 1]}`).focus();
+                           }
+                       }
+                   });
+               });
+    }
+
+    function enableAllFields() {
+      allFieldIds.forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.disabled = false;
+      });
+    }
+
+    function disableAllFields() {
+      allFieldIds.forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.disabled = true;
+      });
+    }
+
+
+</script>

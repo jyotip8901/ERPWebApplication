@@ -1,0 +1,2814 @@
+﻿@{
+    ViewBag.Title = "Employee Master";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+
+    var currentMenu = ViewBag.CurrentMenu as string;
+    bool canPrint = false;
+    bool canExport = false;
+    bool canMail = false;
+    bool canApproval = false;
+
+
+    foreach (var permission in Model.UserMenuPermissions)
+    {
+        if (permission.MENU_NAME == ViewBag.CurrentMenu)
+        {
+            canPrint = Model.UserLevel == 1 || permission._PRINT == 1;
+            canExport = Model.UserLevel == 1 || permission._EXPORT == 1;
+            canMail = Model.UserLevel == 1 || permission._MAIL == 1;
+            canApproval = Model.UserLevel == 1 || permission._APPROVAL == 1;
+            break;
+        }
+    }
+}
+<style>
+    .photo-view-box {
+        width: 200px;
+        border: 1px solid #999;
+        padding: 10px;
+        background: #e5e5e5;
+        text-align: center;
+        border-radius: 5px;
+        margin-top: 20px;
+    }
+
+    .photo-view {
+        width: 100%;
+        height: 120px;
+        background-color: #efefef;
+        margin-bottom: 10px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        overflow: hidden;
+        border-radius: 5px;
+    }
+
+    .file-input {
+        width: 100%;
+        margin-top: 10px;
+        padding: 5px;
+        border: 1px solid #ccc;
+        background: #fff;
+        border-radius: 5px;
+        font-size: 14px;
+    }
+
+    .file-name {
+        margin-top: 5px;
+        font-size: 12px;
+        color: #333;
+        white-space: nowrap; /* Prevent text from wrapping */
+        overflow: hidden;
+        text-overflow: ellipsis; /* Truncate text if too long */
+        text-align: center;
+    }
+
+    .btn-danger {
+        width: 100%;
+        margin-top: 10px;
+        border-radius: 5px;
+        font-size: 14px;
+    }
+
+
+    .error-border {
+        border-color: red !important;
+    }
+
+    select.error-border {
+        border: 1px solid red !important;
+    }
+
+    .preview-image {
+        max-width: 100px !important;
+        max-height: 100px !important;
+    }
+
+
+</style>
+<fieldset>
+    <legend class="legend-field">Employee Master</legend>
+    
+
+    <form id="EmployeeMasterForm">
+        <input type="hidden" class="form-control" id="TxtCode" name="CODE">
+        <div class="row">
+            <div class="offset-md-6 col-md-6">
+                <div class="button-right mb-2">
+                    @if (canApproval)
+                    {
+                        <button class="btn btn-send">
+                            <i class="fa fa-paper-plane"></i> Approval Send
+                        </button>
+                    }
+                    <button class="btn btn-approved">
+                        <i class="fa fa-check"></i> Approved
+                    </button>
+                </div>
+            </div>
+        </div>
+        <div class="navtab-form">
+            <ul class="nav nav-tabs" id="formTabs" role="tablist">
+                <li class="nav-item">
+                    <button class="nav-link active" id="tab1-tab" data-bs-toggle="tab" data-bs-target="#tab1" type="button" role="tab">Employee Details</button>
+                </li>
+                <li class="nav-item">
+                    <button class="nav-link" id="tab2-tab" data-bs-toggle="tab" data-bs-target="#tab2" type="button" role="tab">Experience & Qualification</button>
+                </li>
+                <li class="nav-item">
+                    <button class="nav-link" id="tab3-tab" data-bs-toggle="tab" data-bs-target="#tab3" type="button" role="tab">Attachment & Family</button>
+                </li>
+            </ul>
+
+            <div class="tab-content">
+                <!-- tab 1 -->
+                <div class="tab-pane fade show active" id="tab1" role="tabpanel">
+                    <div class="row">
+                        <div class="col-md-9">
+                            <fieldset class="fieldset-sub">
+                                <legend class="sub-legend">Employee Identity</legend>
+                                <div class="row">
+                                    <div class="col-md-3">
+                                        <div class="form-group">
+                                            <label>Emp. Code <span class="required">*</span></label>
+                                            <div class="input-icon-wrapper">
+                                                <input type="text" oninput="allowOnlyNumbers(this)" class="form-control" id="txtEmpCode" maxlength="8" placeholder="Enter Emp code">
+                                                <span class="input-icon"><i class="fa fa-search"></i></span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-3">
+                                        <div class="form-group">
+                                            <label>Rejoin Code</label>
+                                            <input type="text" class="form-control" id="txtRejoinCode" maxlength="8" placeholder="Enter Rejoin Code">
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="col-md-3">
+                                        <div class="form-group">
+                                            <label>Title<span class="required">*</span></label>
+                                            <select class="form-control" id="ddlTitle">
+                                                <option>Mr</option>
+                                                <option>Mrs</option>
+                                                <option>Ms</option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-3">
+                                        <div class="form-group">
+                                            <label>First Name <span class="required">*</span></label>
+                                            <input type="text" class="form-control" id="txtFirstName" maxlength="20" placeholder="Enter First name">
+                                        </div>
+                                    </div>
+                                    <div class="col-md-3">
+                                        <div class="form-group">
+                                            <label>Middle Name</label>
+                                            <input type="text" class="form-control" id="txtMiddleName" maxlength="20" placeholder="Enter Middle name">
+                                        </div>
+                                    </div>
+                                    <div class="col-md-3">
+                                        <div class="form-group">
+                                            <label>Last Name</label>
+                                            <input type="text" class="form-control" id="txtLastName" maxlength="20" placeholder="Enter Last name">
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="col-md-3">
+                                        <div class="form-group">
+                                            <label>Employee Name<span class="required">*</span></label>
+                                            <input type="text" class="form-control" id="txtEmpName" maxlength="50" placeholder="Full name">
+                                        </div>
+                                    </div>
+                                    <div class="col-md-3">
+                                        <div class="form-group">
+                                            <label>Father/Mother Name <span class="required">*</span></label>
+                                            <input type="text" class="form-control" id="txtFatherHusband" maxlength="30" placeholder="Father or Husband name">
+                                        </div>
+                                    </div>
+                                    <div class="col-md-3">
+                                        <div class="form-group">
+                                            <label>Spouse Name</label>
+                                            <input type="text" class="form-control" id="txtSpouseName" maxlength="30" placeholder="Spouse name">
+                                        </div>
+                                    </div>
+                                    <div class="col-md-3">
+                                        <div class="form-group">
+                                            <label>Employee Type</label>
+                                            <select class="form-control" id="ddlEmptype">
+                                                <option value="">Select Employee Type</option>
+                                                <option value="">On Roll</option>
+                                                <option value="">Contract</option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                </div>
+                            </fieldset>
+                        </div>
+                        <div class="col-md-3">
+                            <div class="photo-view-box">
+                                <div class="photo-view" id="previewShow">
+                                    <!-- Image preview will be shown here -->
+                                </div>
+                                <div class="row">
+                                    <div class="col-md-12">
+                                        <input type="file" id="fileInput" class="file-input">
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="col-md-12">
+                                        <div id="fileName" class="file-name"></div> <!-- This will show the file name -->
+                                        <button class="btn btn-danger mt-2" id="btn_photo_remove" type="button">
+                                            <i class="fa fa-close"></i> Remove
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-6">
+                            <!-- Personal Details -->
+                            <fieldset class="fieldset-sub">
+                                <legend class="sub-legend">Personal Details</legend>
+                                <div class="row">
+                                    <div class="col-md-3">
+                                        <div class="form-group">
+                                            <label>Date of Birth <span class="required">*</span></label>
+                                            <input type="date" class="form-control" id="txtDOB">
+                                        </div>
+                                    </div>
+                                    <div class="col-md-2">
+                                        <div class="form-group">
+                                            <label>Age</label>
+                                            <input type="text" oninput="allowOnlyNumbers(this)" maxlength="3" class="form-control" id="NumAge" placeholder="Age">
+                                        </div>
+                                    </div>
+                                    <div class="col-md-3">
+                                        <div class="form-group">
+                                            <label>Gender <span class="required">*</span></label>
+                                            <select class="form-control" id="ddlGender">
+                                                <option value="">Select Gender</option>
+                                                <option>Male</option>
+                                                <option>Female</option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <div class="form-group">
+                                            <label>Marital Status</label>
+                                            <select class="form-control" id="ddlMaritalStatus">
+                                                <option value="">Select Marital Status</option>
+                                                <option>Unmarried</option>
+                                                <option>Married</option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="col-md-4">
+                                        <div class="form-group position-relative">
+                                            <label for="DtDOM">Date of Marriage</label>
+                                            <div class="calender-check">
+                                                <input type="date" class="form-control" id="DtDOM" name="DOM" style="padding-left: 30px;">
+                                                <input type="checkbox" id="chkDOM" class="checkbox-inside">
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-3">
+                                        <div class="form-group">
+                                            <label>Referred By</label>
+                                            <input type="text" class="form-control" id="txtReferred" maxlength="100" placeholder="Enter Referred By">
+                                        </div>
+                                    </div>
+                                    <div class="col-md-5">
+                                        <div class="form-group position-relative">
+                                            <label for="DtProbationPeriod">Probation Period End Date</label>
+                                            <div class="calender-check">
+                                                <input type="date" class="form-control" id="DtProbationPeriod" name="ProbationPeriod" style="padding-left: 30px;">
+                                                <input type="checkbox" id="chkProbationperiod" class="checkbox-inside">
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </fieldset>
+                        </div>
+                        <div class="col-md-6">
+                            <!-- Contact Details -->
+                            <fieldset class="fieldset-sub">
+                                <legend class="sub-legend">Contact Details</legend>
+                                <div class="row">
+                                    <div class="col-md-4">
+                                        <div class="form-group">
+                                            <label>Contact No <span class="required">*</span></label>
+                                            <input type="text" class="form-control" oninput="allowOnlyNumbers(this)" maxlength="10" id="NumContact" placeholder="Enter Phone number">
+                                        </div>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <div class="form-group">
+                                            <label>Mobile No <span class="required">*</span></label>
+                                            <input type="text" class="form-control" oninput="allowOnlyNumbers(this)" id="NumMobile" maxlength="10" placeholder="Enter Mobile number">
+                                        </div>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <div class="form-group">
+                                            <label>Email ID</label>
+                                            <input type="email" class="form-control" id="txtEmail" maxlength="50" placeholder="Email address">
+                                            @*  <div id="emailError" class="invalid-feedback" style="display:none;">Invalid email format</div> *@
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="col-md-3">
+                                        <div class="form-group">
+                                            <label>Blood Group</label>
+                                            <select class="form-control" id="ddlBloodGroup">
+                                                <option value="">Select Blood Group</option>
+                                                <option>A-</option>
+                                                <option>B-</option>
+                                                <option>O-</option>
+                                                <option>AB-</option>
+                                                <option>A+</option>
+                                                <option>B+</option>
+                                                <option>O+</option>
+                                                <option>AB+</option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-3">
+                                        <div class="form-group">
+                                            <label>Religion</label>
+                                            <select class="form-control" id="txtReligion">
+                                                <option value="">Select Religion</option>
+                                                <option value="Hindu">Hindu</option>
+                                                <option value="Muslim">Muslim</option>
+                                                <option value="Christian">Christian</option>
+                                                <option value="Sikh">Sikh</option>
+                                                <option value="Buddhist">Buddhist</option>
+                                                <option value="Jain">Jain</option>
+                                                <option value="Other">Other</option>
+                                            </select>
+                                            @*  <input type="text" class="form-control" id="txtReligion" maxlength="30" placeholder="Religion"> *@
+                                        </div>
+                                    </div>
+                                </div>
+                            </fieldset>
+                        </div>
+                    </div>
+
+                    <!-- Address Details -->
+                    <fieldset class="fieldset-sub">
+                        <legend class="sub-legend">Address Details</legend>
+                        <div class="row">
+                            <div class="col-md-3">
+                                <div class="form-group">
+                                    <label>Permanent Address 1<span class="required">*</span></label>
+                                    <textarea class="form-control" id="txtPermAddress1" maxlength="50" placeholder="Enter Permanent address"></textarea>
+                                </div>
+                            </div>
+                            <div class="col-md-3">
+                                <div class="form-group">
+                                    <label>Permanent Address 2<span class="required">*</span></label>
+                                    <textarea class="form-control" id="txtPermAddress2" maxlength="50" placeholder="Enter Permanent address"></textarea>
+                                </div>
+                            </div>
+                            <div class="col-md-3">
+                                <div class="form-group">
+                                    <label>Permanent Address 3</label>
+                                    <textarea class="form-control" id="txtPermAddress3" maxlength="50" placeholder="Enter Permanent address"></textarea>
+                                </div>
+                            </div>
+                            <div class="col-md-3">
+                                <div class="form-group">
+                                    <label>Permanent City <span class="required">*</span></label>
+                                    <select class="form-control" id="ddlPermCity">
+                                        <option value="">--Select Permanent City--</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-12">
+                                <label class="checkbox-input">
+                                    <input type="checkbox" id="ChkSameaspresent" />
+                                    Same as Present Address
+                                </label>
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-3">
+                                <div class="form-group">
+                                    <label>Present Address 1</label>
+                                    <textarea class="form-control" id="txtTemporaryAddress1" maxlength="50" placeholder="Enter Present address"></textarea>
+                                </div>
+                            </div>
+                            <div class="col-md-3">
+                                <div class="form-group">
+                                    <label>Present Address 2</label>
+                                    <textarea class="form-control" id="txtTemporaryAddress2" maxlength="50" placeholder="Enter Present address"></textarea>
+                                </div>
+                            </div>
+                            <div class="col-md-3">
+                                <div class="form-group">
+                                    <label>Present Address 3</label>
+                                    <textarea class="form-control" id="txtTemporaryAddress3" maxlength="50" placeholder="Enter Present address"></textarea>
+                                </div>
+                            </div>
+                            <div class="col-md-3">
+                                <div class="form-group">
+                                    <label>Present City</label>
+                                    <select class="form-control" id="ddlTempCity">
+                                        <option value="">--Select Temporary City--</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                        </div>
+                    </fieldset>
+
+                    <!-- Official Details -->
+                    <fieldset class="fieldset-sub">
+                        <legend class="sub-legend">Official Details</legend>
+                        <div class="row">
+                            <div class="col-md-2">
+                                <div class="form-group">
+                                    <label>Type <span class="required">*</span></label>
+                                    <select class="form-control" id="ddlType">
+                                        <option value="">--Select Type--</option>
+                                        <option>Worker</option>
+                                        <option>Staff</option>
+                                        <option>Others</option>
+                                        <option>Semi Staff</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="col-md-2">
+                                <div class="form-group">
+                                    <label>Department<span class="required">*</span></label>
+                                    <select class="form-control" id="ddlDepartment">
+                                        <option value="">--Select Department--</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="col-md-2">
+                                <div class="form-group">
+                                    <label>Designation <span class="required">*</span></label>
+                                    <select class="form-control" id="ddlDesignation">
+                                        <option value="">--Select Designation--</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="col-md-2">
+                                <div class="form-group">
+                                    <label>Place</label>
+                                    <select class="form-control" id="ddlPlace">
+                                        <option value="">--Select Place--</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="col-md-2">
+                                <div class="form-group">
+                                    <label>Incentive Place</label>
+                                    <select class="form-control" id="ddlIncentive">
+                                        <option value="">--Select Incentive Place--</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="col-md-2">
+                                <div class="form-group">
+                                    <label>Cader</label>
+                                    <select class="form-control" id="ddlCader">
+                                        <option value="">--Select Cader--</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-2">
+                                <div class="form-group">
+                                    <label>Category/WPlace <span class="required">*</span></label>
+                                    <select class="form-control" id="ddlCategoryWPlace">
+                                        <option value="">--Select Category/WPlace--</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="col-md-2">
+                                <div class="form-group">
+                                    <label>Grade</label>
+                                    <select class="form-control" id="ddlGrade">
+                                        <option value="">--Select Grade--</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="col-md-2">
+                                <div class="form-group">
+                                    <label>Job Responsibility</label>
+                                    <select class="form-control" id="ddlJobResponsibility">
+                                        <option value="">--Select Job Responsibility--</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="col-md-2">
+                                <div class="form-group position-relative">
+                                    <label for="dtPermanentDate">Permanent Date</label>
+                                    <div class="calender-check">
+                                        <input type="date" class="form-control" id="dtPermanentDate" name="PermanentDate" style="padding-left: 30px;">
+                                        <input type="checkbox" id="chkPermanentDate" class="checkbox-inside">
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-2">
+                                <div class="form-group position-relative">
+                                    <label for="dtJoinDate">Join Date<span class="required">*</span></label>
+                                    <div class="calender-check">
+                                        <input type="date" class="form-control" id="dtJoinDate" name="JoinDate" style="padding-left: 30px;">
+                                        <input type="checkbox" id="chkJoinDate" class="checkbox-inside">
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-2">
+                                <div class="form-group position-relative">
+                                    <label for="dtResignDate">Resignation Date</label>
+                                    <div class="calender-check">
+                                        <input type="date" class="form-control" id="dtResignDate" name="ResignDate" style="padding-left: 30px;">
+                                        <input type="checkbox" id="chkResignDate" class="checkbox-inside">
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </fieldset>
+                    <!-- Experience & Benefits -->
+                    <fieldset class="fieldset-sub">
+                        <legend class="sub-legend">Other Compliance</legend>
+                        <div class="row">
+                        </div>
+                        <div class="row">
+                            <div class="col-md-2">
+                                <div class="form-group">
+                                    <label>PF Applicable</label>
+                                    <select class="form-control" id="ddlPfAppl">
+                                        <option value="">N/A</option>
+                                        <option>Yes</option>
+                                        <option>No</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="col-md-2">
+                                <div class="form-group">
+                                    <label>PF No</label>
+                                    <input type="text" class="form-control" id="dtPFNo" maxlength="30" placeholder="Enter PF No">
+                                </div>
+                            </div>
+                            <div class="col-md-2">
+                                <div class="form-group position-relative">
+                                    <label for="dtPFDate">PF Date</label>
+                                    <div class="calender-check">
+                                        <input type="date" class="form-control" id="dtPFDate" name="PFDate" style="padding-left: 30px;">
+                                        <input type="checkbox" id="chkPFDate" class="checkbox-inside">
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-2">
+                                <div class="form-group">
+                                    <label>ESI Applicable</label>
+                                    <select class="form-control" id="ddlEsiAppl">
+                                        <option value="">N/A</option>
+                                        <option>Yes</option>
+                                        <option>No</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="col-md-2">
+                                <div class="form-group">
+                                    <label>ESI No</label>
+                                    <input type="text" class="form-control" id="dtESINo" maxlength="30" placeholder="Enter ESI No">
+                                </div>
+                            </div>
+                            <div class="col-md-2">
+                                <div class="form-group position-relative">
+                                    <label for="dtESIDate">ESI Date</label>
+                                    <div class="calender-check">
+                                        <input type="date" class="form-control" id="dtESIDate" name="ESIDate" style="padding-left: 30px;">
+                                        <input type="checkbox" id="chkESIDate" class="checkbox-inside">
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-2">
+                                <div class="form-group">
+                                    <label>Risk Zone</label>
+                                    <select class="form-control" id="ddlRiskZone">
+                                        <option value="">N/A</option>
+                                        <option>Yes</option>
+                                        <option>No</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="col-md-2">
+                                <div class="form-group">
+                                    <label>VPF Applicable</label>
+                                    <select class="form-control" id="ddlVPFAppl">
+                                        <option value="">N/A</option>
+                                        <option>Yes</option>
+                                        <option>No</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="col-md-2">
+                                <div class="form-group position-relative">
+                                    <label for="dtVPFDate">VPF Date</label>
+                                    <div class="calender-check">
+                                        <input type="date" class="form-control" id="dtVPFDate" name="VPFDate" style="padding-left: 30px;">
+                                        <input type="checkbox" id="chkVPFDate" class="checkbox-inside">
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-2">
+                                <div class="form-group">
+                                    <label>UAN</label>
+                                    <input type="text" oninput="allowOnlyNumbers(this)" maxlength="12" class="form-control" id="NumUAN" placeholder="Enter UAN">
+                                </div>
+                            </div>
+                            <div class="col-md-2">
+                                <div class="form-group">
+                                    <label>Offday</label>
+                                    <select class="form-control" id="ddlOffday">
+                                        <option value="">Select Offday</option>
+                                        <option value="Sun">Sun</option>
+                                        <option value="Mon">Mon</option>
+                                        <option value="Tue">Tue</option>
+                                        <option value="Wed">Wed</option>
+                                        <option value="Thu">Thu</option>
+                                        <option value="Fri">Fri</option>
+                                        <option value="Sat">Sat</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="col-md-2">
+                                <div class="form-group">
+                                    <label>Shift <span class="required">*</span></label>
+                                    <select class="form-control" id="ddlShift">
+                                        <option value="">Select Shift</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+                    </fieldset>
+
+                    <!-- Identity Details -->
+                    <fieldset class="fieldset-sub">
+                        <legend class="sub-legend">Identity & Personal Info</legend>
+
+                        <div class="row">
+                            <div class="col-md-2">
+                                <div class="form-group">
+                                    <label>PAN</label>
+                                    <input type="text" maxlength="10" class="form-control" id="txtPAN" placeholder="Enter PAN">
+                                </div>
+                            </div>
+                            <div class="col-md-3">
+                                <div class="form-group">
+                                    <label>Aadhar No <span class="required">*</span></label>
+                                    <input type="text" oninput="allowOnlyNumbers(this)" maxlength="12" class="form-control" id="txtAadhar" placeholder="Enter Aadhar No">
+                                </div>
+                            </div>
+                            <div class="col-md-3">
+                                <div class="form-group">
+                                    <label>Voter ID</label>
+                                    <input type="text" maxlength="10" pattern="[A-Z]{3}[0-9]{7}" class="form-control" id="txtVoterID" placeholder="Enter Voter ID">
+                                </div>
+                            </div>
+                            <div class="col-md-2">
+                                <div class="form-group">
+                                    <label>Driving Licence</label>
+                                    <input type="text" maxlength="16" class="form-control" id="txtDL" placeholder="Enter Driving Licence">
+                                </div>
+                            </div>
+                            <div class="col-md-2">
+                                <div class="form-group">
+                                    <label>Card No</label>
+                                    <input type="text" oninput="allowOnlyNumbers(this)" maxlength="20" class="form-control" id="NumCardNo" placeholder="Enter Card No">
+                                </div>
+                            </div>
+                        </div>
+                    </fieldset>
+
+                    <!-- Bank Details -->
+                    <fieldset class="fieldset-sub">
+                        <legend class="sub-legend">Bank Details</legend>
+                        <div class="row">
+                            <div class="col-md-3">
+                                <div class="form-group">
+                                    <label>Bank</label>
+                                    <select class="form-control" id="ddlBank">
+                                        <option value="">Select Bank</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="col-md-3">
+                                <div class="form-group">
+                                    <label>Branch</label>
+                                    <input type="text" class="form-control" id="txtBranch" maxlength="50" placeholder="Enter Branch">
+                                </div>
+                            </div>
+                            <div class="col-md-3">
+                                <div class="form-group">
+                                    <label>Account No </label>
+                                    <input type="text" oninput="allowOnlyNumbers(this)" maxlength="17" class="form-control" id="NumAccountNo" placeholder="Enter Account No">
+                                </div>
+                            </div>
+                            <div class="col-md-3">
+                                <div class="form-group">
+                                    <label>IFSC Code </label>
+                                    <input type="text" class="form-control" id="txtIFSC" maxlength="11" placeholder="Enter IFSC Code">
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-3">
+                                <div class="form-group">
+                                    <label>Account Type</label>
+                                    <input type="text" class="form-control" id="txtAccountType" maxlength="30" placeholder="Enter Account Type">
+                                </div>
+                            </div>
+                            <div class="col-md-3">
+                                <div class="form-group">
+                                    <label>Bank Verified</label>
+                                    <select class="form-control" id="ddlBankVerified">
+                                        <option value="">Select Bank Verified</option>
+                                        <option>Yes</option>
+                                        <option>No</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+                    </fieldset>
+
+                    <!-- Other Details -->
+                    <fieldset class="fieldset-sub">
+                        <legend class="sub-legend">Other Details</legend>
+                        <div class="row">
+                            <div class="col-md-2">
+                                <div class="form-group">
+                                    <label>Leave Applicable</label>
+                                    <select class="form-control" id="ddlLeaveAppl">
+                                        <option value="">Select Leave Appl.</option>
+                                        <option>Yes</option>
+                                        <option>No</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="col-md-2">
+                                <div class="form-group">
+                                    <label>Holiday Applicable</label>
+                                    <select class="form-control" id="ddlHolidayApply">
+                                        <option value="">Select Holiday Apply</option>
+                                        <option>Yes</option>
+                                        <option>No</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="col-md-2">
+                                <div class="form-group">
+                                    <label>Bonus Applicable</label>
+                                    <select class="form-control" id="ddlBonusAppl">
+                                        <option value="">Select Bonus Appl.</option>
+                                        <option>Yes</option>
+                                        <option>No</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="col-md-2">
+                                <div class="form-group">
+                                    <label>ABRY Scheme</label>
+                                    <select class="form-control" id="ddlABRY">
+                                        <option value="">Select ABRY Scheme</option>
+                                        <option>Yes</option>
+                                        <option>No</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="col-md-2">
+                                <div class="form-group">
+                                    <label>Colony Appl.</label>
+                                    <select class="form-control" id="ddlColonyApp">
+                                        <option value="">Select Colony Appl.</option>
+                                        <option>Yes</option>
+                                        <option>No</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="col-md-2">
+                                <div class="form-group">
+                                    <label>Room No.</label>
+                                    <input type="text" maxlength="10" class="form-control" id="NumRoomNo" placeholder="Enter Room No.">
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-4">
+                                <div class="form-group">
+                                    <label>Remarks</label>
+                                    <textarea class="form-control" id="txtRemarks" maxlength="1000" placeholder="Remarks"></textarea>
+                                </div>
+                            </div>
+                            <div class="offset-md-4 col-md-2">
+                                <div class="active-toggle btn-align btn-mt">
+                                    <label class="toggle-switch">
+                                        <input type="checkbox" id="DdActive" name="ACTIVE" value="1" checked>
+                                        <span class="slider"></span>
+                                    </label>
+                                    <span class="label-status" id="statusText">Active</span>
+                                </div>
+                            </div>
+                        </div>
+                    </fieldset>
+                    
+                </div>
+                <!-- tab 2 -->
+                <div class="tab-pane fade" id="tab2">
+                    <fieldset class="fieldset-sub">
+                        <legend class="sub-legend">Employee Experience</legend>
+                        <div class="card">
+                            <div class="table-responsive">
+                                <table id="tblEmployeeExperience" class="table-width">
+                                    <thead class="table-head">
+                                        <tr>
+                                            <th>Previous Employer</th>
+                                            <th>Address</th>
+                                            <th>Date of Joining</th>
+                                            <th>Date of Resign</th>
+                                            <th>Period</th>
+                                            <th>Last Salary</th>
+                                            <th>Department</th>
+                                            <th>Designation</th>
+                                            <th>Job Profile</th>
+                                            <th>Action</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody></tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </fieldset>
+                    <fieldset class="fieldset-sub">
+                        <legend class="sub-legend">Qualification Details</legend>
+                        <div class="card">
+                            <div class="table-responsive">
+                                <table id="tblQualificationDetails" class="table-width">
+                                    <thead class="table-head">
+                                        <tr>
+                                            <th>Qualification</th>
+                                            <th>Board/University</th>
+                                            <th>Year of Passing</th>
+                                            <th>Marks Obt.</th>
+                                            <th>Remarks</th>
+                                            <th>Action</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody></tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </fieldset>
+                </div>
+                <!-- tab 3 -->
+                <div class="tab-pane fade" id="tab3">
+                    <fieldset class="fieldset-sub">
+                        <legend class="sub-legend">Employee Attachment</legend>
+                        <div class="card">
+                            <div class="table-responsive">
+                                <table id="tblEmployeeAttachment" class="table-width">
+                                    <thead class="table-head">
+                                        <tr>
+                                            <th>File Name</th>
+                                            <th>Preview</th>
+                                            <th>Action</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody></tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </fieldset>
+                    <fieldset class="fieldset-sub">
+                        <legend class="sub-legend">Family Details</legend>
+                        <div class="card">
+                            <div class="table-responsive">
+                                <table id="tblFamilyDetails" class="table-width">
+                                    <thead class="table-head">
+                                        <tr>
+                                            <th>Member Name</th>
+                                            <th>Age</th>
+                                            <th>Contact No.</th>
+                                            <th>Relation</th>
+                                            <th>Minor Y/N</th>
+                                            <th>Nominee</th>
+                                            <th>Share %</th>
+                                            <th>Address</th>
+                                            <th>Remarks</th>
+                                            <th>Action</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody></tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </fieldset>
+                    <fieldset class="fieldset-sub">
+                        <legend class="sub-legend">Relative Details</legend>
+                        <div class="card">
+                            <div class="table-responsive">
+                                <table id="tblRelativeDetails" class="table-width">
+                                    <thead class="table-head">
+                                        <tr>
+                                            <th>Name</th>
+                                            <th>Department</th>
+                                            <th>Contact No.</th>
+                                            <th>Relation</th>
+                                            <th>Address</th>
+                                            <th>Remarks</th>
+                                            <th>Action</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody></tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </fieldset>
+                </div>
+                <!-- save buttton -->
+                <div class="row">
+                    <div class="col-md-3">
+                        <button onclick="window.location.href='@Url.Action("Index", "EmployeeMasterList")'" type="button" class="btn btn-draft">
+                            <i class="fa fa-list"></i>Back to list
+                        </button>
+                    </div>
+
+                    <div class="offset-md-6 col-md-3">
+                        <div class="button-right">
+                            <button id="btn-save" type="submit" class="btn btn-primary"><i class="fa fa-save"></i>Save</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </form>
+</fieldset>
+
+
+<script src="~/js/GlobalFunction.js" type="text/javascript"></script>
+
+<script>
+    // const empdetailSequence = [
+    //   'txtEmpCode', 'ddlTitle', 'txtFirstName', 'txtMiddleName', 'txtLastName', 'txtEmpName', 'txtFatherHusband',
+    //   'txtDOB','NumAge','ddlGender','DtDOM','ddlMaritalStatus','NumContact', 'NumMobile', 'ddlBloodGroup',
+    //   'txtReligion', 'txtEmail', 'txtPermAddress1', 'txtPermAddress2', 'txtPermAddress3', 'ddlPermCity', 'txtTemporaryAddress1', 'txtTemporaryAddress2', 'txtTemporaryAddress3', 'ddlTempCity',
+    //   'txtSpouseName', 'txtRejoinCode', 'ddlDesignation', 'ddlPlace', 'ddlCader', 'ddlGrade', 'ddlJobResponsibility', 'ddlDepartment', 'ddlType', 'ddlIncentive', 'ddlCategoryWPlace',
+    //   'dtJoinDate', 'dtResignDate', 'dtPermanentDate', 'txtExperience', 'ddlPfAppl', 'ddlEsiAppl', 'ddlVPFAppl', 'dtPFDate', 'dtESIDate', 'dtVPFDt', 'dtPFNo', 'dtESINo',
+    //   'ddlOffday', 'ddlRiskZone', 'NumUAN', 'txtAadhar', 'txtDL', 'ddlShift', 'txtReferred', 'txtPAN', 'txtVoterID', 'NumCardNo', 'ddlBank', 'NumAccountNo',
+    //   'txtAccountType', 'txtBranch', 'txtIFSC', 'ddlBankVerified', 'ddlLeaveAppl', 'ddlBonusAppl', 'ddlColonyApp', 'ddlHolidayApply', 'ddlABRY', 'NumRoomNo', 'txtRemarks'
+    // ];
+    const fieldIds = [
+        '#txtEmpCode',
+        '#ddlTitle',
+        '#txtFirstName',
+        '#txtEmpName',
+        '#txtFatherHusband',
+        '#txtDOB',
+        '#ddlGender',
+        '#NumContact',
+        '#NumMobile',
+        '#txtPermAddress1',
+        '#txtPermAddress2',
+        '#ddlPermCity',
+        '#ddlDesignation',
+        '#ddlDepartment',
+        '#ddlType',
+        '#ddlCategoryWPlace',
+        '#dtJoinDate',
+        '#ddlShift'
+    ];
+
+    const empdetailSequence = [
+        "txtEmpCode", "txtRejoinCode", "ddlTitle", "txtFirstName", "txtMiddleName", "txtLastName", "txtEmpName", "txtFatherHusband", "txtSpouseName", "ddlEmptype", "photoPreview", "fileInput", "viewButton", "btn-remove", "txtDOB", "NumAge", "ddlGender", "ddlMaritalStatus", "DtDOM", "chkDOM", "txtReferred", "DtProbationPeriod", "chkProbationperiod", "NumContact", "NumMobile", "txtEmail", "ddlBloodGroup", "txtReligion",
+        "txtTemporaryAddress1", "txtTemporaryAddress2", "txtTemporaryAddress3", "ddlTempCity", "ChkSameaspresent", "txtPermAddress1", "txtPermAddress2", "txtPermAddress3", "ddlPermCity", "ddlType", "ddlDepartment", "ddlDesignation", "ddlPlace", "ddlIncentive", "ddlCader", "ddlCategoryWPlace", "ddlGrade", "ddlJobResponsibility", "dtPermanentDate", "chkPermanentDate", "dtJoinDate", "chkJoinDate", "dtResignDate", "chkResignDate", "ddlPfAppl", "dtPFNo", "dtPFDate", "chkPFDate", "ddlEsiAppl", "dtESINo", "dtESIDate", "chkESIDate",
+        "ddlRiskZone", "ddlVPFAppl", "dtVPFDate", "chkVPFDate", "NumUAN", "ddlOffday", "ddlShift", "txtPAN", "txtAadhar", "txtVoterID", "txtDL", "NumCardNo", "ddlBank", "txtBranch", "NumAccountNo", "txtIFSC", "txtAccountType", "ddlBankVerified", "ddlLeaveAppl", "ddlHolidayApply", "ddlBonusAppl", "ddlABRY", "ddlColonyApp", "NumRoomNo", "txtRemarks", "DdActive"
+    ];
+    const experiencesequence2 = ['TxtPreviousEmployer', 'txtAddress', 'DtJoining', 'DtResign', 'NumPeriod','NumLastSalary', 'txtDepartment', 'txtDesignation', 'txtJobProfile'];
+    const qualificationsequence2 = [ 'tblEmployeeExperience','TxtQualification', 'txtBoard', 'TxtYear', 'NumMarks', 'txtQualificationRemarks'];
+    const familysequence3 = ['TxtMember', 'NumMemAge', 'NumContactNo', 'TxtRelation', 'ddlMinor', 'TxtNominee', 'NumShare', 'TxtAddressFD', 'TxtRemarksFD'];
+    const relativesequence4 = ['TxtNameRD', 'DdlRelativeDepartment', 'NumContactNoRD', 'TxtRelationRD', 'TxtAddressRD', 'TxtRemarksRD'];
+
+    const allFieldIds = [
+      ...empdetailSequence,
+      ...experiencesequence2,
+      ...qualificationsequence2,
+      ...familysequence3,
+      ...relativesequence4
+    ];
+    let PreviousEmpCode=0;
+    let MasterTblId ;
+    let readOnly;
+
+    $(document).ready(async function () {
+        await getMaxEmpId();
+        GetDesignationList();
+        GetCaderList();
+        GetGradeList();
+        GetJobResponsbilityList();
+        GetCategoryList();
+        GetShiftList();
+        GetBankList();
+        GetCityList('#ddlTempCity');
+        GetCityList('#ddlPermCity');
+        GetCityList();
+        GetPlaceList('#ddlPlace');
+        GetPlaceList('#ddlIncentive');
+        GetDepartmentList('#DdlRelativeDepartment');
+        GetDepartmentList('#ddlDepartment');
+       const today = new Date().toISOString().split('T')[0];
+       $('#txtDOB').attr('max', today);
+
+        setEnterKeyFocus(empdetailSequence);
+        // setEnterKeyFocus(experiencesequence2);
+        // setEnterKeyFocus(qualificationsequence2);
+        // setEnterKeyFocus(familysequence3);
+        // setEnterKeyFocus(relativesequence4);
+
+        function setEnterKeyFocus(sequence) {
+            sequence.forEach((id, index) => {
+                $(`#${id}`).on('keypress', function (e) {
+                    if (e.key === 'Enter') {
+                        e.preventDefault();
+                        if (index + 1 < sequence.length) {
+                            $(`#${sequence[index + 1]}`).focus();
+                        }
+                    }
+                });
+            });
+        }
+
+        const MasterTblId = getQueryParam('id');
+        const readOnly = getQueryParam('readOnly');
+
+        if (MasterTblId) {
+            GetMasterDataList(MasterTblId, readOnly);
+        }
+        // else{
+        //     addEmployeeExperienceRow();
+        //     addQualificationDetailRow();
+        //     addEmployeeAttachmentRow();
+        //     addFamilyDetailsRow();
+        //     addRelativeDetailsRow();
+        // }
+            addEmployeeExperienceRow();
+            addQualificationDetailRow();
+            addEmployeeAttachmentRow();
+            addFamilyDetailsRow();
+            addRelativeDetailsRow();
+
+        $('#btn_photo_remove').hide();
+        $('#btn_photo_remove').on('click', function() {
+        $('#fileInput').val('');
+        $('#fileName').text('');
+        $('#previewShow').empty();
+        $(this).hide();
+
+        });
+              
+
+        $('.ctc-checkbox').on('change', function () {
+        $(this).val($(this).is(':checked') ? 1 : 0);
+        });
+
+        $('#DdActive').on('change', function () {
+            let isChecked = $(this).is(':checked');
+            let status = isChecked ? 'Active' : 'Inactive';
+            let value = isChecked ? 1 : 0;
+            $('#statusText').text(status);
+            $(this).val(value);
+        });
+
+        $(document).on('click', '.btnRemoveExperience', function () {
+        $(this).closest('tr').remove();
+        });
+
+       $(document).on('click', '.btnRemoveQualification', function () {
+        $(this).closest('tr').remove();
+       });
+
+       $(document).on('click', '.btnRemoveAttachment', function () {
+         $(this).closest('tr').remove();
+       });
+
+       $(document).on('click', '.btnRemoveFamily', function () {
+        $(this).closest('tr').remove();
+       });
+
+        $(document).on('click', '.btnRemoveRelative', function () {
+        $(this).closest('tr').remove();
+        });
+
+    $('#fileInput').on('change', function (e) {
+        const file = e.target.files[0];
+        const previewContainer = $('#previewShow');
+        previewContainer.empty();
+
+        if (file && file.type.startsWith('image/')) {
+            const reader = new FileReader();
+            reader.onload = function (event) {
+                const img = $('<img>', {
+                    src: event.target.result,
+                    class: 'img-thumbnail',
+                    style: 'width: auto; height: auto; object-fit: cover; display: inline-block;'
+                });
+                previewContainer.append(img);
+            };
+            reader.readAsDataURL(file);
+            $('#btn_photo_remove').show();
+        } else {
+            previewContainer.html('<p class="text-danger">Please select a valid image file.</p>');
+        }
+    });
+
+        $('#btn-save').on('click', async function (e) {
+        e.preventDefault();
+
+        if (!validateForm()) {
+         return;
+        }
+
+        const email = $('#txtEmail').val();
+        if (email && !validateEmail(email)) {
+            toastr.error('Please enter a valid email address.');
+            return;
+        }
+
+        const contact = $('#NumContact').val();
+        const mobile = $('#NumMobile').val();
+
+        if (contact && !validatePhone(contact)) {
+            toastr.error('Please enter valid 10-digit phone number.');
+            return;
+        }
+        if (mobile && !validatePhone(mobile)) {
+            toastr.error('Please enter valid 10-digit phone number.');
+            return;
+        }
+
+        try {
+            const masterData = await collectFormData();
+            console.log(MasterTblId,masterData);
+
+            if (MasterTblId) {
+                EditMasterData(masterData);
+            } else {
+                SaveMasterData(masterData);
+            }
+        } catch (error) {
+            console.error('Error during form processing:', error);
+            toastr.error('An error occurred while saving the data.');
+        }
+    });
+
+    $(document).on('input', '#txtFirstName, #txtMiddleName, #txtLastName', function() {
+        var firstNm = $('#txtFirstName').val();
+        var middleNm = $('#txtMiddleName').val();
+        var lastNm = $('#txtLastName').val();
+        var fullname = firstNm + ' ' + middleNm + ' ' + lastNm;
+        $('#txtEmpName').val(fullname);
+    });
+
+
+    $(document).on('change', '#txtDOB', function () {
+        const dob = $('#txtDOB').val();
+        if (dob) {
+            const age = calculateAge(dob);
+            $('#NumAge').val(age);
+        }
+    });
+
+    $(document).on('input', '#NumAge', function () {
+        const age = parseInt($('#NumAge').val());
+        if (!isNaN(age)) {
+            const dob = calculateDOB(age);
+            $('#txtDOB').val(dob);
+        }
+    });
+
+    $(document).on('change', '#ChkSameaspresent', function() {
+        if ($(this).is(':checked')) {  // Check if the checkbox is checked
+            var permanentAddress1 = $('#txtPermAddress1').val();
+            var permanentAddress2 = $('#txtPermAddress2').val();
+            var permanentAddress3 = $('#txtPermAddress3').val();
+            var permanentCity = $('#ddlPermCity').val();
+            // Copy values to temporary address fields
+            $('#txtTemporaryAddress1').val(permanentAddress1);
+            $('#txtTemporaryAddress2').val(permanentAddress2);
+            $('#txtTemporaryAddress3').val(permanentAddress3);
+            $('#ddlTempCity').val(permanentCity).trigger('change');
+        } else {
+            $('#txtTemporaryAddress1').val('');
+            $('#txtTemporaryAddress2').val('');
+            $('#txtTemporaryAddress3').val('');
+            $('#ddlTempCity').val('').trigger('change');
+        }
+    });
+
+    fieldIds.forEach(id => {
+        $(document).on("input change", id, function () {
+            $(this).removeClass("error-border");
+        });
+    });
+
+    $(document).on('click', '.btn-experience', function () {
+        addEmployeeExperienceRow();
+    });
+    $(document).on('click', '.btn-Qualification', function () {
+        addQualificationDetailRow();
+    });
+    $(document).on('click', '.btn-Attachment', function () {
+        addEmployeeAttachmentRow();
+    });
+    $(document).on('click', '.btn-Family', function () {
+        addFamilyDetailsRow();
+    });
+    $(document).on('click', '.btn-Relative', function () {
+        addRelativeDetailsRow();
+    });
+
+    // $(document).on('click', '.btn-delete-action', function () {
+    //     let tbody = $(this).closest('tbody');
+    //     let rowCount = tbody.find('tr').length;
+    //     if (rowCount > 1) {
+    //         $(this).closest('tr').remove();
+    //     } else {
+    //         toastr.warning("At least one row must remain.");
+    //     }
+    // });
+
+    $(document).on('click', '.btn-delete-action', function () {
+        let tbody = $(this).closest('tbody');
+        let rowCount = tbody.find('tr').length;
+
+        if (rowCount > 1) {
+            // Clear the row data instead of removing the row
+            let row = $(this).closest('tr');
+            row.find('input, select').each(function() {
+                $(this).val('').trigger('change');
+            });
+            row.find('img').attr('src', '').hide(); // Clear image preview (if applicable)
+        } else {
+            toastr.warning("At least one row must remain.");
+        }
+    });
+
+
+
+    });
+
+
+</script>
+
+<script>
+
+     function validateForm() {
+
+         for (let id of fieldIds) {
+             const $field = $(id);
+
+             // Remove previous error border
+             $field.removeClass("error-border");
+
+             // Remove Select2 border if applied
+             if ($field.hasClass("select2-hidden-accessible")) {
+                 $field.next('.select2').find('.select2-selection')
+                     .removeClass("error-border");
+             }
+
+             // Check if empty
+             if (!$field.val() || $field.val().trim() === "") {
+
+                 // If Select2 dropdown
+                 if ($field.hasClass("select2-hidden-accessible")) {
+                     $field.next('.select2').find('.select2-selection')
+                         .addClass("error-border");
+                 } else {
+                     $field.addClass("error-border");
+                 }
+
+                 $field.focus();
+                 return false;
+             }
+         }
+
+         return true; // All good
+     }
+
+
+
+     function calculateAge(dobString) {
+         const dob = new Date(dobString);
+         const today = new Date();
+         let age = today.getFullYear() - dob.getFullYear();
+         const m = today.getMonth() - dob.getMonth();
+         if (m < 0 || (m === 0 && today.getDate() < dob.getDate())) {
+             age--;
+         }
+         return age;
+     }
+
+
+     function calculateDOB(age) {
+         const today = new Date();
+         const year = today.getFullYear() - age;
+         const dob = new Date(year, today.getMonth(), today.getDate());
+         return dob.toISOString().split('T')[0];
+     }
+
+    async function getMaxEmpId(){
+         const response=await $.ajax({
+             url:'@Url.Action("GetMaxEmpId", "EmployeeMaster")',
+             data:'Get'
+         });
+         $('#txtEmpCode').val(response.data);
+    }
+
+    function getCurrentDt(){
+          const today = new Date();
+                  const todayDate = today.getFullYear() + '-' +
+                      (today.getMonth() + 1).toString().padStart(2, '0') + '-' +
+                      today.getDate().toString().padStart(2, '0');
+                      return today;
+    }
+
+     function getEmployeeAttachments() {
+         return attachments;
+     }
+
+     function SaveMasterData(masterData) {
+         checkExistOrNot(masterData.EmpId)
+             .done(function (data) {
+                 if (data?.status && data?.exists) {
+                     toastr.warning("Duplicate Employee Code");
+                     return;
+                 }
+
+                 $.ajax({
+                     url: '@Url.Action("SaveOrUpdateEmployeeMast", "EmployeeMaster")',
+                     type: 'POST',
+                     contentType: 'application/json',
+                     data: JSON.stringify(masterData),
+                     success: function (response) {
+                         if (response?.status) {
+                             // toastr.success('Data saved successfully.');
+                              showFlashMessageByKey('insert', 'success');
+                             resetFields();
+                             setTimeout(() => {
+                                 window.location.href = '/EmployeeMasterList/Index';
+                             }, 1500);
+                         } else {
+                             toastr.error(response?.message || "Save failed. Please try again.");
+                         }
+                     },
+                     error: function () {
+                         toastr.error("Error occurred while saving. Please contact admin.");
+                     }
+                 });
+             })
+             .fail(function () {
+                 toastr.error("Error while checking Employee Code.");
+             });
+     }
+
+     function EditMasterData(masterData) {         
+         if (PreviousEmpCode != masterData.EmpId) {
+             checkExistOrNot(masterData.EmpId)
+                 .done(function (data) {
+                     if (data?.status && data?.exists) {
+                         toastr.warning("Duplicate Employee ID");
+                         return;
+                     }
+                     UpdateMasterData(masterData);
+                 })
+                 .fail(function () {
+                     toastr.error("Error while checking Employee Code.");
+                 });
+         } else {
+             UpdateMasterData(masterData);
+         }
+     }
+
+     function UpdateMasterData(masterData) {
+         $.ajax({
+             url: '/EmployeeMaster/SaveOrUpdateEmployeeMast',
+             type: 'POST',
+             contentType: 'application/json',
+             data: JSON.stringify(masterData),
+             dataType: 'json',
+             success: function (response) {
+                 if (response?.status) {
+                     // toastr.success('Data updated successfully.');
+                     showFlashMessageByKey('update', 'success');
+                     resetFields();
+                     setTimeout(() => {
+                         window.location.href = '/EmployeeMasterList/Index';
+                     }, 1500);
+                 } else {
+                     toastr.error("Update failed: " + (response?.message || "Unknown error."));
+                 }
+             },
+             error: function (xhr, status, error) {
+                 toastr.error("Data not updated: " + error);
+             }
+         });
+     }
+
+     function GetMasterDataList(MasterTblId, readOnly) {
+         $.ajax({
+             url: '/EmployeeMaster/GetEmpMastDetailsById',
+             type: 'GET',
+             data: { id: MasterTblId },
+             success: function (res) {
+                 if (res.status) {   
+                     console.log(res.header);
+                     fillFormFields(res.header);
+                     fillExperienceTable(res.experience);
+                     fillFamilyTable(res.family);
+                     fillQualificationTable(res.qualification);
+                     fillRelativesTable(res.relatives);
+                     fillAttachmentTable(res.attachments);
+
+                     // if(res.experience.row.rowCount > 0){
+                     //   fillExperienceTable(res.experience);
+                     // }
+                     // else{
+                     //     addEmployeeExperienceRow();
+                     // }
+                     // if(res.family.row.rowCount>0){
+                     //     fillFamilyTable(res.family);
+                     // }else{
+                     //    addFamilyDetailsRow();
+                     // }
+                     // if(res.qualification.row.rowCount > 0){
+                     //    fillQualificationTable(res.qualification);
+                     // }else{
+                     //   addQualificationDetailRow();
+                     // }
+                     // if(res.relatives.row.rowCount>0){
+                     //   fillRelativesTable(res.relatives);
+                     // }else{
+                     //      addRelativeDetailsRow();
+                     // }
+                     // if(res.attachments.row.rowCount>0){
+                     //   fillAttachmentTable(res.attachments);
+                     // }else{
+                     //  addEmployeeAttachmentRow();
+                     // }                                  
+                     
+
+                     if (readOnly === 'true') {
+                          disableAllFields();
+                          $('#DdActive').prop('disabled', true);
+                          $('#chkProdIncentive, #chkMiscBenefits, #chkOtherAllow, #chkCarBenefits, #chkMobileExp, #chkRentReim, #chkTeaExp').prop('disabled', true);
+                          $('.btnRemoveExperience, .btnRemoveQualification, .btnRemoveAttachment, .btnRemoveFamily, .btnRemoveRelative')
+                          .prop('disabled', true);
+                          $('#btn-save, #cancelBtn').hide();
+                     } else {
+                         enableAllFields();
+                         $('#DdActive').prop('disabled', false);
+                         $('#chkProdIncentive, #chkMiscBenefits, #chkOtherAllow, #chkCarBenefits, #chkMobileExp, #chkRentReim, #chkTeaExp').prop('disabled', false);
+                          $('.btnRemoveExperience, .btnRemoveQualification, .btnRemoveAttachment, .btnRemoveFamily, .btnRemoveRelative')
+                          .prop('disabled', false);
+                         $('#btn-save, #cancelBtn').show();
+                     }
+
+                 }
+             },
+             error: function () {
+                 toastr.error('Failed to load data.');
+             }
+         });
+     }
+
+     function resetFields() {
+       empdetailSequence.forEach(id => {
+         const $el = $('#' + id);
+         if ($el.is('select')) {
+           $el.prop('selectedIndex', 0);
+         } else if ($el.is(':checkbox') || $el.is(':radio')) {
+           $el.prop('checked', false);
+         } else {
+           $el.val('');
+         }
+       });
+     }
+
+     function enableAllFields() {
+       allFieldIds.forEach(id => {
+         const el = document.getElementById(id);
+         if (el) el.disabled = false;
+       });
+     }
+
+     function disableAllFields() {
+       allFieldIds.forEach(id => {
+         const el = document.getElementById(id);
+         if (el) el.disabled = true;
+       });
+     }
+
+     function fillFormFields(data) {
+     PreviousEmpCode=data.CODE;
+     document.getElementById('TxtCode').value = data.CODE;
+     document.getElementById('txtEmpCode').value = data.CODE;
+     document.getElementById('ddlTitle').value = data.TITLE;
+     document.getElementById('txtFirstName').value = data.FIRSTNAME;
+     document.getElementById('txtMiddleName').value = data.MIDDLENAME;
+     document.getElementById('txtLastName').value = data.LASTNAME;
+     document.getElementById('txtEmpName').value = data.NAME;
+     document.getElementById('txtFatherHusband').value = data.FATHER_NAME;
+       let DOB = (data.DOB).substring(0, 10);
+     document.getElementById('txtDOB').value = DOB;
+     document.getElementById('NumAge').value = data.AGE;
+     document.getElementById('ddlGender').value = data.SEX;
+      let DOM = (data.DOM).substring(0, 10);
+     document.getElementById('DtDOM').value = DOM;
+     document.getElementById('ddlMaritalStatus').value = data.M_STATUS;
+     document.getElementById('NumContact').value = data.CONTACT;
+     document.getElementById('NumMobile').value = data.MOBILE;
+     document.getElementById('ddlBloodGroup').value = data.BLOOD_GROUP;
+     document.getElementById('txtReligion').value = data.RELIGION;
+     document.getElementById('txtEmail').value = data.EMAIL;
+     document.getElementById('txtPermAddress1').value = data.PADD1;
+     document.getElementById('txtPermAddress2').value = data.PADD2;
+     document.getElementById('txtPermAddress3').value = data.PADD3;
+     // document.getElementById('ddlPermCity').value = data.PCITY_CODE;
+     GetCityList('#ddlTempCity', data.PCITY_CODE);
+     GetCityList('#ddlPermCity', data.TCITY_CODE);
+     document.getElementById('txtTemporaryAddress1').value = data.TADD1;
+     document.getElementById('txtTemporaryAddress2').value = data.TADD2;
+     document.getElementById('txtTemporaryAddress3').value = data.TADD3;
+     // document.getElementById('ddlTempCity').value = data.TCITY_CODE;
+     document.getElementById('txtSpouseName').value = data.SPOUSE;
+     document.getElementById('txtRejoinCode').value = data.REJOIN_CODE;
+      document.getElementById('ddlType').value = data.TYPE;
+     // document.getElementById('ddlDesignation').value = data.DESG_CODE;
+     // document.getElementById('ddlPlace').value = data.PLACE_CODE;
+     // document.getElementById('ddlCader').value = data.CADER_CODE;
+     // document.getElementById('ddlGrade').value = data.GRADE_CODE;
+     // document.getElementById('ddlJobResponsibility').value = data.JOB_RES;
+     // document.getElementById('ddlDepartment').value = data.DEPT_CODE;
+     // document.getElementById('ddlIncentive').value = data.INCPLACE_CODE;
+     // document.getElementById('ddlCategoryWPlace').value = data.CAT_CODE;
+     GetDepartmentList('#ddlDepartment', data.DEPT_CODE);
+     GetDesignationList(data.DESG_CODE);
+     GetCaderList(data.CADER_CODE);
+     GetGradeList(data.GRADE_CODE);
+     GetJobResponsbilityList(data.JOB_RES);
+     GetCategoryList(data.CAT_CODE);
+     GetPlaceList('#ddlPlace', data.PLACE_CODE);
+     GetPlaceList('#ddlIncentive', data.INCPLACE_CODE);
+
+     let JoinDt=(data.JOIN_DATE).substring(0, 10);
+     let ResignDt=(data.RESIGN_DATE).substring(0, 10);
+     let PermanentDt=(data.PERMANENT_DATE).substring(0, 10);
+     document.getElementById('dtJoinDate').value = JoinDt;
+     document.getElementById('dtResignDate').value = ResignDt;
+     document.getElementById('dtPermanentDate').value = PermanentDt;
+     // document.getElementById('txtExperience').value = data.EXPERIENCE;
+     document.getElementById('ddlPfAppl').value = data.PF_APPL;
+     document.getElementById('ddlEsiAppl').value = data.ESI_APPL;
+     document.getElementById('ddlVPFAppl').value = data.VPF_APPL;
+     let PF_DATE=(data.PF_DATE).substring(0, 10);
+     let ESI_DATE=(data.ESI_DATE).substring(0, 10);
+     let VPF_DATE=(data.VPF_DATE).substring(0, 10);
+     document.getElementById('dtPFDate').value = PF_DATE;
+     document.getElementById('dtESIDate').value = ESI_DATE;
+     // document.getElementById('dtVPFDt').value = VPF_DATE;
+     document.getElementById('dtPFNo').value = data.PF_NO;
+     document.getElementById('dtESINo').value = data.ESI_NO;
+     document.getElementById('ddlOffday').value = data.OFFDAY;
+     document.getElementById('ddlRiskZone').value = data.RIS_ZONE;
+     document.getElementById('NumUAN').value = data.UAN;
+     document.getElementById('txtAadhar').value = data.AADAR;
+     document.getElementById('txtDL').value = data.DL;
+     // document.getElementById('ddlShift').value = data.SHIFT;
+     GetShiftList(data.SHIFT);
+     document.getElementById('txtReferred').value = data.REF_BY;
+     document.getElementById('txtPAN').value = data.PAN;
+     document.getElementById('txtVoterID').value = data.VOTORID;
+     document.getElementById('NumCardNo').value = data.CARD_NO;
+     // document.getElementById('ddlBank').value = data.BANK_CODE;
+     GetBankList(data.BANK_CODE);
+     document.getElementById('NumAccountNo').value = data.AC_NO;
+     document.getElementById('txtAccountType').value = data.AC_TYPE;
+     document.getElementById('txtBranch').value = data.BRANCH;
+     document.getElementById('txtIFSC').value = data.IFSC_CODE;
+     document.getElementById('ddlBankVerified').value = data.BANK_VERIFY;
+     document.getElementById('ddlLeaveAppl').value = data.LEAVE_APPL;
+     document.getElementById('ddlBonusAppl').value = data.BONUS_APPL;
+     document.getElementById('ddlColonyApp').value = data.COLONY_APPL;
+     document.getElementById('ddlHolidayApply').value = data.HOLIDAY_APPL;
+     document.getElementById('ddlABRY').value = data.ABRY;
+     document.getElementById('NumRoomNo').value = data.ROOM_NO;
+     document.getElementById('txtRemarks').value = data.REMARKS;
+     setCheckboxValue('chkProdIncentive', data.CTC_PROD_INC);
+     setCheckboxValue('chkOtherAllow', data.CTC_OTHER_ALLOW);
+     setCheckboxValue('chkMiscBenefits', data.CTC_MISC_BENEFITS);
+     setCheckboxValue('chkCarBenefits', data.CTC_CAR_BENEFITS);
+     setCheckboxValue('chkRentReim', data.CTC_RENT_REIMB);
+     setCheckboxValue('chkMobileExp', data.CTC_MOB_EXPS);
+     setCheckboxValue('chkTeaExp', data.CTC_TEA_EXPS);
+     setActiveStatus(data.ACTIVE);
+     displayFile(data.imagebyte ?? '', data.imagepath ?? '');
+
+     }
+
+     function displayFile(imagebyte, imagepath){
+         if(imagebyte && imagepath){
+           var imagePreview = document.getElementById('previewShow');
+           imagePreview.innerHTML = '<img src="data:image/jpeg;base64,' + imagebyte + '" alt="Image Preview" style="max-width:100%; height:auto;">';
+           // const fileInput = document.getElementById("fileInput");
+           // fileInput.textContent = imagepath;
+           var fileName = document.getElementById('fileName');
+           fileName.textContent = imagepath;
+           $('#btn_photo_remove').show();
+         }      
+
+     }
+
+     // function fillExperienceTable(data) {
+     //     let tableBody = $('#tblEmployeeExperience tbody');
+     //     tableBody.empty();
+     //    let rowCount = tableBody.find('tr').length + 1;
+     //    if (!Array.isArray(data) || data.length === 0)  return;
+        
+     //   data.forEach(item => {
+     //    let row = `<tr class="no-border-input" id="row${rowCount}">
+     //        <td><input type="text" maxlength="30" class="form-control" id="TxtPreviousEmployer${rowCount}" value="${item.EMPLOYER}" /></td>
+     //        <td><input type="text" maxlength="100" class="form-control" id="txtAddress${rowCount}" value="${item.ADDRESS}" /></td>
+     //        <td><input type="date" class="form-control" id="DtJoining${rowCount}" value="${item.DOJ ? item.DOJ.substring(0, 10) : ''}" /></td>
+     //        <td><input type="date" class="form-control" id="DtResign${rowCount}" value="${item.DOR}" /></td>
+     //        <td><input type="text" maxlength="5" class="form-control" id="NumPeriod${rowCount}" value="${item.PERIOD}" readonly /></td>
+     //        <td><input type="text" maxlength="8" class="form-control" id="NumLastSalary${rowCount}" value="${item.LAST_SALARY}" /></td>
+     //        <td><input type="text" maxlength="30" class="form-control" id="txtDepartment${rowCount}" value="${item.DEPT}" /></td>
+     //        <td><input type="text" maxlength="30" class="form-control" id="txtDesignation${rowCount}" value="${item.DESG}" /></td>
+     //        <td><input type="text" maxlength="30" class="form-control" id="txtJobProfile${rowCount}" value="${item.JOB_PROFILE}" /></td>
+     //        <td>
+     //            <i class="fa fa-plus btn-add-action btn-experience btn-Itemadd-action text-success" title="Add Row"></i>
+     //            <i class="fa fa-trash btn-delete-action delete-experience btn-Itemdelete-action" title="Delete Row"></i>
+     //        </td>
+     //    </tr>`;
+     //    tableBody.append(row);
+
+     //    // Call the function to set focus on the newly added row
+     //    setEnterKeyFocusOnTable?.(experiencesequence2, rowCount);
+     //   });
+
+
+     // }
+
+    function fillExperienceTable(itemsData) {
+        if (!Array.isArray(itemsData)) return;
+
+        const $tbody = $('#tblEmployeeExperience tbody');
+        $tbody.empty();
+        console.log(itemsData, itemsData.length);
+
+        for (let index = 0; index < itemsData.length; index++) {
+            const item = itemsData[index];
+            const idx = index + 1;  
+            addEmployeeExperienceRow();  
+            $(`#TxtPreviousEmployer${idx}`).val(item.EMPLOYER ?? "");  // Map from EMPLOYER
+            $(`#txtAddress${idx}`).val(item.ADDRESS ?? "");  // Map from ADDRESS
+            $(`#DtJoining${idx}`).val(item.DOJ ? item.DOJ.substring(0, 10) : "").trigger('change');  // Map from DOJ (Joining Date)
+            $(`#DtResign${idx}`).val(item.DOR ? item.DOR.substring(0, 10) : "").trigger('change');  // Map from DOR (Resignation Date)
+            $(`#NumPeriod${idx}`).val(item.PERIOD ?? "").trigger('change');  // Map from PERIOD
+            $(`#NumLastSalary${idx}`).val(item.LAST_SALARY ?? "");  // Map from LAST_SALARY
+            $(`#txtDepartment${idx}`).val(item.DEPT ?? "");  // Map from DEPT
+            $(`#txtDesignation${idx}`).val(item.DESG ?? "").trigger('change');  // Map from DESG (Designation)
+            $(`#txtJobProfile${idx}`).val(item.JOB_PROFILE ?? "").trigger('change');  // Map from JOB_PROFILE
+        }
+    }
+
+     // function fillFamilyTable(data) {
+     //     let tableBody = $('#tblFamilyDetails tbody');
+     //     tableBody.empty();
+     //      let rowCount = tableBody.find('tr').length + 1;
+     //     if (!Array.isArray(data) || data.length === 0)  return;
+        
+     //   data.forEach((item, rowCount) => {
+     //    let row = `<tr class="no-border-input" id="row${rowCount}">
+     //        <td><input type="text" maxlength="30" class="form-control" id="TxtMember${rowCount}" value="${item.MEMBER}" /></td>
+     //        <td><input type="text" maxlength="2" class="form-control" id="NumMemAge${rowCount}" value="${item.AGE}" /></td>
+     //        <td><input type="text" maxlength="10" class="form-control" id="NumContactNo${rowCount}" value="${item.CONTACT}" /></td>
+     //        <td><input type="text" maxlength="10" class="form-control" id="txtRelation${rowCount}" value="${item.RELATION}" /></td>
+     //        <td>
+     //            <select class="form-control" id="ddlMinor${rowCount}">
+     //                <option value="Yes" ${item.MINOR === 'Yes' ? 'selected' : ''}>Yes</option>
+     //                <option value="No" ${item.MINOR === 'No' ? 'selected' : ''}>No</option>
+     //            </select>
+     //        </td>
+     //        <td><input type="text" class="form-control" id="txtNominee${rowCount}" value="${item.NOMINEE}" /></td>
+     //        <td><input type="text" maxlength="10" class="form-control" id="NumShare${rowCount}" value="${item.SHARE}" /></td>
+     //        <td><input type="text" class="form-control" id="TxtAddressFD${rowCount}" value="${item.ADDRESS}" /></td>
+     //        <td><input type="text" class="form-control" id="TxtRemarksFD${rowCount}" value="${item.REMARKS}" /></td>
+     //        <td>
+     //            <button class="btn btn-danger btn-sm btnRemoveFamily"><i class="fa fa-trash"></i></button>
+     //        </td>
+     //    </tr>`;
+
+
+     //    tableBody.append(row);
+
+     //    // Set the focus behavior for the added row, if applicable
+     //    setEnterKeyFocusOnTable?.(familysequence3, rowCount);
+     //   });
+
+
+     // }
+
+    function fillFamilyTable(data) {
+        if (!Array.isArray(data) || data.length === 0) return;
+
+        const $tbody = $('#tblFamilyDetails tbody');
+        $tbody.empty();
+
+        for (let rowCount = 0; rowCount < data.length; rowCount++) {
+            const item = data[rowCount];
+            addFamilyDetailsRow();
+
+            const idx = rowCount + 1;
+
+            $(`#TxtMember${idx}`).val(item.MEMBER ?? "");
+            $(`#NumMemAge${idx}`).val(item.AGE ?? "");
+            $(`#NumContactNo${idx}`).val(item.CONTACT ?? "");
+            $(`#txtRelation${idx}`).val(item.RELATION ?? "");
+            $(`#ddlMinor${idx}`).val(item.MINOR ?? "No").trigger('change');
+            $(`#txtNominee${idx}`).val(item.NOMINEE ?? "");
+            $(`#NumShare${idx}`).val(item.SHARE ?? "");
+            $(`#TxtAddressFD${idx}`).val(item.ADDRESS ?? "");
+            $(`#TxtRemarksFD${idx}`).val(item.REMARKS ?? "");
+        }
+    }
+
+
+     // function fillQualificationTable(data) {
+     //     let tableBody = $('#tblQualificationDetails tbody');
+     //     tableBody.empty();
+     //     let rowCount = tableBody.find('tr').length + 1;
+     //      if (!Array.isArray(data) || data.length === 0) return;
+ 
+     //  data.forEach((item, rowCount) => {
+     //    let row = `<tr class="no-border-input" id="row${rowCount}">
+     //        <td>
+     //            <select class="form-control" id="txtQualification${rowCount}">
+     //                <option value="">Select Qualification</option>
+     //            </select>
+     //        </td>
+     //        <td><input type="text" maxlength="30" class="form-control" id="txtBoard${rowCount}" value="${item.BOARD}" /></td>
+     //        <td><input type="text" maxlength="5" class="form-control" id="txtYear${rowCount}" value="${item.YEAR}" /></td>
+     //        <td><input type="text" maxlength="10" class="form-control" id="txtMarks${rowCount}" value="${item.MARKS}" /></td>
+     //        <td><input type="text" maxlength="100" class="form-control" id="txtRemarks${rowCount}" value="${item.REMARKS}" /></td>
+     //        <td><button class="btn btn-danger btn-sm btnRemoveQualification" id="btnRemoveQualification${rowCount}"><i class="fa fa-trash"></i></button></td>
+     //    </tr>`;
+
+     //    tableBody.append(row);
+     //    bindDropdownData(rowCount);
+     //    $(`#txtQualification${rowCount}`).val(item.DEGREE).trigger('change');
+     //    setEnterKeyFocusOnTable?.(qualificationsequence2, rowCount);
+     //  });
+
+
+     // }
+
+    function fillQualificationTable(data) {
+        if (!Array.isArray(data) || data.length === 0) return;
+
+        const $tbody = $('#tblQualificationDetails tbody');
+        $tbody.empty();
+
+        for (let rowCount = 0; rowCount < data.length; rowCount++) {
+            const item = data[rowCount];
+            addQualificationDetailRow();
+
+            const idx = rowCount + 1;
+
+            $(`#txtQualification${idx}`).val(item.DEGREE ?? "").trigger('change');
+            $(`#txtBoard${idx}`).val(item.BOARD ?? "");
+            $(`#txtYear${idx}`).val(item.YEAR ?? "");
+            $(`#txtMarks${idx}`).val(item.MARKS ?? "");
+            $(`#txtRemarks${idx}`).val(item.REMARKS ?? "");
+
+            bindDropdownData(idx);
+            setEnterKeyFocusOnTable?.(qualificationsequence2, idx);
+        }
+    }
+
+
+     // function fillRelativesTable(data) {
+     //     let tableBody = $('#tblRelativeDetails tbody');
+     //     tableBody.empty();
+     //     let rowCount = tableBody.find('tr').length + 1;
+     //     if (!Array.isArray(data) || data.length === 0) return;
+ 
+     //   data.forEach((item, rowCount) => {
+     //    let row = `<tr class="no-border-input" id="row${rowCount}">
+     //        <td><input type="text" class="form-control" id="TxtNameRD${rowCount}" value="${item.NAME}" /></td>
+     //        <td>
+     //            <select class="form-control" id="DdlRelativeDepartment${rowCount}">
+     //                <option value="">Select Department</option>
+     //            </select>
+     //        </td>
+     //        <td><input type="number" class="form-control" id="NumContactNoRD${rowCount}" value="${item.CONTACT}" /></td>
+     //        <td><input type="text" class="form-control" id="TxtRelationRD${rowCount}" value="${item.RELATION}" /></td>
+     //        <td><input type="text" class="form-control" id="TxtAddressRD${rowCount}" value="${item.ADDRESS}" /></td>
+     //        <td><input type="text" class="form-control" id="TxtRemarksRD${rowCount}" value="${item.REMARKS}" /></td>
+     //        <td>
+     //            <i class="fa fa-plus btn-add-action btn-Relative btn-Itemadd-action text-success" title="Add Row"></i>
+     //            <i class="fa fa-trash btn-delete-action btn-Itemdelete-action" title="Delete Row"></i>
+     //        </td>
+     //    </tr>`;
+
+     //    tableBody.append(row);
+     //    bindDropdownData(rowCount);
+     //    if (item.DEPT_CODE) {
+     //        $(`#DdlRelativeDepartment${rowCount}`).val(item.DEPT_CODE).trigger('change');
+     //    }
+     //    setEnterKeyFocusOnTable?.(relativesequence4, rowCount);
+
+     //   });
+
+
+     // }
+
+    function fillRelativesTable(data) {
+        if (!Array.isArray(data) || data.length === 0) return;
+
+        const $tbody = $('#tblRelativeDetails tbody');
+        $tbody.empty();
+
+        for (let rowCount = 0; rowCount < data.length; rowCount++) {
+            const item = data[rowCount];
+            addRelativeDetailsRow();
+
+            const idx = rowCount + 1;
+
+            $(`#TxtNameRD${idx}`).val(item.NAME ?? "");
+            $(`#NumContactNoRD${idx}`).val(item.CONTACT ?? "");
+            $(`#TxtRelationRD${idx}`).val(item.RELATION ?? "");
+            $(`#TxtAddressRD${idx}`).val(item.ADDRESS ?? "");
+            $(`#TxtRemarksRD${idx}`).val(item.REMARKS ?? "");
+
+            bindDropdownData(idx);
+
+            if (item.DEPT_CODE) {
+                $(`#DdlRelativeDepartment${idx}`).val(item.DEPT_CODE).trigger('change');
+            }
+
+            setEnterKeyFocusOnTable?.(relativesequence4, idx);
+        }
+    }
+
+    function fillAttachmentTable(data) {
+        if (!Array.isArray(data) || data.length === 0) return;
+
+        const $tbody = $('#tblEmployeeAttachment tbody');
+        $tbody.empty();
+
+        for (let rowCount = 0; rowCount < data.length; rowCount++) {
+            const item = data[rowCount];
+            addEmployeeAttachmentRow();
+            const idx = rowCount + 1;
+
+             const imagebyte = item.FILE_RDATA ?? "";
+            // const imagepath = item.FILENAME ?? "";
+             const imagepath= "~/Downloads/girraff.jpg"
+
+            if (imagebyte && imagepath) {
+                // Set the image preview source
+                const imagePreview = $(`#preview-container1${idx}`);
+                imagePreview.attr("src", `data:image/jpeg;base64,${imagebyte}`).show();
+
+                // Set the file name in the appropriate element
+                // const fileName = $(`#fileInput1${idx}`);
+                // fileName.val(imagepath);
+            }
+        }
+    }
+
+
+    // function fillAttachmentTable(data) {
+    //     if (!Array.isArray(data) || data.length === 0) return;
+
+    //     const $tbody = $('#tblEmployeeAttachment tbody');
+    //     $tbody.empty();
+
+    //     for (let rowCount = 0; rowCount < data.length; rowCount++) {
+    //         const item = data[rowCount];
+    //         addEmployeeAttachmentRow();
+    //         const idx = rowCount + 1;
+
+    //         const imagebyte = item.FILE_RDATA ?? "";
+    //         // const imagepath = item.FILENAME ?? "";
+    //         const imagepath= "~/Downloads/girraff.jpg"
+    //         if (imagebyte && imagepath) {
+    //             // Set the image preview source
+    //             const imagePreview = $(`#preview-container1${idx}`);
+    //             imagePreview.attr("src", `data:image/jpeg;base64,${imagebyte}`).show();
+
+    //             // Display the file name in a different element (not in the file input)
+    //             const fileNameDisplay = $(`#fileInput1${idx}`);
+    //             fileNameDisplay.text(imagepath).show();
+    //         }
+    //     }
+    // }
+        
+
+    // function fillAttachmentTable(data) {
+    //     if (!Array.isArray(data) || data.length === 0) return;
+
+    //     const $tbody = $('#tblEmployeeAttachment tbody');
+    //     $tbody.empty();
+    //     console.log(data);
+    //     for (let rowCount = 0; rowCount < data.length; rowCount++) {
+    //         const item = data[rowCount];
+    //         addEmployeeAttachmentRow();
+    //         const idx = rowCount + 1;
+    //         // $(`#fileInput${idx}`).val(item.NAME ?? "");
+    //         // $(`#preview-container1${idx}`).val(item.CONTACT ?? "");            
+
+    //     }      
+        
+    // }
+
+
+     async function collectFormData() {
+       const fileData = await getOnlyBase64();
+      var id = toNullableInt(MasterTblId);
+
+       return {
+         Code: toNullableInt($('#TxtCode').val()),
+         EmpId: toNullableString($('#txtEmpCode').val()),
+         Title: toNullableString($('#ddlTitle').val()),
+         FirstName: toNullableString($('#txtFirstName').val()),
+         MiddleName: toNullableString($('#txtMiddleName').val()),
+         LastName: toNullableString($('#txtLastName').val()),
+         Name: toNullableString($('#txtEmpName').val()),
+         FatherName: toNullableString($('#txtFatherHusband').val()),
+         Dob: toNullableDate($('#txtDOB').val()),
+         Age: toNullableInt($('#NumAge').val()),
+         Sex: toNullableString($('#ddlGender').val()),
+         Dom: toNullableDate($('#DtDOM').val()),
+         MStatus: toNullableString($('#ddlMaritalStatus').val()),
+         Contact: toNullableString($('#NumContact').val()),
+         Mobile: toNullableString($('#NumMobile').val()),
+         BloodGroup: toNullableString($('#ddlBloodGroup').val()),
+         Religion: toNullableString($('#txtReligion').val()),
+         Email: toNullableString($('#txtEmail').val()),
+         PAdd1: toNullableString($('#txtPermAddress1').val()),
+         PAdd2: toNullableString($('#txtPermAddress2').val()),
+         PAdd3: toNullableString($('#txtPermAddress3').val()),
+         PCityCode: toNullableInt($('#ddlPermCity').val()),
+         TAdd1: toNullableString($('#txtTemporaryAddress1').val()),
+         TAdd2: toNullableString($('#txtTemporaryAddress2').val()),
+         TAdd3: toNullableString($('#txtTemporaryAddress3').val()),
+         TCityCode: toNullableInt($('#ddlTempCity').val()),
+         Spouse: toNullableString($('#txtSpouseName').val()),
+         RejoinCode: toNullableInt($('#txtRejoinCode').val()),
+         DesgCode: toNullableInt($('#ddlDesignation').val()),
+         PlaceCode: toNullableInt($('#ddlPlace').val()),
+         CaderCode: toNullableInt($('#ddlCader').val()),
+         GradeCode: toNullableInt($('#ddlGrade').val()),
+         JobRes: toNullableString($('#ddlJobResponsibility').val()),
+         DeptCode: toNullableInt($('#ddlDepartment').val()),
+         Type: toNullableString($('#ddlType').val()),
+         IncPlaceCode: toNullableInt($('#ddlIncentive').val()),
+         CatCode: toNullableInt($('#ddlCategoryWPlace').val()),
+         JoinDate: toNullableDate($('#dtJoinDate').val()),
+         ResignDate: toNullableDate($('#dtResignDate').val()),
+         PermanentDate: toNullableDate($('#dtPermanentDate').val()),
+         // Experience: toNullableInt($('#txtExperience').val()),
+         PfAppl: toNullableString($('#ddlPfAppl').val()),
+         EsiAppl: toNullableString($('#ddlEsiAppl').val()),
+         VpfAppl: toNullableString($('#ddlVPFAppl').val()),
+         PfDate: toNullableDate($('#dtPFDate').val()),
+         EsiDate: toNullableDate($('#dtESIDate').val()),
+         // VpfDate: toNullableDate($('#dtVPFDt').val()),
+         PfNo: toNullableString($('#dtPFNo').val()),
+         EsiNo: toNullableString($('#dtESINo').val()),
+         OffDay: toNullableString($('#ddlOffday').val()),
+         RisZone: toNullableString($('#ddlRiskZone').val()),
+         Uan: toNullableString($('#NumUAN').val()),
+         Aadar: toNullableString($('#txtAadhar').val()),
+         Dl: toNullableString($('#txtDL').val()),
+         Shift: toNullableString($('#ddlShift').val()),
+         RefBy: toNullableString($('#txtReferred').val()),
+         Pan: toNullableString($('#txtPAN').val()),
+         VotorId: toNullableString($('#txtVoterID').val()),
+         CardNo: toNullableString($('#NumCardNo').val()),
+         BankCode: toNullableInt($('#ddlBank').val()),
+         AcNo: toNullableString($('#NumAccountNo').val()),
+         AcType: toNullableString($('#txtAccountType').val()),
+         Branch: toNullableString($('#txtBranch').val()),
+         IfscCode: toNullableString($('#txtIFSC').val()),
+         BankVerify: toNullableString($('#ddlBankVerified').val()),
+         LeaveAppl: toNullableString($('#ddlLeaveAppl').val()),
+         BonusAppl: toNullableString($('#ddlBonusAppl').val()),
+         ColonyAppl: toNullableString($('#ddlColonyApp').val()),
+         HolidayAppl: toNullableString($('#ddlHolidayApply').val()),
+         Abry: toNullableString($('#ddlABRY').val()),
+         RoomNo: toNullableString($('#NumRoomNo').val()),
+         Remarks: toNullableString($('#txtRemarks').val()),
+         SaveOrUpdate: (!id || id === 0) ? 'Save' : 'Update',
+         // Image
+         ImagePath: fileData?.fileName || null,
+         ImageByteBase64: fileData?.base64 || null,
+
+         // CTC checkboxes
+        CtcProdInc :  toNullableInt($('#chkProdIncentive').val()),
+        CtcOtherAllow :  toNullableInt($('#chkOtherAllow').val()),
+        CtcMiscBenefits :  toNullableInt($('#chkMiscBenefits').val()),
+        CtcCarBenefits :  toNullableInt($('#chkCarBenefits').val()),
+        CtcRentReimb :  toNullableInt($('#chkRentReim').val()),
+        CtcMobExps : toNullableInt($('#chkMobileExp').val()),
+        CtcTeaExps : toNullableInt($('#chkTeaExp').val()),
+        active: toNullableInt($('#DdActive').val()),
+
+         // Collections
+         Experiences: getEmployeeExperiences(),
+         Qualifications: getQualificationDetails(),
+         Family: getFamilyDetails(),
+         Relatives: getRelativeDetails(),
+         Attachments: getEmployeeAttachments()
+       };
+     }
+
+
+     function getOnlyBase64() {
+         const fileInput = document.getElementById("fileInput");
+         const file = fileInput.files[0];
+
+         return new Promise((resolve, reject) => {
+             if (file) {
+                 const reader = new FileReader();
+                 reader.onload = function (e) {
+                     const base64String = e.target.result.split(',')[1];
+                     resolve({
+                         base64: base64String,
+                         fileName: file.name
+                     });
+                 };
+                 reader.onerror = reject;
+                 reader.readAsDataURL(file);
+             } else {
+                 resolve({ base64: "", fileName: "" });
+             }
+         });
+     }
+
+     function getEmployeeAttachments() {
+         const attachments = [];
+
+         $('#tblEmployeeAttachment tbody tr').each(function () {
+             const $row = $(this); // Get the current row
+             const rowId = $row.attr('id').replace('row', ''); // Extract row number (e.g., 1, 2, 3...)
+
+             const fileInput = $row.find(`#fileInput1${rowId}`)[0]; // Get the file input field
+             const previewImage = $row.find(`#preview-container1${rowId}`); // Get the image preview container
+
+             const base64 = previewImage.attr('src');  // Get base64 from image preview
+             const fileName = fileInput?.files?.[0]?.name || ''; // Get the file name from the file input field
+
+             if (fileName && base64) {
+                 attachments.push({
+                     AttachId: parseIntSafe($row.find('td:eq(0)').text().trim()) || null,
+                     FileName: toNullableString(fileName),
+                     FilePath: null, 
+                     FileBase64: toNullableString(base64),
+                     AttachDate: toNullableDate($row.data('attachdate')) || null,
+                     FileRData: null
+                 });
+             }
+         });
+
+         return attachments;
+     }
+
+
+      function toBase64(file) {
+         return new Promise((resolve, reject) => {
+             const reader = new FileReader();
+             reader.readAsDataURL(file);
+             reader.onload = () => resolve(reader.result);
+             reader.onerror = error => reject(error);
+         });
+      }
+
+     function getEmployeeExperiences() {
+         const experiences = [];
+         $('#tblEmployeeExperience tbody tr').each(function () {
+             const $row = $(this);
+             const rowId = $row.attr('id').replace('row', ''); // Extract the row number (e.g., 1, 2, 3...)
+             var employeeNm=toNullableString($row.find(`#TxtPreviousEmployer${rowId}`).val());             
+             if(employeeNm){
+                   experiences.push({
+                        Employer: toNullableString($row.find(`#TxtPreviousEmployer${rowId}`).val()),
+                        Address: toNullableString($row.find(`#txtAddress${rowId}`).val()),
+                        Doj: toNullableString(parseDate($row.find(`#DtJoining${rowId}`).val())),
+                        Dor: toNullableString(parseDate($row.find(`#DtResign${rowId}`).val())),
+                        Period: toNullableString($row.find(`#NumPeriod${rowId}`).val()),
+                        LastSalary: parseDecimal($row.find(`#NumLastSalary${rowId}`).val()),
+                        Dept: toNullableString($row.find(`#txtDepartment${rowId}`).val()),
+                        Desg: toNullableString($row.find(`#txtDesignation${rowId}`).val()),
+                        JobProfile: toNullableString($row.find(`#txtJobProfile${rowId}`).val())
+                   });
+             }               
+             
+         });
+         return experiences;
+     }
+
+     function getQualificationDetails() {
+         const qualifications = [];
+
+         $('#tblQualificationDetails tbody tr').each(function () {
+             const $row = $(this);
+             const rowId = $row.attr('id').replace('row', ''); // Extract row number (e.g., 1, 2, 3...)
+             var qualification=toNullableString($row.find(`#txtQualification${rowId}`).val());
+             if(qualification){
+                 qualifications.push({
+                 Degree: toNullableString($row.find(`#txtQualification${rowId}`).val()),
+                 Board: toNullableString($row.find(`#txtBoard${rowId}`).val()),
+                 Year: toNullableString($row.find(`#txtYear${rowId}`).val()),
+                 Marks:toNullableString($row.find(`#NumMarks${rowId}`).val()),
+                 Remarks: toNullableString($row.find(`#txtQualificationRemarks${rowId}`).val())
+                });
+             }
+            
+         });
+         return qualifications;
+     }
+
+     function getFamilyDetails() {
+         const familyDetails = [];
+
+         $('#tblFamilyDetails tbody tr').each(function () {
+             const $row = $(this);
+             const rowId = $row.attr('id').replace('row', ''); // Extract row number (e.g., 1, 2, 3...)
+             var memberNm=toNullableString($row.find(`#TxtMember${rowId}`).val().trim());
+             if(memberNm){
+                familyDetails.push({
+                     Member: toNullableString($row.find(`#TxtMember${rowId}`).val().trim()),  // Get Member Name
+                     Age: toNullableInt($row.find(`#NumMemAge${rowId}`).val().trim()),  // Get Age
+                     Contact: toNullableString($row.find(`#NumContactNo${rowId}`).val().trim()),  // Get Contact Number
+                     Relation: toNullableString($row.find(`#txtRelation${rowId}`).val().trim()),  // Get Relation
+                     Minor: toNullableString($row.find(`#ddlMinor${rowId}`).val().trim()),  // Get Minor (Yes/No)
+                     Nominee: toNullableString($row.find(`#txtNominee${rowId}`).val().trim()),  // Get Nominee Name
+                     Share: parseFloatSafe($row.find(`#NumShare${rowId}`).val().trim()),  // Get Share Percentage
+                     Address: toNullableString($row.find(`#TxtAddressFD${rowId}`).val().trim()),  // Get Address
+                     Remarks: toNullableString($row.find(`#TxtRemarksFD${rowId}`).val().trim())  // Get Remarks
+                });
+             }            
+                          
+         });
+
+         return familyDetails;
+     }
+
+
+     function getRelativeDetails() {
+         const relativeDetails = [];
+
+         $('#tblRelativeDetails tbody tr').each(function () {
+             const $row = $(this);
+             const rowId = $row.attr('id').replace('row', ''); // Extract the row number (e.g., 1, 2, 3...)
+             var Relativename=toNullableString($row.find(`#TxtNameRD${rowId}`).val().trim());
+             if(Relativename){
+               relativeDetails.push({
+                    Name: toNullableString($row.find(`#TxtNameRD${rowId}`).val().trim()),  // Get Relative Name
+                    DeptCode: parseIntSafe($row.find(`#DdlRelativeDepartment${rowId}`).val().trim()) || null,  // Get Department Code
+                    Contact: toNullableString($row.find(`#NumContactNoRD${rowId}`).val().trim()),  // Get Contact Number
+                    Relation: toNullableString($row.find(`#TxtRelationRD${rowId}`).val().trim()),  // Get Relation
+                    Address: toNullableString($row.find(`#TxtAddressRD${rowId}`).val().trim()),  // Get Address
+                    Remarks: toNullableString($row.find(`#TxtRemarksRD${rowId}`).val().trim())  // Get Remarks
+               });
+             }            
+             
+         });
+
+         return relativeDetails;
+     }
+
+     function checkExistOrNot(code) {
+         return $.ajax({
+             url: '/EmployeeMaster/getExistOrNot',
+             type: 'GET',
+             dataType: 'json',
+             data: {inputdata :code}
+         });
+     }
+
+     function getQueryParam(param) {
+         const urlParams = new URLSearchParams(window.location.search);
+         return urlParams.get(param);
+     }
+
+     function parseIntSafe(value) {
+         const parsed = parseInt(value, 10);
+         return isNaN(parsed) ? null : parsed;
+     }
+
+     function parseFloatSafe(value) {
+         const parsed = parseFloat(value);
+         return isNaN(parsed) ? null : parsed;
+     }
+
+     function parseDecimal(value) {
+         if (!value) return null;
+         const cleanedValue = value.replace(/,/g, '');
+         const parsed = parseFloat(cleanedValue);
+         return isNaN(parsed) ? null : parsed;
+     }
+
+     function toNullableString(val) {
+       return val?.trim() || null;
+     }
+
+     function toNullableInt(val) {
+       const parsed = parseInt(val);
+       return isNaN(parsed) ? null : parsed;
+     }
+
+     function toNullableDate(val) {
+       const date = new Date(val);
+       return isNaN(date.getTime()) ? null : val;
+     }
+
+      function allowOnlyNumbers(input) {
+          input.value = input.value.replace(/[^\d]/g, '');
+      }
+
+      function parseDate(dateStr) {
+         if (!dateStr) return null;
+         const parts = dateStr.split(/[-\/]/);
+         if (parts.length === 3) {
+             let [day, month, year] = parts.map(p => parseInt(p, 10));
+             if (year < 1000) year += 2000;
+             return new Date(year, month - 1, day);
+         }
+         return null;
+      }
+
+     function setCheckboxValue(id, value) {
+         const isChecked = value == 1;
+         $('#' + id).prop('checked', isChecked).val(isChecked ? 1 : 0);
+     }
+
+
+      function setActiveStatus(input) {
+          let isActive = input == 1;
+          $('#DdActive').prop('checked', isActive);
+          $('#DdActive').val(isActive ? 1 : 0);
+          $('#statusText').text(isActive ? 'Active' : 'Inactive');
+      }
+
+     function GetDepartmentList(dropdownSelector, selectedvalue=null)
+     {
+          $.ajax({
+              url: '@Url.Action("GetDepartmentList", "EmployeeMaster")',
+              type: 'GET',
+              dataType: 'json',
+              success: function (response) {
+                  if (response.status) {
+                       var $DropdownId = $(dropdownSelector);
+                      $DropdownId.empty();
+                      $DropdownId.append('<option selected disabled>- Select Department -</option>');
+                      $.each(response.data, function (index, item) {
+                          $DropdownId.append(`<option value="${item.CODE}">${item.NAME}</option>`);
+                      });
+
+                    if (selectedvalue && $DropdownId.find(`option[value="${selectedvalue}"]`).length > 0) {
+                    $DropdownId.val(selectedvalue).trigger('change');
+                    } else {
+                    $DropdownId.prop('selectedIndex', 0);
+                    }
+
+                  } else {
+                      toastr.error("Department  Load failed");
+                  }
+              },
+              error: function (xhr, status, error) {
+                  toastr.error("Department Load failed", xhr.error);
+              }
+          });
+     }
+
+     function GetDesignationList(selectedvalue=null)
+     {
+          $.ajax({
+              url: '@Url.Action("GetDesignationList", "EmployeeMaster")',
+              type: 'GET',
+              dataType: 'json',
+              success: function (response) {
+                  if (response.status) {
+                      var $DropdownId = $('#ddlDesignation');
+                      $DropdownId.empty();
+                      $DropdownId.append('<option selected disabled>- Select Designation -</option>');
+                      $.each(response.data, function (index, item) {
+                          $DropdownId.append(`<option value="${item.CODE}">${item.NAME}</option>`);
+                      });
+
+                    if (selectedvalue && $DropdownId.find(`option[value="${selectedvalue}"]`).length > 0) {
+                    $DropdownId.val(selectedvalue).trigger('change');
+                    } else {
+                    $DropdownId.prop('selectedIndex', 0);
+                    }
+
+                  } else {
+                      toastr.error("Designation  Load failed");
+                  }
+              },
+              error: function (xhr, status, error) {
+                  toastr.error("Designation Load failed", xhr.error);
+              }
+          });
+     }
+
+     function GetCaderList(selectedvalue=null)
+     {
+          $.ajax({
+              url: '@Url.Action("GetCaderList", "EmployeeMaster")',
+              type: 'GET',
+              dataType: 'json',
+              success: function (response) {
+                  if (response.status) {
+                      var $DropdownId = $('#ddlCader');
+                      $DropdownId.empty();
+                      $DropdownId.append('<option selected disabled>- Select Cader -</option>');
+                      $.each(response.data, function (index, item) {
+                          $DropdownId.append(`<option value="${item.CODE}">${item.NAME}</option>`);
+                      });
+
+                    if (selectedvalue && $DropdownId.find(`option[value="${selectedvalue}"]`).length > 0) {
+                    $DropdownId.val(selectedvalue).trigger('change');
+                    } else {
+                    $DropdownId.prop('selectedIndex', 0);
+                    }
+
+                  } else {
+                      toastr.error("Cader  Load failed");
+                  }
+              },
+              error: function (xhr, status, error) {
+                  toastr.error("Cader Load failed", xhr.error);
+              }
+          });
+     }
+
+     function GetGradeList(selectedvalue=null)
+     {
+          $.ajax({
+              url: '@Url.Action("GetGradeList", "EmployeeMaster")',
+              type: 'GET',
+              dataType: 'json',
+              success: function (response) {
+                  if (response.status) {
+                      var $DropdownId = $('#ddlGrade');
+                      $DropdownId.empty();
+                      $DropdownId.append('<option selected disabled>- Select Grade -</option>');
+                      $.each(response.data, function (index, item) {
+                          $DropdownId.append(`<option value="${item.CODE}">${item.NAME}</option>`);
+                      });
+
+                    if (selectedvalue && $DropdownId.find(`option[value="${selectedvalue}"]`).length > 0) {
+                    $DropdownId.val(selectedvalue).trigger('change');
+                    } else {
+                    $DropdownId.prop('selectedIndex', 0);
+                    }
+
+                  } else {
+                      toastr.error("Grade  Load failed");
+                  }
+              },
+              error: function (xhr, status, error) {
+                  toastr.error("Grade Load failed", xhr.error);
+              }
+          });
+     }
+
+     function GetJobResponsbilityList(selectedvalue=null)
+     {
+          $.ajax({
+              url: '@Url.Action("GetPlaceList", "EmployeeMaster")',
+              type: 'GET',
+              dataType: 'json',
+              success: function (response) {
+                  if (response.status) {
+                      var $DropdownId = $('#ddlJobResponsibility');
+                      $DropdownId.empty();
+                      $DropdownId.append('<option selected disabled>- Select Job Responsibility -</option>');
+                      $.each(response.data, function (index, item) {
+                          $DropdownId.append(`<option value="${item.CODE}">${item.NAME}</option>`);
+                      });
+
+                    if (selectedvalue && $DropdownId.find(`option[value="${selectedvalue}"]`).length > 0) {
+                    $DropdownId.val(selectedvalue).trigger('change');
+                    } else {
+                    $DropdownId.prop('selectedIndex', 0);
+                    }
+
+                  } else {
+                      toastr.error("Job Responsibility  Load failed");
+                  }
+              },
+              error: function (xhr, status, error) {
+                  toastr.error("Job Responsibility Load failed", xhr.error);
+              }
+          });
+     }
+
+     function GetCategoryList(selectedvalue=null)
+     {
+          $.ajax({
+              url: '@Url.Action("GetCategoryList", "EmployeeMaster")',
+              type: 'GET',
+              dataType: 'json',
+              success: function (response) {
+                  if (response.status) {
+                      var $DropdownId = $('#ddlCategoryWPlace');
+                      $DropdownId.empty();
+                      $DropdownId.append('<option selected disabled>- Select CategoryWPlace -</option>');
+                      $.each(response.data, function (index, item) {
+                          $DropdownId.append(`<option value="${item.CODE}">${item.NAME}</option>`);
+                      });
+
+                    if (selectedvalue && $DropdownId.find(`option[value="${selectedvalue}"]`).length > 0) {
+                    $DropdownId.val(selectedvalue).trigger('change');
+                    } else {
+                    $DropdownId.prop('selectedIndex', 0);
+                    }
+
+                  } else {
+                      toastr.error("CategoryWPlace Load failed");
+                  }
+              },
+              error: function (xhr, status, error) {
+                  toastr.error("CategoryWPlace Load failed", xhr.error);
+              }
+          });
+     }
+
+     function GetShiftList(selectedvalue=null)
+     {
+          $.ajax({
+              url: '@Url.Action("GetShiftList", "EmployeeMaster")',
+              type: 'GET',
+              dataType: 'json',
+              success: function (response) {
+                  if (response.status) {
+                      var $DropdownId = $('#ddlShift');
+                      $DropdownId.empty();
+                      $DropdownId.append('<option selected disabled>- Select Employee -</option>');
+                      $.each(response.data, function (index, item) {
+                          $DropdownId.append(`<option value="${item.NAME}">${item.NAME}</option>`);
+                      });
+
+                    if (selectedvalue && $DropdownId.find(`option[value="${selectedvalue}"]`).length > 0) {
+                    $DropdownId.val(selectedvalue).trigger('change');
+                    } else {
+                    $DropdownId.prop('selectedIndex', 0);
+                    }
+
+                  } else {
+                      toastr.error("Shif Load failed");
+                  }
+              },
+              error: function (xhr, status, error) {
+                  toastr.error("Employee Load failed", xhr.error);
+              }
+          });
+     }
+
+     function GetBankList(selectedvalue=null)
+     {
+          $.ajax({
+              url: '@Url.Action("GetbankList", "EmployeeMaster")',
+              type: 'GET',
+              dataType: 'json',
+              success: function (response) {
+                  if (response.status) {
+                      var $DropdownId = $('#ddlBank');
+                      $DropdownId.empty();
+                      $DropdownId.append('<option selected disabled>- Select Bank -</option>');
+                      $.each(response.data, function (index, item) {
+                          $DropdownId.append(`<option value="${item.CODE}">${item.NAME}</option>`);
+                      });
+
+                    if (selectedvalue && $DropdownId.find(`option[value="${selectedvalue}"]`).length > 0) {
+                    $DropdownId.val(selectedvalue).trigger('change');
+                    } else {
+                    $DropdownId.prop('selectedIndex', 0);
+                    }
+
+                  } else {
+                      toastr.error("Bank Load failed");
+                  }
+              },
+              error: function (xhr, status, error) {
+                  toastr.error("Bank Load failed", xhr.error);
+              }
+          });
+     }
+
+      function GetCityList(dropdownSelector, selectedValue = null) {
+         $.ajax({
+             url: '@Url.Action("GetCityList", "EmployeeMaster")',
+             type: 'GET',
+             dataType: 'json',
+             success: function (response) {
+                 if (response.status) {
+                     var $dropdown = $(dropdownSelector);
+                     $dropdown.empty();
+                     $dropdown.append('<option selected disabled>- Select City -</option>');
+
+                     $.each(response.data, function (index, item) {
+                         $dropdown.append(`<option value="${item.CODE}">${item.NAME}</option>`);
+                     });
+
+                     if (selectedValue && $dropdown.find(`option[value="${selectedValue}"]`).length > 0) {
+                         $dropdown.val(selectedValue).trigger('change');
+                     } else {
+                         $dropdown.prop('selectedIndex', 0);
+                     }
+
+                 } else {
+                     toastr.error("City Load failed");
+                 }
+             },
+             error: function (xhr, status, error) {
+                 toastr.error("City Load failed", xhr.error);
+             }
+         });
+     }
+
+     function GetPlaceList(dropdownSelector, selectedvalue=null)
+     {
+          $.ajax({
+              url: '@Url.Action("GetPlaceList", "EmployeeMaster")',
+              type: 'GET',
+              dataType: 'json',
+              success: function (response) {
+                  if (response.status) {
+                      var $DropdownId = $(dropdownSelector);
+                      $DropdownId.empty();
+                      $DropdownId.append('<option selected disabled>- Select Place -</option>');
+                      $.each(response.data, function (index, item) {
+                          $DropdownId.append(`<option value="${item.CODE}">${item.NAME}</option>`);
+                      });
+
+                    if (selectedvalue && $DropdownId.find(`option[value="${selectedvalue}"]`).length > 0) {
+                    $DropdownId.val(selectedvalue).trigger('change');
+                    } else {
+                    $DropdownId.prop('selectedIndex', 0);
+                    }
+
+                  } else {
+                      toastr.error("Place  Load failed");
+                  }
+              },
+              error: function (xhr, status, error) {
+                  toastr.error("Place Load failed", xhr.error);
+              }
+          });
+     }
+
+
+      function addEmployeeExperienceRow() {
+              let tbody = $('#tblEmployeeExperience tbody');
+          let rowCount = tbody.find('tr').length + 1;
+
+              let newRow = `
+             <tr class="no-border-input" id="row${rowCount}">
+             <td><input type="text" class="form-control" id="TxtPreviousEmployer${rowCount}" /></td>
+             <td><input type="text" class="form-control" id="txtAddress${rowCount}" /></td>
+             <td><input type="date" class="form-control" id="DtJoining${rowCount}" /></td>
+             <td><input type="date" class="form-control" id="DtResign${rowCount}" /></td>
+             <td><input type="text" class="form-control" id="NumPeriod${rowCount}" readonly /></td>
+             <td><input type="text" class="form-control" id="NumLastSalary${rowCount}" /></td>
+             <td><input type="text" class="form-control" id="txtDepartment${rowCount}" /> </td>
+             <td><input type="text" class="form-control" id="txtDesignation${rowCount}" /> </td>
+             <td><input type="text" class="form-control" id="txtJobProfile${rowCount}" /></td>
+              <td>
+                   <i class="fa fa-plus btn-add-action btn-experience btn-Itemadd-action text-success" title="Add Row"></i>
+                     <i class="fa fa-trash btn-delete-action delete-experience btn-Itemdelete-action" title="Delete Row"></i>
+              </td>
+          </tr>
+          `;
+           tbody.append(newRow);
+          setEnterKeyFocusOnTable?.(experiencesequence2, rowCount);
+      }
+
+      function addQualificationDetailRow() {
+              let tbody = $('#tblQualificationDetails tbody');
+              let rowCount = tbody.find('tr').length + 1;
+
+          let newRow = `
+          <tr class="no-border-input" id="row${rowCount}">
+          <td>
+           <select class="form-control" id="txtQualification${rowCount}">
+                  <option value="">Select Qualification</option>
+              </select>
+          </td>
+          <td><input type="text" class="form-control" id="txtBoard${rowCount}" /></td>
+          <td><input type="number" class="form-control" id="txtYear${rowCount}" /></td>
+          <td><input type="number" class="form-control" id="NumMarks${rowCount}" /></td>
+          <td><input type="text" class="form-control" id="txtQualificationRemarks${rowCount}" /></td>
+          <td>
+                <i class="fa fa-plus btn-add-action btn-Qualification btn-Itemadd-action text-success" title="Add Row"></i>
+              <i class="fa fa-trash btn-delete-action btn-Itemdelete-action" title="Delete Row"></i>
+          </td>
+          </tr>
+          `;
+              tbody.append(newRow);
+              bindDropdownData(rowCount);
+              setEnterKeyFocusOnTable?.(qualificationsequence2, rowCount);
+      }
+           
+
+    function addEmployeeAttachmentRow() {
+        let tbody = $('#tblEmployeeAttachment tbody');
+        let rowCount = tbody.find('tr').length + 1;
+
+        let newRow = `
+        <tr class="no-border-input" id="row${rowCount}">
+            <td><input type="file" class="form-control" id="fileInput1${rowCount}" onchange="previewFile(${rowCount})" /></td>
+            <td><img src="" alt="Preview" id="preview-container1${rowCount}" style="max-width: 100px; max-height: 100px;" /></td>
+            <td>
+                 <i class="fa fa-plus btn-add-action btn-Attachment btn-Itemadd-action text-success" title="Add Row"></i>
+                <i class="fa fa-trash btn-delete-action btn-Itemdelete-action" title="Delete Row"></i>
+            </td>
+        </tr>
+        `;
+
+        tbody.append(newRow);
+    }
+
+    function previewFile(rowCount) {
+        const fileInput = document.getElementById(`fileInput1${rowCount}`);
+        const file = fileInput.files[0];
+        const preview = document.getElementById(`preview-container1${rowCount}`);
+
+        if (file) {
+            const reader = new FileReader();
+
+            reader.onload = function(e) {
+                preview.src = e.target.result;
+                preview.classList.add('preview-image');  
+            };
+
+            reader.readAsDataURL(file);
+        }
+    }
+
+
+
+      function addFamilyDetailsRow() {
+          let tbody = $('#tblFamilyDetails tbody');
+          let rowCount = tbody.find('tr').length + 1;
+
+              let newRow = `
+          <tr class="no-border-input" id="row${rowCount}">
+          <td><input type="text" class="form-control" id="TxtMember${rowCount}" /></td>
+          <td><input type="number" class="form-control" id="NumMemAge${rowCount}" /></td>
+          <td><input type="text" class="form-control" id="NumContactNo${rowCount}" /></td>
+          <td><input type="text" class="form-control" id="txtRelation${rowCount}" /></td>
+          <td>
+              <select class="form-control" id="ddlMinor${rowCount}">
+                  <option value="Yes">Yes</option>
+                  <option value="No">No</option>
+              </select>
+          </td>
+          <td><input type="text" class="form-control" id="txtNominee${rowCount}" /></td>
+          <td><input type="number" class="form-control" id="NumShare${rowCount}" /></td>
+          <td><input type="text" class="form-control" id="TxtAddressFD${rowCount}" /></td>
+          <td><input type="text" class="form-control" id="TxtRemarksFD${rowCount}" /></td>
+          <td>
+              <i class="fa fa-plus btn-add-action btn-Family btn-Itemadd-action text-success" title="Add Row"></i>
+              <i class="fa fa-trash btn-delete-action btn-Itemdelete-action" title="Delete Row"></i>
+          </td>
+          </tr>
+          `;
+          tbody.append(newRow);
+           setEnterKeyFocusOnTable?.(familysequence3, rowCount);
+
+      }
+
+      function addRelativeDetailsRow() {
+          let tbody = $('#tblRelativeDetails tbody');
+          let rowCount = tbody.find('tr').length + 1;
+
+              let newRow = `
+          <tr class="no-border-input" id="row${rowCount}">
+              <td><input type="text" class="form-control" id="TxtNameRD${rowCount}" /></td>
+              <td>
+               <select class="form-control" id="DdlRelativeDepartment${rowCount}">
+                  <option value="">Select Department</option>
+              </select>
+              </td>
+              <td><input type="number" class="form-control" id="NumContactNoRD${rowCount}" /></td>
+              <td><input type="text" class="form-control" id="TxtRelationRD${rowCount}" /></td>
+              <td><input type="text" class="form-control" id="TxtAddressRD${rowCount}" /></td>
+              <td><input type="text" class="form-control" id="TxtRemarksRD${rowCount}" /></td>
+              <td>
+                  <i class="fa fa-plus btn-add-action btn-Relative btn-Itemadd-action text-success" title="Add Row"></i>
+                  <i class="fa fa-trash btn-delete-action btn-Itemdelete-action" title="Delete Row"></i>
+              </td>
+          </tr>
+          `;
+
+          tbody.append(newRow);
+          bindDropdownData(rowCount);
+          setEnterKeyFocusOnTable?.(relativesequence4, rowCount);
+
+      }
+
+      function setEnterKeyFocusOnTable(sequence, rowCount) {
+          sequence.forEach((id, index) => {
+              let elementId = `#${id}${rowCount}`;
+              $(document).on('keydown', elementId, function (e) {
+                  if (e.key === 'Enter' || e.key === 'Tab' || e.keyCode === 13 || e.keyCode === 9) {
+                      e.preventDefault();
+
+                      let nextIndex = index + 1;
+                      if (nextIndex < sequence.length) {
+                          let nextElementId = `#${sequence[nextIndex]}${rowCount}`;
+                          if ($(nextElementId).length) {
+                              $(nextElementId).focus();
+                          }
+                      } else {
+
+                          addItemRecordRow();
+                          setEnterKeyFocus(sequence, rowCount + 1);
+                          $(`#${sequence[0]}${rowCount + 1}`).focus();
+                      }
+                  }
+              });
+          });
+      }
+
+      function bindDropdownData(rowCount) {
+           const qualificationSelect = $(`#txtQualification${rowCount}`);
+           const departmentSelect = $(`#DdlRelativeDepartment${rowCount}`);
+
+          const loadDropdown = (url, selectElem, defaultText, formatter) => {
+              return new Promise((resolve, reject) => {
+                  $.ajax({
+                      url: url,
+                      type: 'GET',
+                      dataType: 'json',
+                      success: function (response) {
+                          if (response.status) {
+                              selectElem.empty().append(`<option value="">${defaultText}</option>`);
+                              $.each(response.data, function (i, item) {
+                                  selectElem.append(formatter(item));
+                              });
+
+                              selectElem.select2({
+                                  width: '300px',
+                                  placeholder: defaultText,
+                                  allowClear: true
+
+                              });
+
+                              resolve();
+                          } else {
+                              toastr.error(`${defaultText} Load failed`);
+                              resolve();
+                          }
+                      },
+                      error: reject
+                  });
+              });
+          };
+          return Promise.all([
+                 loadDropdown('@Url.Action("GetDepartmentList", "EmployeeMaster")', departmentSelect, "- Select Department -", item => `<option value="${item.CODE}">${item.NAME}</option>`),
+                   loadDropdown('@Url.Action("GetQualificationList", "EmployeeMaster")', qualificationSelect, "- Select Qualification -", item => `<option value="${item.CODE}">${item.NAME}</option>`)
+           ]).then(() => {
+              // bindUnitOnItemSelect(itemSelect, unitSelect);
+          });
+      }
+
+
+
+</script>
+
+

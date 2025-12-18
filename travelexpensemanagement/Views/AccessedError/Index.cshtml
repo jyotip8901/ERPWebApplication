@@ -1,0 +1,40 @@
+﻿
+
+@{
+    ViewBag.Title = "Access Error";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+
+}
+
+<div class="error-container">
+    <div class="row">
+        <div class="col-md-6">
+            <img src="~/images/error.jpg" alt="Lock Icon" class="lock-icon" style="width: 100%;" />
+        </div>
+        <div class="col-md-6">
+            <div class="pageaccessedtext">
+
+                <div class="error-title">Page Not Accessed</div>
+                <p class="error-text">You do not have permission to access this page.</p>
+                <a onclick="window.location.href='@Url.Action("Index", "Dashboard")'" class="btn btn-primary btn-home">Go to Homepage</a>
+                @* @if (status == 1500)
+                {
+                    <p style="color:red;">Custom Status 1500: Something went wrong on the server.</p>
+                    <a onclick="window.location.href='@Url.Action("Index", "Dashboard")'" class="btn btn-primary btn-home">Go to Homepage</a>
+                }
+                else if (status == 404)
+                {
+                    <div class="error-title">Page Not Accessed</div>
+                    <p class="error-text">You do not have permission to access this page.</p>
+                    <a onclick="window.location.href='@Url.Action("Index", "Dashboard")'" class="btn btn-primary btn-home">Go to Homepage</a>
+                }
+                else
+                {
+                    <div class="error-title">Page Not Accessed</div>
+                    <p class="error-text">You do not have permission to access this page.</p>
+                    <a onclick="window.location.href='@Url.Action("Index", "Dashboard")'" class="btn btn-primary btn-home">Go to Homepage</a>
+                } *@
+            </div>
+        </div>
+    </div>
+</div>

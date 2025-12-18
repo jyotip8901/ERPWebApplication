@@ -1,0 +1,1350 @@
+﻿@{
+    ViewBag.Title = "Direct Expenses Entry";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+<style>
+    .btn-align-mt{
+    display: flex;
+    justify-content: flex-end;
+    width: auto;
+    height: fit-content;
+    gap: 10px;
+    margin-top: 20px;
+    }
+    .form-check-label{
+        margin-left: 14px;
+    }
+    .input-flex {
+        display: flex;
+        gap: 10px;
+    }
+
+    .fieldset-sub {
+        border: 1px solid #d3d3d3 !important;
+        border-radius: 5px !important;
+        padding: 10px 10px 10px 10px !important;
+        background-color: #f9f9f9 !important;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05) !important;
+        transition: border-color 0.3s ease !important;
+    }
+
+    button.btn-close.btn-close-popup {
+        padding: 2px;
+        border: none;
+        background-color: #ffffff;
+    }
+
+    .modal-header {
+        background-color: #122f4d;
+        color: white;
+        height: 50px;
+    }
+
+    .legend-field-sub {
+        display: block;
+        padding: 1px 15px 1px 10px;
+        background-color: #122f4d;
+        color: #fff;
+        text-decoration: none;
+        position: relative;
+        clip-path: polygon(0 0, calc(100% - 12px) 0, 100% 50%, calc(100% - 12px) 100%, 0 100%, 0px 0%);
+        transition: background-color 0.3s ease;
+        /* width: auto !important; */
+        font-size: 16px;
+    }
+
+    .nav-tabs .nav-link {
+        border: 1px solid #dddddd;
+        border-top-left-radius: .25rem;
+        border-top-right-radius: .25rem;
+        background-color: #d3d3d3;
+    }
+
+    .navtab-form {
+        margin-top: 20px;
+    }
+
+    .nav-tabs .nav-link.active {
+        background-color: #0046ad;
+        color: white;
+    }
+
+    .tab-content {
+        background: #fff;
+        /* border: 1px solid #d3d3d3; */
+        border-top: none;
+        padding: 10px;
+        border-radius: 0 0 0.5rem 0.5rem;
+    }
+
+    .form-label {
+        font-weight: 600;
+    }
+
+    .card-custom {
+        background-color: #f1f3f5;
+        border-left: 4px solid #0d6efd;
+        padding: 1rem;
+    }
+
+    .tds-box {
+       /*  background-color: #deb887; */ /* light brown similar to image */
+        padding: 15px;
+        border-radius: 8px;
+        box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    }
+
+    .tds-label {
+        display: flex;
+        justify-content: space-between;
+        margin-bottom: 5px;
+    }
+
+    .tds-footer {
+        text-align: center;
+        margin-top: 10px;
+    }
+
+        .tds-footer button {
+            pointer-events: none; /* disabled like in the image */
+            opacity: 0.6;
+        }
+
+</style>
+<fieldset>
+    <legend class="legend-field">Direct Expenses Entry</legend>
+    <div class="row">
+        <div class="offset-md-8 col-md-4 btn-align">
+            <button id="btnBackToList" onclick="window.location.href='@Url.Action("Index", "DirectExpensesEntryList")'" type="button" class="btn btn-primary">
+                <i class="fa fa-list"></i> Back to list
+            </button>
+        </div>
+    </div>
+    <!-- Row 1 -->
+    <div class="row">
+        <div class="col-md-3">
+            <div class="form-group">
+                <label for="ddlDocType">Doc Type</label>
+                <select class="form-control" id="ddlDocType" name="DocType">
+                    <option>--Select Doc Type--</option>
+                </select>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="form-group">
+                <label for="NumDocNo">Doc No</label>
+                <input type="number" class="form-control" id="NumDocNo" name="DocNo" placeholder="Enter Doc No">
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="form-group">
+                <label for="TxtBillNo">Bill No</label>
+                <input type="text" class="form-control" id="TxtBillNo" name="BillNo" placeholder="Enter Bill No">
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="form-group">
+                <label for="TxtBOENo">BOE No</label>
+                <input type="text" class="form-control" id="TxtBOENo" name="BOENo" placeholder="Enter BOE No">
+            </div>
+        </div>
+    </div>
+
+    <!-- Row 2 -->
+    <div class="row">
+        <div class="col-md-3">
+            <div class="form-group">
+                <label for="TxtWaybillNo">Waybill No</label>
+                <input type="text" class="form-control" id="TxtWaybillNo" name="WaybillNo" placeholder="Enter Waybill No">
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="form-group">
+                <label for="ddlInputType">Input Type</label>
+                <select class="form-control" id="ddlInputType" name="InputType">
+                    <option>--Select Input type--</option>
+                </select>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="form-group">
+                <label for="ddlStatus">Status</label>
+                <select class="form-control" id="ddlStatus" name="Status">
+                    <option>--Select Status--</option>
+                </select>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="form-group">
+                <label for="NumNetAmt">Net Amt</label>
+                <input type="number" class="form-control" id="NumNetAmt" name="NetAmt" placeholder="Enter Net Amount">
+            </div>
+        </div>
+    </div>
+
+    <!-- Row 3 -->
+    <div class="row">
+        <div class="col-md-3">
+            <div class="form-group">
+                <label for="TxtDocDate">Doc Date</label>
+                <input type="date" class="form-control" id="TxtDocDate" name="DocDate">
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="form-group">
+                <label for="TxtRefNo">Ref No</label>
+                <input type="text" class="form-control" id="TxtRefNo" name="RefNo" placeholder="Enter Ref No">
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="form-group">
+                <label for="TxtBillDate">Bill Date</label>
+                <input type="date" class="form-control" id="TxtBillDate" name="BillDate">
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="form-group">
+                <label for="TxtBOEDate">BOE Date</label>
+                <input type="date" class="form-control" id="TxtBOEDate" name="BOEDate">
+            </div>
+        </div>
+    </div>
+
+    <!-- Row 4 -->
+    <div class="row">
+        <div class="col-md-3">
+            <div class="form-group">
+                <label for="ddlTransitNo">Transit No</label>
+                <select class="form-control" id="ddlTransitNo" name="TransitNo">
+                    <option>--Select Transit No--</option>
+                </select>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="form-group">
+                <label for="ddlExpsType">Exps Type</label>
+                <select class="form-control" id="ddlExpsType" name="ExpsType">
+                    <option>--Select Exps Type--</option>
+                </select>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="form-group">
+                <label for="ddlEmployee">Employee</label>
+                <select class="form-control" id="ddlEmployee" name="Employee">
+                    <option>--Select Employee--</option>
+                </select>
+            </div>
+        </div>
+    </div>
+
+    <!-- Row 5 - Bill From -->
+    <div class="row">
+        <div class="col-md-3">
+            <div class="form-group">
+                <label for="TxtBillFrom">Bill From</label>
+                <input type="text" class="form-control" id="TxtBillFrom" name="BillFrom" placeholder="Enter Vendor Name">
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="form-group">
+                <label for="TxtBillAddLine1">Add Line1</label>
+                <input type="text" class="form-control" id="TxtAddLine1" name="AddLine1" placeholder="Enter AddLine1">
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="form-group">
+                <label for="TxtBillAddLine2">Add Line2</label>
+                <input type="text" class="form-control" id="TxtAddLine2" name="AddLine2" placeholder="Enter AddLine2">
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="form-group">
+                <label for="TxtBillAddLine1">Add Line1</label>
+                <input type="text" class="form-control" id="TxtAddLine3" name="AddLine3" placeholder="Enter AddLine3">
+            </div>
+        </div>
+    </div>
+
+    <!-- Row 6 - Bill From City and Remarks -->
+    <div class="row">
+        <div class="col-md-3">
+            <div class="form-group">
+                <label for="ddlBillCity">City</label>
+                <select class="form-control" id="ddlBillCity" name="City">
+                    <option value="">--Select City--</option>
+                </select>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="form-group">
+                <label for="ddlBillState">State</label>
+                <select class="form-control" id="ddlBillState" name="State">
+                    <option value="">--Select State--</option>
+                </select>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="form-group">
+                <label for="TxtBillGSTNo">GST No</label>
+                <input type="text" class="form-control" id="TxtBillGSTNo" name="GSTNo" placeholder="Enter GST No">
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="form-group">
+                <label for="TxtRemarks">Remarks</label>
+                <textarea class="form-control" id="TxtRemarks" name="Remarks" placeholder="Enter Remarks"></textarea>
+            </div>
+        </div>
+    </div>
+
+    <!-- Row 7 - Debit A/c and Shipping -->
+    <div class="row">
+        <div class="col-md-3">
+            <div class="form-group">
+                <label for="TxtDebitAC">Debit A/c</label>
+                <input type="text" class="form-control" id="TxtDebitAC" name="DebitAC" placeholder="Enter Debit A/c">
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="form-group">
+                <label for="TxtCreditAC">Credit A/c</label>
+                <input type="text" class="form-control" id="TxtCreditAC" name="CreditAC" placeholder="Enter Credit A/c">
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="form-group">
+                <label for="ddlShipFrom">Ship From</label>
+                <select class="form-control" id="ddlShipFrom" name="ShipFrom">
+                    <option value="">--Select Ship From--</option>
+                </select>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="form-group">
+                <label for="TxtAddLine1_Ship">Add Line1</label>
+                <input type="text" class="form-control" id="TxtAddLine1_Ship" name="AddLine1_Ship" placeholder="Enter Address">
+            </div>
+        </div>
+    </div>
+
+    <!-- Row 8 - More Ship Info -->
+    <div class="row">
+        <div class="col-md-3">
+            <div class="form-group">
+                <label for="TxtAddLine2_Ship">Add Line2</label>
+                <input type="text" class="form-control" id="TxtAddLine2_Ship" name="AddLine2_Ship" placeholder="Enter Address">
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="form-group">
+                <label for="ddlCity_Ship">City</label>
+                <select class="form-control" id="ddlCity_Ship" name="City_Ship">
+                    <option value="">--Select City--</option>
+                </select>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="form-group">
+                <label for="ddlState_Ship">State</label>
+                <select class="form-control" id="ddlState_Ship" name="State_Ship">
+                    <option value="">--Select State--</option>
+                </select>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="form-group">
+                <label for="TxtGSTNo_Ship">GST No</label>
+                <input type="text" class="form-control" id="TxtGSTNo_Ship" name="GSTNo_Ship" placeholder="Enter GST No">
+            </div>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-md-6">
+            <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#costAllocationModal">
+                <i class="fa fa-project-diagram"></i> Cost Allocation
+            </button>
+
+
+            <button type="button" class="btn btn btn-danger">
+                <i class="fa fa-list me-2"></i>List of Pending Approval
+            </button>
+
+            <button type="button" class="btn btn-print">
+                <i class="fa fa-copy me-2"></i>Copy From
+            </button>
+        </div>
+
+        @* Cost allocation form Start *@
+        <div class="modal fade" id="costAllocationModal" tabindex="-1">
+            <div class="modal-dialog modal-lg">
+                <div class="modal-content">
+
+                    <div class="modal-header">
+                        <h5 class="modal-title">Cost Allocation Window</h5>
+                        <button type="button" class="btn-close btn-close-popup" data-bs-dismiss="modal"><i class="fa fa-close"></i></button>
+                    </div>
+
+                    <div class="modal-body">
+                        <div class="row">
+                            <div class="col-md-4">
+                            <label class="form-label">Party Name</label>
+                            <input type="text" class="form-control" id ="TxtPartyNameCA" value="Pramod Kumar Singh Imp A/c" readonly>
+                        </div>
+                  
+                        <div class="col-md-4">
+                            <label class="form-label">Ref. VNo</label>
+                            <input type="number" class="form-control" id="NumRefVno" value="252600020" readonly>
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label">Total Amt. to be allocated</label>
+                            <input type="number" class="form-control" id="NumTotalAmt" value="1500.00" readonly>
+                        </div>
+                        </div>
+                        <div class="row">
+                        <div class="col-md-4">
+                            <label class="form-label">Sr. No/Date</label>
+                            <div class="input-flex">
+                            <input type="number" class="form-control" value="0" readonly>
+                            <input type="date" class="form-control" value="6/2/2025" readonly>
+                        </div>
+                        </div>
+                        
+                            <div class="col-md-4">
+                                <label class="form-label">Bal. Amount</label>
+                                <input type="number" class="form-control" id="NumBalAmount" readonly>
+                            </div>
+                        
+                        </div>
+                        <!-- Table -->
+                        <div class="card shadow-sm border-0 mt-1">
+                            <div class="table-responsive">
+                                <table id="tblCost" class="table-width">
+                                    <thead class="table-head">
+                                        
+                                        <tr>
+                                            <th>Cost Center</th>
+                                            <th>Allocated Amount</th>
+                                            <th>Narration</th>
+                                            <th>Action</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <!-- Rows will be added dynamically -->
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                      
+                    </div>
+
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                        <button type="button" class="btn btn-success">Save</button>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+
+
+
+
+       @*  <div class="offset-md-2 col-md-4 btn-align">
+            <button id="btnSave" type="submit" class="btn btn-primary"><i class="fa fa-save"></i> Save</button>
+            <button type="button" id="cancelBtn" class="btn btn-danger"><i class="fa fa-close"></i> Cancel</button>
+        </div> *@
+    </div>
+
+   
+
+    <div class="navtab-form">
+        <ul class="nav nav-tabs" id="formTabs" role="tablist">
+            <li class="nav-item">
+                <button class="nav-link active" id="tab1-tab" data-bs-toggle="tab" data-bs-target="#tab1">Item Record</button>
+            </li>
+            <li class="nav-item">
+                <button class="nav-link" id="tab2-tab" data-bs-toggle="tab" data-bs-target="#tab2">Item Total</button>
+            </li>
+            <li class="nav-item">
+                <button class="nav-link" id="tab3-tab" data-bs-toggle="tab" data-bs-target="#tab3">Logistic Details</button>
+            </li>
+            <li class="nav-item">
+                <button class="nav-link" id="tab4-tab" data-bs-toggle="tab" data-bs-target="#tab4">Cr/Dr Note</button>
+            </li>
+            <li class="nav-item">
+                <button class="nav-link" id="tab5-tab" data-bs-toggle="tab" data-bs-target="#tab5">Attachment</button>
+            </li>
+        </ul>
+
+        <div class="tab-content" id="formTabsContent">
+            <div class="tab-pane fade show active" id="tab1">
+                <fieldset class="fieldset-sub">
+                    <legend class="legend-field-sub">Item Record</legend>
+                    <div class="row">
+                        <div class="col-md-12 btn-align">
+                            <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#tdsModal"><i class="fa fa-calculator"></i>TDS 194Q Cal.As</button>
+                        </div>
+                    </div>
+                    <!-- Modal -->
+                    <div class="modal fade" id="tdsModal" tabindex="-1" aria-labelledby="tdsModalLabel" aria-hidden="true">
+                        <div class="modal-dialog">
+                            <div class="modal-content">
+
+                                <div class="modal-header">
+                                    <h5 class="modal-title" id="tdsModalLabel">
+                                        TDS 194Q Cal. As
+                                    </h5>
+                                    <button type="button" class="btn-close btn-close-popup" data-bs-dismiss="modal"><i class="fa fa-close"></i></button>
+                                </div>
+
+                                <div class="modal-body">
+                                    @* <div class="tds-box">
+                                        <div class="tds-label"><span>Net Amt :</span> <span>1500.00</span></div>
+                                        <div class="tds-label"><span>(-) Adv TDS :</span> <span>0.00</span></div>
+                                        <div class="tds-label"><span>(-) Dr Note :</span> <span>0.00</span></div>
+                                        <div class="tds-label"><span>(+) Cr Note :</span> <span>0.00</span></div>
+                                        <hr>
+                                        <div class="tds-label"><strong>TDS194Q on :</strong> <strong>1500</strong></div>
+                                        <div class="tds-label"><span></span> <span>Amt</span></div>
+                                    </div> *@
+                                    <div class="table-responsive">
+                                        <table class="table table-bordered ">
+                                            <tbody>
+                                                <tr>
+                                                    <th>Net Amt :</th>
+                                                    <td class="text-end">1500.00</td>
+                                                </tr>
+                                                <tr>
+                                                    <th>(-) Adv TDS :</th>
+                                                    <td class="text-end">0.00</td>
+                                                </tr>
+                                                <tr>
+                                                    <th>(-) Dr Note :</th>
+                                                    <td class="text-end">0.00</td>
+                                                </tr>
+                                                <tr>
+                                                    <th>(+) Cr Note :</th>
+                                                    <td class="text-end">0.00</td>
+                                                </tr>
+                                                <tr>
+                                                    <td colspan="2">
+                                                        <hr class="my-1">
+                                                    </td>
+                                                </tr>
+                                                <tr>
+                                                    <th><strong>TDS194Q on :</strong></th>
+                                                    <td class="text-end fw-bold">1500</td>
+                                                </tr>
+                                                <tr>
+                                                    <td colspan="2" class="text-end">Amt</td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                    <div class="tds-footer">
+                                        <button class="btn btn-primary">
+                                            <i class="fa fa-gear"></i> TDS Adjustment
+                                        </button>
+                                    </div>
+                                </div>
+
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-3">
+                            <div class="form-group">
+                                <label for="ddlItemName" class="form-label">Item Name</label>
+                                <select class="form-control" id="ddlItemName" name="ItemName">
+                                    <option value="Item 1">Item 1</option>
+                                    <option value="Item 2">Item 2</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <div class="form-group">
+                                <label for="NumHSNCode" class="form-label">HSN Code</label>
+                                <input type="number" class="form-control" id="NumHSNCode">
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <div class="form-group">
+                                <label for="TxtUnit" class="form-label">Unit</label>
+                                <input type="text" class="form-control" id="TxtUnit">
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <div class="form-group">
+                                <label for="NumNos" class="form-label">Nos</label>
+                                <input type="number" class="form-control" id="NumNos">
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-3">
+                            <div class="form-group">
+                                <label for="NumRecQty" class="form-label">Rec Qty</label>
+                                <input type="number" class="form-control" id="NumRecQty">
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <div class="form-group">
+                                <label for="NumBillQty" class="form-label">Bill Qty</label>
+                                <input type="number" class="form-control" id="NumBillQty">
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <div class="form-group">
+                                <label for="NumRate" class="form-label">Rate</label>
+                                <input type="number" class="form-control" id="NumRate">
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <div class="form-group">
+                                <label for="NumAmount" class="form-label">Amount</label>
+                                <input type="number" class="form-control" id="NumAmount">
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-3">
+                            <div class="form-group">
+                                <label for="ddlRCM_YN" class="form-label">RCM Y/N</label>
+                                <select class="form-control" id="ddlRCM_YN" name="RCM_YN">
+                                    <option value="">--Select RCM Y/N</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <div class="form-group">
+                                <label for="ddlInput_YN" class="form-label">Input Y/N</label>
+                                <select class="form-control" id="ddlInput_YN" name="Input_YN">
+                                    <option value="">--Select RCM Y/N</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <div class="form-group">
+                                <label for="ddlTaxType" class="form-label">Tax Type</label>
+                                <select class="form-control" id="ddlTaxType" name="TaxType">
+                                    <option value="">--Select Tax Type</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <div class="form-group">
+                                <label for="NumPack" class="form-label">Pack %</label>
+                                <input type="number" class="form-control" id="NumPack">
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-3">
+                            <div class="form-group">
+                                <label for="NumPackAmt" class="form-label">Pack Amt</label>
+                                <input type="number" class="form-control" id="NumPackAmt">
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <div class="form-group">
+                                <label for="NumDisc" class="form-label">Disc %</label>
+                                <input type="number" class="form-control" id="NumDisc">
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <div class="form-group">
+                                <label for="NumDisc2" class="form-label">Disc</label>
+                                <input type="number" class="form-control" id="NumDisc2">
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <div class="form-group">
+                                <label for="NumCGST" class="form-label">CGST %</label>
+                                <input type="number" class="form-control" id="NumCGST">
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-3">
+                            <div class="form-group">
+                                <label for="NumCGST2" class="form-label">CGST</label>
+                                <input type="number" class="form-control" id="NumCGST2">
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <div class="form-group">
+                                <label for="NumSGST" class="form-label">SGST %</label>
+                                <input type="number" class="form-control" id="NumSGST">
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <div class="form-group">
+                                <label for="NumSGST2" class="form-label">SGST</label>
+                                <input type="number" class="form-control" id="NumSGST2">
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <div class="form-group">
+                                <label for="NumIGST" class="form-label">IGST %</label>
+                                <input type="number" class="form-control" id="NumIGST">
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-3">
+                            <div class="form-group">
+                                <label for="NumIGST2" class="form-label">IGST</label>
+                                <input type="number" class="form-control" id="NumIGST2">
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <div class="form-group">
+                                <label for="NumCess" class="form-label">Cess %</label>
+                                <input type="number" class="form-control" id="NumCess">
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <div class="form-group">
+                                <label for="NumCess2" class="form-label">Cess</label>
+                                <input type="number" class="form-control" id="NumCess2">
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <div class="form-group">
+                                <label for="NumVAT" class="form-label">VAT %</label>
+                                <input type="number" class="form-control" id="NumVAT">
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-3">
+                            <div class="form-group">
+                                <label for="NumVAT2" class="form-label">VAT</label>
+                                <input type="number" class="form-control" id="NumVAT2">
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <div class="form-group">
+                                <label for="NumOthAmt" class="form-label">Oth Amt</label>
+                                <input type="number" class="form-control" id="NumOthAmt">
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <div class="form-group">
+                                <label for="NumNetAmount" class="form-label">Net Amount</label>
+                                <input type="number" class="form-control" id="NumNetAmount">
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <div class="form-group">
+                                <label for="TxtMake" class="form-label">Make</label>
+                                <input type="text" class="form-control" id="TxtMake">
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-3">
+                            <div class="form-group">
+                                <label for="ddlDepartment" class="form-label">Department</label>
+                                <select class="form-control" id="ddlDepartment" name="Department">
+                                    <option value="">--Select Department</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <div class="form-group">
+                                <label for="TxtRemarks" class="form-label">Remarks</label>
+                                <input type="text" class="form-control" id="TxtRemarks">
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <div class="form-group">
+                                <label for="NumLDRate" class="form-label">LD Rate</label>
+                                <input type="number" class="form-control" id="NumLDRate">
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <div class="form-group">
+                                <label for="NumLDAmt" class="form-label">LD Amt</label>
+                                <input type="number" class="form-control" id="NumLDAmt">
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-3">
+                            <div class="form-group">
+                                <label for="TxtPOType" class="form-label">PO Type</label>
+                                <input type="text" class="form-control" id="TxtPOType">
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <div class="form-group">
+                                <label for="TxtPONo" class="form-label">PO No</label>
+                                <input type="text" class="form-control" id="TxtPONo">
+                            </div>
+                        </div>
+                        <div class="offset-md-3 col-md-3 btn-align-mt">
+                            <button type="button" class="btn btn-success" id="btnItemRecord">
+                                <span class="fa fa-plus"></span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Uploaded Documents Table -->
+                    <div class="card shadow-sm border-0 mt-1">
+                        <div class="table-responsive">
+                            <table id="tblItemRecord" class="table-width">
+                                <thead class="table-head">
+                                    <tr>
+                                    <tr>
+                                        <th>Item Name</th>
+                                        <th>HSN Code</th>
+                                        <th>Unit</th>
+                                        <th>Action</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <!-- Rows will be added dynamically -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                </fieldset>
+
+            </div>
+
+            <div class="tab-pane fade" id="tab2">
+                <fieldset>
+                    <legend class="legend-field-sub">Total</legend>
+
+                    <!-- Row 1 -->
+                    <div class="row">
+                        <div class="col-md-3">
+                            <div class="form-group">
+                                <label for="NumReceivedQty" class="form-label">Received Qty</label>
+                                <input type="number" class="form-control" id="NumReceivedQty">
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <div class="form-group">
+                                <label for="NumBillQty" class="form-label">Bill Qty</label>
+                                <input type="number" class="form-control" id="NumBillQty">
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <div class="form-group">
+                                <label for="NumAmount" class="form-label">Amount</label>
+                                <input type="number" class="form-control" id="NumAmount">
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <div class="form-group">
+                                <label for="NumPacking" class="form-label">Packing</label>
+                                <input type="number" class="form-control" id="NumPacking">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Row 2 -->
+                    <div class="row">
+                        <div class="col-md-3">
+                            <div class="form-group">
+                                <label for="NumCGST" class="form-label">CGST</label>
+                                <input type="number" class="form-control" id="NumCGST">
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <div class="form-group">
+                                <label for="NumSGST" class="form-label">SGST</label>
+                                <input type="number" class="form-control" id="NumSGST">
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <div class="form-group">
+                                <label for="NumIGST" class="form-label">IGST</label>
+                                <input type="number" class="form-control" id="NumIGST">
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <div class="form-group">
+                                <label for="NumCESS" class="form-label">CESS</label>
+                                <input type="number" class="form-control" id="NumCESS">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Row 3 -->
+                    <div class="row">
+                        <div class="col-md-3">
+                            <div class="form-group">
+                                <label for="NumVAT" class="form-label">VAT</label>
+                                <input type="number" class="form-control" id="NumVAT">
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <div class="form-group">
+                                <label for="NumOtherAmt" class="form-label">Other Amt</label>
+                                <input type="number" class="form-control" id="NumOtherAmt">
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <div class="form-group">
+                                <label for="NumDiscount" class="form-label">Discount</label>
+                                <input type="number" class="form-control" id="NumDiscount">
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <div class="form-group">
+                                <label for="NumTCS" class="form-label">TCS %</label>
+                                <div class="input-flex">
+                                    <input type="number" class="form-control" id="NumTCS">
+                                    <input type="number" class="form-control" id="NumTCS3">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+
+                    <!-- Row 4 -->
+                    <div class="row">
+                        <div class="col-md-3">
+                            <div class="form-group">
+                                <label for="NumSubTotal" class="form-label">Sub Total</label>
+                                <input type="number" class="form-control" id="NumSubTotal">
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <div class="form-group">
+                                <label for="NumRoundOff" class="form-label">Round Off</label>
+                                <input type="number" class="form-control" id="NumRoundOff">
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <div class="form-group">
+                                <label for="NumNetAmount" class="form-label">Net Amount</label>
+                                <input type="number" class="form-control" id="NumNetAmount">
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <div class="form-group">
+                                <label for="TxtTDSAccount" class="form-label">TDS A/c</label>
+                                <input type="text" class="form-control" id="TxtTDSAccount">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Row 5 -->
+                    <div class="row">
+                        <div class="col-md-3">
+                            <div class="form-group">
+                                <label for="NumTDS" class="form-label">TDS</label>
+                                <input type="number" class="form-control" id="NumTDS">
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <div class="form-group">
+                                <label for="NumTDS194Q" class="form-label">TDS 194Q</label>
+                                <input type="number" class="form-control" id="NumTDS194Q">
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <div class="form-group">
+                                <label for="NumUSDValue" class="form-label">Party Bill Amt in USD</label>
+                                <input type="number" class="form-control" id="NumUSDValue">
+                            </div>
+                        </div>
+                    </div>
+
+                </fieldset>
+            </div>
+
+            <div class="tab-pane fade" id="tab3">
+                <fieldset class="fieldset-sub">
+                    <legend class="legend-field-sub">Logistic Details</legend>
+
+                    <div class="row">
+                        <!-- Transport Name -->
+                        <div class="col-md-3">
+                            <div class="form-group">
+                                <label for="ddlTransportName" class="form-label">Transport Name</label>
+                                <select class="form-control" id="ddlTransportName">
+                                    <option value="">--Select Transport Name--</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <!-- Vehicle No -->
+                        <div class="col-md-3">
+                            <div class="form-group">
+                                <label for="TxtVehicleNo" class="form-label">Vehicle No</label>
+                                <input type="text" class="form-control" id="TxtVehicleNo">
+                            </div>
+                        </div>
+
+                        <!-- Container No -->
+                        <div class="col-md-3">
+                            <div class="form-group">
+                                <label for="TxtContainerNo" class="form-label">Container No</label>
+                                <input type="text" class="form-control" id="TxtContainerNo">
+                            </div>
+                        </div>
+
+                        <!-- GR No -->
+                        <div class="col-md-3">
+                            <div class="form-group">
+                                <label for="TxtGRNo" class="form-label">GR No</label>
+                                <input type="text" class="form-control" id="TxtGRNo">
+                            </div>
+                        </div>
+                    </div>
+                    <!-- GR Date -->
+                    <div class="row">
+                        <div class="col-md-3">
+                            <div class="form-group">
+                                <label for="TxtGRDate" class="form-label">GR Date</label>
+                                <input type="date" class="form-control" id="TxtGRDate">
+                            </div>
+                        </div>
+
+                        <!-- Sealed Vehicle -->
+                        <div class="col-md-3 d-flex align-items-center mt-4">
+                            <div class="form-check">
+                                <div class="form-group">
+                                    <input class="form-check-input" type="checkbox" id="ChkSealedVehicle">
+                                    <label class="form-check-label" for="ChkSealedVehicle">Sealed Vehicle</label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <hr>
+                    <div class="row">
+                        <!-- Freight Debit A/c -->
+                        <div class="col-md-3">
+                            <div class="form-group">
+                                <label for="ddlFrtDebitAc" class="form-label">Freight Debit A/c</label>
+                                <select class="form-control" id="ddlFrtDebitAc">
+                                    <option value="">--Select Freight Debit A/c--</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <!-- Freight Credit A/c -->
+                        <div class="col-md-3">
+                            <div class="form-group">
+                                <label for="ddlFrtCreditAc" class="form-label">Freight Credit A/c</label>
+                                <select class="form-control" id="ddlFrtCreditAc">
+                                    <option value="">--Select Freight Credit A/c--</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <!-- Freight Pay -->
+                        <div class="col-md-3">
+                            <div class="form-group">
+                                <label for="NumFreightPay" class="form-label">Freight Pay</label>
+                                <input type="number" class="form-control" id="NumFreightPay" value="0">
+                            </div>
+                        </div>
+
+                        <!-- Frt Tax % -->
+                        <div class="col-md-3">
+                            <div class="form-group">
+                                <label for="NumFrtTax" class="form-label">Frt Tax %</label>
+                                <div class="input-flex">
+                                    <input type="number" class="form-control" id="NumFrtTax1" value="0">
+                                    <input type="number" class="form-control" id="NumFrtTax2" value="0">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Frt Pay Narration -->
+                    <div class="row">
+                        <div class="col-md-3">
+                            <div class="form-group">
+                                <label for="TxtFrtPayNarration" class="form-label">Frt Pay Narration</label>
+                                <input type="text" class="form-control" id="TxtFrtPayNarration">
+                            </div>
+                        </div>
+
+                        <!-- TDS on Frt % -->
+                        <div class="col-md-3">
+                            <div class="form-group">
+                                <label for="NumTDSOnFrt" class="form-label">TDS on Frt %</label>
+                                <div class="input-flex">
+                                    <input type="number" class="form-control" id="NumTDSOnFrt" value="0">
+                                    <input type="number" class="form-control" id="NumTDSOnFrt" value="0">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </fieldset>
+            </div>
+
+            <div class="tab-pane fade" id="tab4">
+                <fieldset class="fieldset-sub">
+                    <legend class="legend-field-sub">Cr/Dr Note</legend>
+                    <div class="row">
+                        <!-- Debit from Transporter Checkbox -->
+                        <div class="col-md-12">
+                            <div class="form-check">
+                                <div class="form-group">
+                                <input class="form-check-input" type="checkbox" id="ChkDebitFromTransporter">
+                                <label class="form-check-label" for="ChkDebitFromTransporter">Debit from Transporter</label>
+                            </div>
+                            </div>
+                        </div>
+
+                        <!-- Repeat Row Structure -->
+                        <div class="col-md-12">
+                            <!-- Row Start -->
+                            <div class="row mb-2">
+                                <div class="col-md-2">
+                                    <div class="form-group">
+                                        <label for="NumQualityDiffDebit1">Quality Diff Debit</label>
+                                    </div>
+                                </div>
+                                <div class="col-md-2">
+                                    <div class="form-group">
+                                        <input type="number" class="form-control" id="NumQualityDiffDebit1" value="0.00">
+                                    </div>
+                                </div>
+                                <div class="col-md-2">
+                                    <div class="form-group">
+                                        <input type="number" class="form-control" id="NumQualityDiffDebit2" value="0.00">
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="form-group">
+                                        <input type="text" class="form-control" id="TxtNarration1" placeholder="Narration">
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Clone this block for each Debit/Credit Note row -->
+                            <div class="row mb-2">
+                                <div class="col-md-2"><div class="form-group"><label for="NumRateDiffDebit1">Rate Diff Debit</label></div></div>
+                                <div class="col-md-2"><div class="form-group"><input type="number" class="form-control" id="NumRateDiffDebit1" value="0.00"></div></div>
+                                <div class="col-md-2"><div class="form-group"><input type="number" class="form-control" id="NumRateDiffDebit2" value="0.00"></div></div>
+                                <div class="col-md-6"><div class="form-group"><input type="text" class="form-control" id="TxtNarration2" placeholder="Narration"></div></div>
+                            </div>
+
+                            <div class="row mb-2">
+                                <div class="col-md-2"><div class="form-group"><label for="NumQCDebitNote1">QC Debit Note</label></div></div>
+                                <div class="col-md-2"><div class="form-group"><input type="number" class="form-control" id="NumQCDebitNote1" value="0.00"></div></div>
+                                <div class="col-md-2"><div class="form-group"><input type="number" class="form-control" id="NumQCDebitNote2" value="0.00"></div></div>
+                                <div class="col-md-6"><div class="form-group"><input type="text" class="form-control" id="TxtNarration3" placeholder="Narration"></div></div>
+                            </div>
+
+                            <!-- Continue the same for all other fields -->
+                            <div class="row mb-2">
+                                <div class="col-md-2"><div class="form-group"><label for="NumWeightDebitNote1">Weight Debit Note</label></div></div>
+                                <div class="col-md-2"><div class="form-group"><input type="number" class="form-control" id="NumWeightDebitNote1" value="0.00"></div></div>
+                                <div class="col-md-2"><div class="form-group"><input type="number" class="form-control" id="NumWeightDebitNote2" value="0.00"></div></div>
+                                <div class="col-md-6"><div class="form-group"><input type="text" class="form-control" id="TxtNarration4" placeholder="Narration"></div></div>
+                            </div>
+
+                            <div class="row mb-2">
+                                <div class="col-md-2"><div class="form-group"><label for="NumOthersDebitNote1">Others Debit Note</label></div></div>
+                                <div class="col-md-2"><div class="form-group"><input type="number" class="form-control" id="NumOthersDebitNote1" value="0.00"></div></div>
+                                <div class="col-md-2"><div class="form-group"><input type="number" class="form-control" id="NumOthersDebitNote2" value="0.00"></div></div>
+                                <div class="col-md-6"><div class="form-group"><input type="text" class="form-control" id="TxtNarration5" placeholder="Narration"></div></div>
+                            </div>
+
+                            <div class="row mb-2">
+                                <div class="col-md-2"><div class="form-group"><label for="NumQualityCreditNote1">Quality Credit Note</label></div></div>
+                                <div class="col-md-2"><div class="form-group"><input type="number" class="form-control" id="NumQualityCreditNote1" value="0.00"></div></div>
+                                <div class="col-md-2"><div class="form-group"><input type="number" class="form-control" id="NumQualityCreditNote2" value="0.00"></div></div>
+                                <div class="col-md-6"><div class="form-group"><input type="text" class="form-control" id="TxtNarration6" placeholder="Narration"></div></div>
+                            </div>
+
+                            <div class="row mb-2">
+                                <div class="col-md-2"><div class="form-group"><label for="NumQCCreditNote1">QC Credit Note</label></div></div>
+                                <div class="col-md-2"><div class="form-group"><input type="number" class="form-control" id="NumQCCreditNote1" value="0.00"></div></div>
+                                <div class="col-md-2"><div class="form-group"><input type="number" class="form-control" id="NumQCCreditNote2" value="0.00"></div></div>
+                                <div class="col-md-6"><div class="form-group"><input type="text" class="form-control" id="TxtNarration7" placeholder="Narration"></div></div>
+                            </div>
+
+                            <div class="row mb-2">
+                                <div class="col-md-2"><div class="form-group"><label for="NumWeightCreditNote1">Weight Credit Note</label></div></div>
+                                <div class="col-md-2"><div class="form-group"><input type="number" class="form-control" id="NumWeightCreditNote1" value="0.00"></div></div>
+                                <div class="col-md-2"><div class="form-group"><input type="number" class="form-control" id="NumWeightCreditNote2" value="0.00"></div></div>
+                                <div class="col-md-6"><div class="form-group"><input type="text" class="form-control" id="TxtNarration8" placeholder="Narration"></div></div>
+                            </div>
+
+                            <div class="row mb-2">
+                                <div class="col-md-2"><div class="form-group"><label for="NumRateDiffCreditNote1">Rate Diff Credit Note</label></div></div>
+                                <div class="col-md-2"><div class="form-group"><input type="number" class="form-control" id="NumRateDiffCreditNote1" value="0.00"></div></div>
+                                <div class="col-md-2"><div class="form-group"><input type="number" class="form-control" id="NumRateDiffCreditNote2" value="0.00"></div></div>
+                                <div class="col-md-6"><div class="form-group"><input type="text" class="form-control" id="TxtNarration9" placeholder="Narration"></div></div>
+                            </div>
+
+                            <!-- Payment Row -->
+                            <div class="row mb-2">
+                                <div class="col-md-2">
+                                    <div class="form-group">
+                                        <label for="ddlPayment">Payment</label>
+                                        </div>
+                                </div>
+                                <div class="col-md-4">
+                                    <div class="form-group">
+                                        <select class="form-control" id="ddlPayment">
+                                            <option value=""></option>
+                                    </select>
+                                    </div>
+                                </div>
+                                <div class="col-md-3">
+                                    <div class="form-group">
+                                        <label for="TxtReason">Reason</label>
+                                        <input type="text" class="form-control" id="TxtReason">
+                                    </div>
+                                </div>
+                                <div class="col-md-3">
+                                    <div class="form-group">
+                                        <label for="TxtHoldDate">Hold Date</label>
+                                        <input type="date" class="form-control" id="TxtHoldDate" value="2025-06-02">
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </fieldset>
+            </div>
+
+            <div class="tab-pane fade" id="tab5">
+               <fieldset class="fieldset-sub">
+                   <legend class="legend-field-sub">Attachments</legend>
+                    
+                        <div class="row">
+                            <!-- File Input -->
+                            <div class="col-md-8">
+                                <div class="form-group">
+                                    <label for="fileUpload">Upload Document</label>
+                                    <input type="file" class="form-control" id="fileUpload">
+                                </div>
+                            </div>
+
+                            <!-- Add Button -->
+                            <div class="col-md-4 btn-align-mt">
+                                <button type="button" class="btn btn-success" id="btnAddDocument">
+                                    <span class="fa fa-plus"></span>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Uploaded Documents Table -->
+                    <div class="card shadow-sm border-0 mt-1">
+                        <div class="table-responsive">
+                            <table id="tblfileupload" class="table-width">
+                                <thead class="table-head">
+                                    <tr>
+                                        <tr>
+                                            <th>Document Name</th>
+                                            <th>Uploaded On</th>
+                                            <th>Action</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <!-- Rows will be added dynamically -->
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    
+
+               </fieldset>
+
+            </div>
+
+        </div>
+    </div>
+
+
+    <!-- Action Buttons -->
+    <div class="row mt-2">
+        <div class="offset-md-8 col-md-4 btn-align">
+            <button id="btnSave" type="submit" class="btn btn-primary"><i class="fa fa-save"></i> Save</button>
+            <button type="button" id="cancelBtn" class="btn btn-danger"><i class="fa fa-close"></i> Cancel</button>
+        </div>
+    </div>
+</fieldset>
+
+<!-- SweetAlert Cancel Confirmation -->
+<script>
+    document.getElementById("cancelBtn").addEventListener("click", function () {
+        Swal.fire({
+            title: 'Are you sure?',
+            text: "Do you want to cancel all the changes?",
+            icon: 'warning',
+            showCancelButton: true,
+            confirmButtonText: 'Yes, cancel it!',
+            cancelButtonText: 'No, keep it',
+            reverseButtons: true
+        }).then((result) => {
+            if (result.isConfirmed) {
+                Swal.fire(
+                    'Cancelled!',
+                    'Your action has been cancelled.',
+                    'success'
+                ).then(() => {
+                    window.location.href = '@Url.Action("Index", "DirectExpensesList")';
+                });
+            } else if (result.dismiss === Swal.DismissReason.cancel) {
+                Swal.fire('Resumed', 'Your action is still in progress.', 'info');
+            }
+        });
+    });
+</script>
+
+@* Dynamic Upload Document Data show in table *@
+
+<script>
+    document.getElementById("btnAddDocument").onclick = () => {
+        const file = fileUpload.files[0];
+        if (!file) return alert("Please select a file.");
+
+        const row = document.createElement("tr");
+        row.innerHTML = `
+            <td>${file.name}</td>
+            <td>${new Date().toLocaleString()}</td>
+            <td><button class="btn btn-danger btn-sm"><i class="fa fa-trash"></i></button></td>
+        `;
+
+        row.querySelector("button").onclick = () => row.remove();
+        document.querySelector("#tblfileupload tbody").appendChild(row);
+
+        fileUpload.value = "";
+    };
+</script>
+@* Dynamic Upload Document Data show in table *@
+<script>
+    document.getElementById("btnItemRecord").onclick = () => {
+        const itemName = ddlItemName.options[ddlItemName.selectedIndex].text;
+        const hsnCode = NumHSNCode.value;
+        const unit = TxtUnit.value;
+
+        if (!itemName || !hsnCode || !unit || ddlItemName.value === "") {
+            return alert("Please fill Item Name, HSN Code and Unit.");
+        }
+
+        const row = document.createElement("tr");
+        row.innerHTML = `
+            <td>${itemName}</td>
+            <td>${hsnCode}</td>
+            <td>${unit}</td>
+            <td><button class="btn btn-danger"><i class="fa fa-trash"></i></button></td>
+        `;
+
+        row.querySelector("button").onclick = () => row.remove();
+        document.querySelector("#tblItemRecord tbody").appendChild(row);
+
+        // Optionally clear fields after adding
+        ddlItemName.selectedIndex = 0;
+        NumHSNCode.value = "";
+        TxtUnit.value = "";
+    };
+</script>

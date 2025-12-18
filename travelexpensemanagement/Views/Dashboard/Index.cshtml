@@ -1,0 +1,488 @@
+﻿@{
+    ViewBag.Title = "Master Insert";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+  
+}
+    <div class="dashboard-header">
+        <h4>Dashboard</h4>
+        <p>Welcome back ! <span>kks</span></p>
+        <div class="breadcrumb-area d-flex align-items-center gap-1">
+            <i class="fa fa-house"></i>
+            <span>/</span>
+            <a href="#">Dashboard</a>
+        </div>
+    </div>
+
+<div class="container-dashboard">
+        <div class="row">
+
+            <!-- Total Sales -->
+            <div class="col-md-3">
+                <div class="card-metric">
+                    <div class="d-flex justify-content-between align-items-center mb-2">
+                        <span>Total Sales</span>
+                        <div class="icon-circle" style="background-color: #8b5cf6;">
+                            <i class="fa fa-envelope"></i>
+                        </div>
+                    </div>
+                    <div class="value">32,981</div>
+                    <div class="d-flex justify-content-between align-items-center mt-2">
+                        <a href="#" class="footer-link">View all sales</a>
+                        <span class="change-up"><i class="fa fa-arrow-up"></i> 0.29%</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Total Revenue -->
+            <div class="col-md-3">
+                <div class="card-metric">
+                    <div class="d-flex justify-content-between align-items-center mb-2">
+                        <span>Total Revenue</span>
+                        <div class="icon-circle" style="background-color: #f97316;">
+                            <i class="fa fa-dollar-sign"></i>
+                        </div>
+                    </div>
+                    <div class="value">$14,32,145</div>
+                    <div class="d-flex justify-content-between align-items-center mt-2">
+                        <a href="#" class="footer-link">complete revenue</a>
+                        <span class="change-down"><i class="fa fa-arrow-down"></i> 3.45%</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Page Views -->
+            <div class="col-md-3">
+                <div class="card-metric">
+                    <div class="d-flex justify-content-between align-items-center mb-2">
+                        <span>Page Views</span>
+                        <div class="icon-circle" style="background-color: #10b981;">
+                            <i class="fa fa-user-group"></i>
+                        </div>
+                    </div>
+                    <div class="value">4,678</div>
+                    <div class="d-flex justify-content-between align-items-center mt-2">
+                        <a href="#" class="footer-link">Total page views</a>
+                        <span class="change-up"><i class="fa fa-arrow-up"></i> 11.54%</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Profit By Sale -->
+            <div class="col-md-3">
+                <div class="card-metric">
+                    <div class="d-flex justify-content-between align-items-center mb-2">
+                        <span>Profit By Sale</span>
+                        <div class="icon-circle" style="background-color: #3b82f6;">
+                            <i class="fa fa-briefcase"></i>
+                        </div>
+                    </div>
+                    <div class="value">$645</div>
+                    <div class="d-flex justify-content-between align-items-center mt-2">
+                        <a href="#" class="footer-link">Total profit earned</a>
+                        <span class="change-up"><i class="fa fa-arrow-up"></i> 0.18%</span>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+    <div class="container py-4">
+        <div class="row">
+
+            <!-- Donut Chart -->
+            <div class="col-md-6">
+                <div class="chart-card">
+                    <div class="chart-title">Sales Distribution</div>
+                    <canvas id="donutChart" height="220"></canvas>
+                </div>
+            </div>
+
+            <!-- Line Chart -->
+            <div class="col-md-6">
+                <div class="chart-card">
+                    <div class="chart-title">Monthly Revenue</div>
+                    <canvas id="lineChart" height="220"></canvas>
+                </div>
+            </div>
+
+        </div>
+    </div>
+<div class="card">
+    <h5>Table Name</h5>
+    <div class="search-bar">
+        <div class="input-group">
+            <input type="text" id="searchBox" class="form-control" placeholder="Search Module..." aria-label="Search term">
+        </div>
+    </div>
+    <div class="table-responsive">
+        <table id="tbldashboardtable" class="table-width">
+            <thead class="table-head">
+                <tr>
+                    <th style="display:none;">Code</th>
+                    <th>Name</th>
+                    <th>Short Name</th>
+                    <th>Active</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td style="display:none;">001</td>
+                    <td>Item A</td>
+                    <td>IA</td>
+                    <td>Yes</td>
+                    <td><button class="btn btn-sm btn-primary">Edit</button></td>
+                </tr>
+                <tr>
+                    <td style="display:none;">002</td>
+                    <td>Item B</td>
+                    <td>IB</td>
+                    <td>No</td>
+                    <td><button class="btn btn-sm btn-primary">Edit</button></td>
+                </tr>
+                <tr>
+                    <td style="display:none;">003</td>
+                    <td>Item C</td>
+                    <td>IC</td>
+                    <td>Yes</td>
+                    <td><button class="btn btn-sm btn-primary">Edit</button></td>
+                </tr>
+                <tr>
+                    <td style="display:none;">004</td>
+                    <td>Item D</td>
+                    <td>ID</td>
+                    <td>Yes</td>
+                    <td><button class="btn btn-sm btn-primary">Edit</button></td>
+                </tr>
+                <tr>
+                    <td style="display:none;">005</td>
+                    <td>Item E</td>
+                    <td>IE</td>
+                    <td>No</td>
+                    <td><button class="btn btn-sm btn-primary">Edit</button></td>
+                </tr>
+                <tr>
+                    <td style="display:none;">006</td>
+                    <td>Item F</td>
+                    <td>IF</td>
+                    <td>Yes</td>
+                    <td><button class="btn btn-sm btn-primary">Edit</button></td>
+                </tr>
+                <tr>
+                    <td style="display:none;">007</td>
+                    <td>Item G</td>
+                    <td>IG</td>
+                    <td>No</td>
+                    <td><button class="btn btn-sm btn-primary">Edit</button></td>
+                </tr>
+                <tr>
+                    <td style="display:none;">008</td>
+                    <td>Item H</td>
+                    <td>IH</td>
+                    <td>Yes</td>
+                    <td><button class="btn btn-sm btn-primary">Edit</button></td>
+                </tr>
+                <tr>
+                    <td style="display:none;">009</td>
+                    <td>Item I</td>
+                    <td>II</td>
+                    <td>No</td>
+                    <td><button class="btn btn-sm btn-primary">Edit</button></td>
+                </tr>
+                <tr>
+                    <td style="display:none;">010</td>
+                    <td>Item J</td>
+                    <td>IJ</td>
+                    <td>Yes</td>
+                    <td><button class="btn btn-sm btn-primary">Edit</button></td>
+                </tr>
+            </tbody>
+
+        </table>
+    </div>
+</div>
+<div class="pagination-wrapper">
+    <ul class="pagination" id="tablePagination"></ul>
+</div>
+<script>
+    let currentPage = 1;
+    let pageSize = 10;
+
+    $(document).ready(function () {
+        GetMasterDataList();
+
+        // Search trigger
+        $('#searchBox').on('keyup', function () {
+            currentPage = 1;
+            GetMasterDataList();
+        });
+    });
+
+    function GetMasterDataList() {
+        const searchTerm = $('#searchBox').val().trim();
+        $.ajax({
+            url: '@Url.Action("GetDesignationData", "DesignationMasterList")',
+            type: 'GET',
+            dataType: 'json',
+            data: {
+                searchTerm: searchTerm,
+                pageNumber: currentPage,
+                pageSize: pageSize
+            },
+            success: function (res) {
+                const POList = res.data || [];
+                const totalCount = res.totalCount || 0;
+
+                let tbody = $('#tblDesignationMaster tbody');
+                tbody.empty();
+
+                if (POList.length === 0) {
+                    tbody.append('<tr><td colspan="10" class="text-center text-muted">No PO found.</td></tr>');
+                    $('#tablePagination').empty();
+                    return;
+                }
+
+                $.each(POList, function (index, item) {
+                    tbody.append(`
+                        <tr>
+                            <td class="code d-none">${item.CODE}</td>
+                            <td>${item.NAME}</td>
+                            <td>${item.SHORTNAME}</td>
+                            <td>${item.ACTIVE === 1 ? 'Yes' : 'No'}</td>
+                            <td>
+                                <button class="btn btn-sm btn-light" onclick="AddOrEditFunction('${item.CODE}')" title="Edit">
+                                    <i class="fas fa-edit"></i>
+                                </button>
+                                <button class="btn btn-sm btn-light" onclick="viewMenuDetails('${item.CODE}')" title="View Detail">
+                                    <i class="fas fa-eye"></i>
+                                </button>
+                                <button class="btn btn-sm btn-light btn-delete" title="Delete">
+                                    <i class="fas fa-trash text-danger"></i>
+                                </button>
+                            </td>
+                        </tr>
+                    `);
+                });
+
+                renderPagination(totalCount, pageSize, currentPage);
+            },
+            error: function (xhr) {
+                toastr.error('Error loading PO list: ' + xhr.responseText);
+            }
+        });
+    }
+
+    function renderPagination(total, pageSize, currentPage) {
+        const totalPages = Math.ceil(total / pageSize);
+        const paginationContainer = $('#tablePagination');
+        paginationContainer.empty();
+
+        if (total <= 0 || totalPages <= 1) return;
+
+        let paginationHtml = '';
+
+        if (currentPage > 1) {
+            paginationHtml += `<button class="btn btn-sm btn-light mx-1" onclick="goToPage(1)">First</button>`;
+            paginationHtml += `<button class="btn btn-sm btn-light mx-1" onclick="goToPage(${currentPage - 1})">Prev</button>`;
+        }
+
+        let startPage = Math.max(1, currentPage - 2);
+        let endPage = Math.min(totalPages, currentPage + 2);
+
+        if (currentPage <= 3) endPage = Math.min(5, totalPages);
+        if (currentPage >= totalPages - 2) startPage = Math.max(totalPages - 4, 1);
+
+        for (let i = startPage; i <= endPage; i++) {
+            paginationHtml += `
+                <button class="btn btn-sm ${i === currentPage ? 'btn-primary' : 'btn-light'} mx-1"
+                        onclick="goToPage(${i})">${i}</button>`;
+        }
+
+        if (currentPage < totalPages) {
+            paginationHtml += `<button class="btn btn-sm btn-light mx-1" onclick="goToPage(${currentPage + 1})">Next</button>`;
+            paginationHtml += `<button class="btn btn-sm btn-light mx-1" onclick="goToPage(${totalPages})">Last</button>`;
+        }
+
+        paginationContainer.html(paginationHtml);
+    }
+
+    function goToPage(page) {
+        currentPage = page;
+        GetMasterDataList();
+    }
+
+    function AddOrEditFunction(rowId) {
+        window.location.href = '/DesignationMaster/Index?id=' + encodeURIComponent(rowId);
+    }
+
+    function viewMenuDetails(rowId) {
+        window.location.href = '/DesignationMaster/Index?id=' + encodeURIComponent(rowId) + '&readOnly=true';
+    }
+
+    $(document).on('click', '.btn-delete', function() {
+                const $row = $(this).closest('tr');
+                const CodeforDel = $row.find('.code').text().trim();
+                Swal.fire({
+                    title: 'Are you sure you want to delete?',
+                    text: "This action cannot be undone.",
+                    icon: 'warning',
+                    showCancelButton: true,
+                    confirmButtonText: 'Yes, delete it!',
+                    cancelButtonText: 'No, cancel!',
+                    reverseButtons: true
+                }).then((result) => {
+                    if (result.isConfirmed) {
+                        $.ajax({
+                            url: '/DesignationMasterList/DelDesignationMastDt',
+                            type: 'DELETE',
+                            data: { Code: CodeforDel },
+                            success: function(data) {
+                                if (data.status === true) {
+                                    Swal.fire(
+                                        'Deleted!',
+                                        'Your data has been deleted.',
+                                        'success'
+                                    );
+                                    $row.remove();
+                                    GetMasterDataList();
+                                } else {
+                                    Swal.fire(
+                                        'Error!',
+                                        'There was an issue deleting the data.',
+                                        'error'
+                                    );
+                                }
+                            },
+                            error: function(xhr, status, error) {
+                                Swal.fire(
+                                    'Error!',
+                                    'Data could not be deleted: ' + error,
+                                    'error'
+                                );
+                            }
+                        });
+                    }
+                });
+    });
+
+
+
+</script>
+<script>
+    // Donut Chart
+    const donutCtx = document.getElementById('donutChart').getContext('2d');
+    const donutChart = new Chart(donutCtx, {
+        type: 'doughnut',
+        data: {
+            labels: ['Online', 'In-Store', 'Wholesale'],
+            datasets: [{
+                label: 'Sales',
+                data: [55, 30, 15],
+                backgroundColor: ['#3b82f6', '#10b981', '#f97316'],
+                borderColor: '#fff',
+                borderWidth: 2,
+                hoverOffset: 8
+            }]
+        },
+        options: {
+            responsive: true,
+            cutout: '70%',
+            plugins: {
+                legend: {
+                    display: true,
+                    position: 'bottom',
+                    labels: {
+                        color: '#475569',
+                        font: {
+                            size: 14
+                        }
+                    }
+                }
+            }
+        }
+    });
+
+    // Line Chart
+    const lineCtx = document.getElementById('lineChart').getContext('2d');
+    const lineChart = new Chart(lineCtx, {
+        type: 'line',
+        data: {
+            labels: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun'],
+            datasets: [{
+                label: 'Revenue',
+                data: [3000, 4500, 3800, 5000, 6000, 7200],
+                borderColor: '#6366f1',
+                backgroundColor: 'rgba(99, 102, 241, 0.1)',
+                fill: true,
+                tension: 0.4,
+                pointBackgroundColor: '#6366f1',
+                pointRadius: 5
+            }]
+        },
+        options: {
+            responsive: true,
+            plugins: {
+                legend: {
+                    display: false
+                }
+            },
+            scales: {
+                x: {
+                    ticks: {
+                        color: '#64748b',
+                        font: { size: 13 }
+                    }
+                },
+                y: {
+                    ticks: {
+                        color: '#64748b',
+                        font: { size: 13 }
+                    },
+                    beginAtZero: true
+                }
+            }
+        }
+    });
+</script>
+
+
+<script>
+    $(document).ready(function () {
+
+        $('#requestCount').css('cursor', 'pointer');
+        $('#PendingforApproval').css('cursor', 'pointer');
+        $('#SendRequestCount').css('cursor', 'pointer');
+
+        $('#requestCount').click(function () {
+            window.location.href = '/RequestforTravelDetailsList/Index';
+        });
+         $('#PendingforApproval').click(function () {
+             window.location.href = '/PendingforApprovalList/Index?type=1';
+         });
+
+        $('#SendRequestCount').click(function () {
+            window.location.href = '/PendingforApprovalList/Index?type=2';
+        });
+        // $.ajax({
+        //     url: '/Dashboard/GetAllDashboardCount',
+        //     type: 'GET',
+        //     success: function (response) {
+        //         console.log(response)
+        //         if (response.success) {
+        //             $('#requestCount').text(response.requestCount); // travelFrom count
+        //             $('#PendingforApproval').text(response.pendingCount); // status count
+        //             $('#SendRequestCount').text(response.sendRequestStatus); // status count
+        //         } else {
+        //             alert("Failed to load dashboard count.");
+        //         }
+        //     },
+        //     error: function () {
+        //         alert("An error occurred while fetching dashboard count.");
+        //     }
+        // });
+
+    });
+
+</script>
+
+

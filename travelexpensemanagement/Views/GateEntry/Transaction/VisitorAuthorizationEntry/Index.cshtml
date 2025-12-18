@@ -1,0 +1,641 @@
+﻿@{
+    ViewBag.Title = "Visitor Authorization Entry";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+<fieldset>
+    <legend class="legend-field">Visitor Authorization Entry</legend>
+    <div class="row">
+        <div class="offset-md-10 col-md-2">
+            <div class="btn-right">
+                <button id="btnbacklist"
+                        onclick="window.location.href='@Url.Action("Index", "VisitorAuthorizationEntryList")'" type="button" class="btn btn-primary">
+                    <i class="fa fa-list"></i>Back to list
+                </button>
+            </div>
+        </div>
+    </div>
+    <form id="VisitorAuthorizationEntryForm">
+        @* <input type="hidden" class="form-control" id="TxtCode" name="CODE"> *@
+        <div style="display:none;">
+            <select class="form-control" id="ddlDocType">
+                @* <option value="">--Select DOC Type--</option> *@
+            </select>
+        </div>
+        <div class="row">
+            <div class="col-md-3">
+                <div class="form-group">
+                    <label for="NumDocNo">Doc No</label>
+                    <input type="text" class="form-control" id="NumDocNo" readonly />
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="form-group">
+                    <label for="DtDocDate">Doc Date</label>
+                    <input type="date" class="form-control" id="DtDocDate">
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="form-group">
+                    <label for="TxtVisitorName">Visitor Name</label>
+                    <input type="text" class="form-control" id="TxtVisitorName" placeholder="Enter Visitor Name">
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="form-group">
+                    <label for="ddlPurpose">Purpose</label>
+                    <select class="form-control" id="ddlPurpose">
+                        <option value="">Select Purpose</option>
+                        <option>Interview</option>
+                        <option>Meeting</option>
+                        <option>Vendor</option>
+                        <option>Delivery</option>
+                        <option>Training</option>
+                        <option>Student</option>
+                        <option>Investors</option>
+                        <option>Customer</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-md-3">
+                <div class="form-group">
+                    <label for="ddlEmployeeName">Employee Name</label>
+                    <select class="form-control" id="ddlEmployeeName">
+                        <option value="">Select Employee Name</option>
+                    </select>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="form-group">
+                    <label for="TxtContactNo">Contact Number</label>
+                    <input type="text" class="form-control" id="TxtContactNo" placeholder="Enter Contact No.">
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="form-group">
+                    <label for="TxtEmail">Email</label>
+                    <input type="email" class="form-control" id="TxtEmail" placeholder="Enter Email">
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="form-group">
+                    <label for="TxtOrganization">Organization</label>
+                    <input type="text" class="form-control" id="TxtOrganization" placeholder="Enter Organization">
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-md-3">
+                <div class="form-group">
+                    <label for="TxtMaterialName">Material Name</label>
+                    <input type="text" class="form-control" id="TxtMaterialName" placeholder="Enter Material Name">
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="form-group">
+                    <label for="TxtAreaVisit">Area of Visit</label>
+                    <input type="text" class="form-control" id="TxtAreaVisit" placeholder="Enter Area of Visit">
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="form-group">
+                    <label for="ddlIDProofType">ID Proof Type</label>
+                    <select class="form-control" id="ddlIDProofType">
+                        <option value="">Select ID Proof Type</option>
+                        <option>Driving License</option>
+                        <option>Aadhaar Card</option>
+                        <option>Voter Id</option>
+                    </select>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="form-group">
+                    <label for="NumIDProofNo">ID Proof No.</label>
+                    <input type="number" class="form-control" id="NumIDProofNo" placeholder="Enter ID Proof No.">
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-md-3">
+                <div class="form-group">
+                    <label for="DtExpectedDateVisit">Expected Date of Visit</label>
+                    <input type="date" class="form-control" id="DtExpectedDateVisit">
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="form-group">
+                    <label for="DtExpectedExitDate">ExpectedExitDate</label>
+                    <input type="date" class="form-control" id="DtExpectedExitDate">
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="form-group">
+                    <label for="TxtRemarks">Remarks</label>
+                    <textarea type="text" class="form-control" id="TxtRemarks" placeholder="Enter Remarks"></textarea>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="form-group">
+                    <label for="txtAuthorizationStatus">Authorization Status</label>
+                    <select class="form-control" id="txtAuthorizationStatus">
+                        <option value="">Select Status</option>
+                        <option>Pending</option>
+                        <option>Rejected</option>
+                        <option>Approved</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+        @*         <div class="card">
+            <div class="table-responsive">
+                <table id="tblVisitorAuthorizationEntry" class="table-width">
+                    <thead class="table-head">
+                        <tr>
+                            <th style="display:none;">Code</th>
+                            <th>Search Code</th>
+                            <th>V_TYPE</th>
+                            <th>V_NO</th>
+                            <th>V_DATE</th>
+                            <th>Visitor Name</th>
+                            <th>Purpose</th>
+                            <th>Employee ID</th>
+                            <th>Employee Name</th>
+                            <th>Contact Number</th>
+                            <th>Email</th>
+                            <th>Organization</th>
+                            <th>Material Name</th>
+                            <th>Area Of Visit</th>
+                            <th>ID Proof Type</th>
+                            <th>ID Proof Number</th>
+                            <th>Expected Visit Date</th>
+                            <th>Expected Exit Date</th>
+                            <th>Authorization Status</th>
+                            <th>Authorization Time</th>
+                            <th>Authorized By</th>
+                            <th>Remarks</th>
+                            <th>Created At</th>
+                            <th style="display:none;">Action</th>
+                        </tr>
+                    </thead>
+                    <tbody></tbody>
+                </table>
+            </div>
+            
+            <!-- Pagination container -->
+            <div class="row">
+                <div class="col-md-12">
+                    <div class="pagination-end">
+                        <div class="custom-pagination" id="tablePagination"></div>
+                    </div>
+                </div>
+            </div>
+        </div> *@
+        <div class="row">
+            <div class="offset-md-10 col-md-2">
+                <div class="btn-last">
+                    <button id="btn-save" type="submit" class="btn btn-primary"><i class="fa fa-save"></i>Save</button>
+                </div>
+            </div>
+        </div>
+    </form>
+</fieldset>
+
+<script src="~/js/GlobalFunction.js" asp-append-version="true"></script>
+<script>
+
+       var allFieldIds = [
+        "ddlDocType",
+        "DtDocDate",
+        "TxtVisitorName",
+        "ddlPurpose",
+        "ddlEmployeeName",
+        "TxtContactNo",
+        "TxtEmail",
+        "TxtOrganization",
+        "TxtMaterialName",
+        "TxtAreaVisit",
+        "ddlIDProofType",
+        "NumIDProofNo",
+        "DtExpectedDateVisit",
+        "DtExpectedExitDate",
+        "TxtRemarks",
+        "txtAuthorizationStatus"
+       ];
+
+
+    let docId = "";
+    let readOnly;
+
+    function getQueryParam(param) {
+        const urlParams = new URLSearchParams(window.location.search);
+        return urlParams.get(param);
+    }
+
+    $(async function () {
+        try {
+            await GetDocTypeAsync();
+            $('#ddlDocType').prop('selectedIndex', 0);
+            handleDocLoad();
+        } catch (error) {
+            toastr.error('Failed to load document types: ' + error);
+        }
+    });
+
+    $(document).ready(function () {
+    GetEmployeeList();     
+    setEnterKeyFocus(allFieldIds);
+    
+
+    // $('#ddlDocType').on('change', function () {
+    //     const VType = $(this).val();
+    //     if (VType) {
+    //         GetDocid(VType);
+    //     }
+    // });
+
+   $('#btn-save').on('click', async function (e) {
+        e.preventDefault();
+
+          // if (!validateRequiredField('#ddlDocType', 'Doc Type')) return;
+          // if (!validateRequiredField('#NumDocNo', 'Doc No')) return;
+          // if (!validateRequiredField('#DtDocDate', 'Doc Date')) return;
+          // if (!validateRequiredField('#TmInTime', 'In Time')) return;
+          // if (!validateRequiredField('#TmRTime', 'R Time')) return;
+          // if (!validateRequiredField('#ddlEmployeeName', 'Transport Name')) return;
+          // if (!validateRequiredField('#TxtDrivername', 'Driver Name')) return;
+          // if (!validateRequiredField('#ddlCustomerName', 'Customer Name')) return;
+
+        try
+        {
+            const tableData = await collectFormData();
+                     console.log(tableData);
+            if (docId) {
+                UpdateData(tableData);
+            } else {
+                SaveData(tableData);
+            }
+        } catch (error) {
+            toastr.error('An error occurred while saving the data.');
+        }
+
+    });
+
+    });
+
+</script>
+
+<script>
+
+     function GetDocTypeAsync(selectedValue) {
+        return new Promise((resolve, reject) => {
+            $.ajax({
+                url: '@Url.Action("GetDocType", "VisitorAuthorizationEntry")',
+                type: 'GET',
+                dataType: 'json',
+                success: function (response) {
+                    if (response.status) {
+                        const $dropdown = $('#ddlDocType');
+                        $dropdown.empty();
+                                               
+                        $.each(response.data, function (index, item) {
+                            $dropdown.append(`<option value="${item.CODE}">${item.NAME}</option>`);
+                        });
+
+                        if (selectedValue && $dropdown.find(`option[value="${selectedValue}"]`).length > 0) {
+                            $dropdown.val(selectedValue).trigger('change');
+                        } else {
+                            $dropdown.prop('selectedIndex', 0);
+                        }
+
+                        resolve();
+                    } else {
+                        reject("Invalid response status.");
+                    }
+                },
+                error: function (xhr, status, error) {
+                    toastr.error("Document Type Load failed: " + error);
+                    reject(error);
+                }
+            });
+        });
+    }
+
+
+    async function handleDocLoad() {
+             docId = getQueryParam('id');
+             readOnly = getQueryParam('readOnly');
+
+            if (docId) {
+                $('#ddlDocType').prop('readonly', true);
+                await GetDocData(docId, readOnly);
+            } else {
+                const Vtype = $('#ddlDocType').val();
+                let selectedText = $('#ddlDocType option:selected').text();
+                console.log(Vtype, selectedText);
+                if(Vtype)
+                {
+                  GetDocid(Vtype);
+                }
+
+                const today = new Date();
+                const todayDate = today.getFullYear() + '-' +
+                    (today.getMonth() + 1).toString().padStart(2, '0') + '-' +
+                    today.getDate().toString().padStart(2, '0');
+                $('#DtDocDate').val(todayDate);
+                $('#DtExpectedDateVisit').val(todayDate);
+                $('#DtExpectedExitDate').val(todayDate);
+
+            }
+    }
+
+    function SaveData(saveDt) {
+                $.ajax({
+                     url: '@Url.Action("SaveOrUpdateVisitorAuthorization", "VisitorAuthorizationEntry")',
+                    type: 'POST',
+                    contentType: 'application/json',
+                    data: JSON.stringify(saveDt),
+                    success: function (response) {
+                        if (response?.status) {
+                            showFlashMessageByKey('insert', 'success');
+                            // resetFields();
+                            setTimeout(() => {
+                                window.location.href = '/VisitorAuthorizationEntryList/Index';
+                            }, 1500);
+                        } else {
+                            toastr.error(response?.message || "Save failed. Please try again.");
+                        }
+                    },
+                    error: function () {
+                        toastr.error("Error occurred while saving. Please contact admin.");
+                    }
+                });
+    }
+
+    function UpdateData(UpdateDt) {
+        $.ajax({
+            url: '@Url.Action("SaveOrUpdateVisitorAuthorization", "VisitorAuthorizationEntry")',
+            type: 'POST',
+            contentType: 'application/json',
+            data: JSON.stringify(UpdateDt),
+            dataType: 'json',
+            success: function (response) {
+                if (response?.status) {
+                    showFlashMessageByKey('update', 'success');
+                    // resetFields();
+                    setTimeout(() => {
+                        window.location.href = '/VisitorAuthorizationEntryList/Index';
+                    }, 1500);
+                } else {
+                    toastr.error("Update failed: " + (response?.message || "Unknown error."));
+                }
+            },
+            error: function (xhr, status, error) {
+                toastr.error("Data not updated: " + error);
+            }
+        });
+     }
+
+     async function collectFormData() {
+        // const id = parseIntSafe(document.getElementById("TxtCode")?.value);
+        const id = toNullableString(docId);
+       
+        return {
+            V_TYPE: toNullableString(document.getElementById("ddlDocType")?.value),
+            V_NO: toNullableInt(document.getElementById("NumDocNo")?.value),
+            V_DATE: toNullableDate(document.getElementById("DtDocDate")?.value),
+            VisitorName: toNullableString(document.getElementById("TxtVisitorName")?.value),
+            Purpose: toNullableString(document.getElementById("ddlPurpose")?.value),
+            EmployeeID: parseIntSafe(document.getElementById("ddlEmployeeName")?.value),
+            EmployeeName: toNullableString(document.getElementById("ddlEmployeeNameText")?.value),
+            ContactNumber: toNullableString(document.getElementById("TxtContactNo")?.value),
+            Email: toNullableString(document.getElementById("TxtEmail")?.value),
+            Organization: toNullableString(document.getElementById("TxtOrganization")?.value),
+            MaterialName: toNullableString(document.getElementById("TxtMaterialName")?.value),
+            AreaOfVisit: toNullableString(document.getElementById("TxtAreaVisit")?.value),
+            IDProofType: toNullableString(document.getElementById("ddlIDProofType")?.value),
+            IDProofNumber: toNullableString(document.getElementById("NumIDProofNo")?.value),
+            ExpectedVisitDate: toNullableDate(document.getElementById("DtExpectedDateVisit")?.value),
+            ExpectedExitDate: toNullableDate(document.getElementById("DtExpectedExitDate")?.value),
+            Remarks: toNullableString(document.getElementById("TxtRemarks")?.value),
+            AuthorizationStatus: toNullableString(document.getElementById("txtAuthorizationStatus")?.value),
+            AuthorizationTime: new Date().toISOString(),
+            AuthorizedBy: null,
+            SaveOrUpdate: (!id || id === 0) ? 'Add' : 'Edit'
+        };
+ 
+
+     }
+            
+    function GetDocid(VType) {
+        $.ajax({
+            url: '@Url.Action("GetMaxVNo", "VisitorAuthorizationEntry")',
+            type: 'GET',
+            data:{V_type:VType},
+            success: function (response) {
+                if (response.status === true && response.data) {
+                    console.log(response.data);
+                    $('#NumDocNo').val(response.data.vNo || '');
+      
+                } else {
+                    $('#txtDocNo').val('');
+                
+                }
+            },
+            error: function (xhr, status, error) {
+                toastr.error('Error fetching Doc ID:', error);
+            }
+        });
+    }
+
+    function GetEmployeeList(selectedValue = null) {
+         $.ajax({
+             url: '@Url.Action("GetEmployeeList", "VisitorAuthorizationEntry")',
+             type: 'GET',
+             dataType: 'json',
+             success: function (response) {
+                 if (response.status) {
+
+                     var $DropdownId = $('#ddlEmployeeName');
+                     $DropdownId.empty();
+                     $DropdownId.append('<option value="">- Select Employee Name -</option>');
+                     $.each(response.data, function (index, item) {
+                         $DropdownId.append(
+                             `<option value="${item.CODE}">${item.NAME}</option>`
+                         );
+                     });
+
+                     $DropdownId.select2({
+                         placeholder: "- Select -",
+                         allowClear: true
+                     });
+
+                     if (selectedValue && $DropdownId.find(`option[value="${selectedValue}"]`).length > 0) {
+                         $DropdownId.val(selectedValue).trigger('change');
+                     }
+                     else {
+                         $DropdownId.val('').trigger('change');
+                     }
+                 }
+                 else
+                 {
+                     toastr.error("Employee Name Load failed");
+                 }
+             },
+             error: function (xhr, status, error) {
+                 toastr.error("Employee Name Load failed", xhr.error);
+             }
+         });
+     }
+
+
+     function formatDate(dateStr) {
+      if (!dateStr) return '';
+      const d = new Date(dateStr);
+      return d.toISOString().split('T')[0];
+    }
+
+    function parseIntSafe(value) {
+        const parsed = parseInt(value, 10);
+        return isNaN(parsed) ? null : parsed;
+    }
+
+    function parseFloatSafe(value) {
+        const parsed = parseFloat(value);
+        return isNaN(parsed) ? null : parsed;
+    }
+
+     function parseDate(dateStr) {
+        if (!dateStr) return null;
+        const parts = dateStr.split(/[-\/]/);
+        if (parts.length === 3) {
+            let [day, month, year] = parts.map(p => parseInt(p, 10));
+            if (year < 1000) year += 2000;
+            return new Date(year, month - 1, day);
+        }
+        return null;
+     }
+
+    function toNullableInt(val) {
+        const parsed = parseInt(val);
+        return isNaN(parsed) ? null : parsed;
+    }
+
+    function toNullableDate(val) {
+        const date = new Date(val);
+        return isNaN(date.getTime()) ? null : val;
+    }
+
+    function toNullableString(val) {
+      return val?.trim() || null;
+    }
+
+    function allowOnlyNumbers(input) {
+      input.value = input.value
+        .replace(/[^0-9.]/g, '')
+        .replace(/(\..*)\./g, '$1');
+    }
+
+    function setFieldsEnabled(enabled) {
+      allFieldIds.forEach(id => {
+        const el = document.getElementById(id);
+        if (el) {
+          el.disabled = !enabled;
+        }
+      });
+    }
+
+    function setEnterKeyFocus(sequence) {
+               sequence.forEach((id, index) => {
+                   $(`#${id}`).on('keypress', function (e) {
+                       if (e.key === 'Enter') {
+                           e.preventDefault();
+                           if (index + 1 < sequence.length) {
+                               $(`#${sequence[index + 1]}`).focus();
+                           }
+                       }
+                   });
+               });
+    }
+
+    async function GetDocData(MasterTblId, readOnly) {
+        try {
+            const response = await $.ajax({
+                url: '/VisitorAuthorizationEntry/GetVisitorAuthorizedRecordsById',
+                type: 'GET',
+                data: { Docid: MasterTblId }
+            });
+            if (response.status) {
+                console.log(response.data);
+                await fillFormFields(response.data);
+
+                if (readOnly === 'true') {
+                    $('#btn-save, #cancelBtn').hide();
+                    disableAllFields();
+                } else {
+                    $('#btn-save, #cancelBtn').show();
+                    enableAllFields();
+                }
+            } else {
+                toastr.error('No data returned.');
+            }
+        } catch (error) {
+            toastr.error('Failed to load data.');
+            console.error(error);
+        }
+    }
+
+      function enableAllFields() {
+      allFieldIds.forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.disabled = false;
+      });
+    }
+
+    function disableAllFields() {
+      allFieldIds.forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.disabled = true;
+      });
+    }
+
+    async function fillFormFields(data) {
+        if (!Array.isArray(data) || data.length === 0) {
+            console.error("Invalid or empty data array");
+            return;
+        }
+
+        const d = data[0];
+        const formatDate = val => val ? val.substring(0, 10) : '';
+        const formatTime = val => val ? val.substring(11, 16) : ''; // optional if needed
+
+        // Set values
+        document.getElementById("ddlDocType").value = d.V_TYPE || '';
+        document.getElementById("NumDocNo").value = d.V_NO || '';
+        document.getElementById("DtDocDate").value = formatDate(d.V_DATE);
+        document.getElementById("TxtVisitorName").value = d.VisitorName || '';
+        document.getElementById("ddlPurpose").value = d.Purpose || '';
+        // document.getElementById("ddlEmployeeName").value = d.EmployeeID || '';
+        // document.getElementById("ddlEmployeeNameText").value = d.EmployeeName || '';
+        document.getElementById("TxtContactNo").value = d.ContactNumber || '';
+        document.getElementById("TxtEmail").value = d.Email || '';
+        document.getElementById("TxtOrganization").value = d.Organization || '';
+        document.getElementById("TxtMaterialName").value = d.MaterialName || '';
+        document.getElementById("TxtAreaVisit").value = d.AreaOfVisit || '';
+        document.getElementById("ddlIDProofType").value = d.IDProofType || '';
+        document.getElementById("NumIDProofNo").value = d.IDProofNumber || '';
+        document.getElementById("DtExpectedDateVisit").value = formatDate(d.ExpectedVisitDate);
+        document.getElementById("DtExpectedExitDate").value = formatDate(d.ExpectedExitDate);
+        document.getElementById("TxtRemarks").value = d.Remarks || '';
+        document.getElementById("txtAuthorizationStatus").value = d.AuthorizationStatus || '';
+         // $("#ddlEmployeeName").trigger('change');
+         GetEmployeeList(d.EmployeeID);        
+        if ($.fn.select2) {
+            $("#ddlDocType").trigger('change');
+            $("#ddlPurpose").trigger('change');           
+            $("#ddlIDProofType").trigger('change');
+        }
+    }
+
+
+</script>
